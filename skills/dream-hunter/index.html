@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Hunter — Say What You Want. Manifest Anything.</title>
+<meta name="description" content="A free Claude skill that searches Facebook Marketplace, Zillow, OfferUp, Petfinder and more in your own browser and hands you a spreadsheet of every match.">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:image" content="https://rickrobbins.com/skills/dream-hunter/icon.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --paper: #ffffff;
+    --canvas: #111113;
+    --gray-50: #fafafa;
+    --gray-100: #f4f4f5;
+    --gray-200: #e4e4e7;
+    --gray-300: #d4d4d8;
+    --gray-400: #a1a1aa;
+    --gray-500: #71717a;
+    --gray-600: #52525b;
+    --gray-700: #3f3f46;
+    --gray-800: #27272a;
+    --gray-900: #18181b;
+    --accent: #f59e0b;
+    --accent-light: #fbbf24;
+    --accent-dark: #d97706;
+    --green: #22c55e;
+    --green-bg: #f0fdf4;
+    --blue: #3b82f6;
+    --blue-bg: #eff6ff;
+    --red: #ef4444;
+    --red-bg: #fef2f2;
+    --amber-bg: #fef3c7;
+    --paper-w: 816px;
+    --paper-h: 1056px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    background: var(--canvas);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--gray-900);
+    line-height: 1.65;
+    font-size: 13px;
+    background: var(--canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ══════════════════════════════════════
+     DOCUMENT CONTAINER — centred paper
+     ══════════════════════════════════════ */
+  .doc {
+    width: var(--paper-w);
+    margin: 48px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .paper {
+    width: var(--paper-w);
+    min-height: var(--paper-h);
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,.35),
+      0 8px 32px rgba(0,0,0,.45),
+      0 24px 60px rgba(0,0,0,.25);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .paper-body {
+    padding: 56px 64px;
+  }
+
+  /* ══════════════════════════════════════
+     COVER PAGE
+     ══════════════════════════════════════ */
+  .cover-paper {
+    background: linear-gradient(168deg, #1a1a1f 0%, var(--black) 60%, #0d0d10 100%);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: var(--paper-h);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* subtle grid texture */
+  .cover-paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  /* accent glow */
+  .cover-paper::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(245,158,11,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-inner {
+    position: relative;
+    z-index: 1;
+    padding: 80px 64px;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 36px;
+  }
+
+  /* ── LOGO MARK ── */
+  .logo-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .logo-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 4px 20px rgba(245,158,11,.35),
+      0 0 0 1px rgba(245,158,11,.15);
+    position: relative;
+  }
+
+  .logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .logo-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: var(--black);
+  }
+
+  .logo-wordmark {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .logo-wordmark .wm-skool {
+    color: var(--white);
+  }
+
+  .logo-wordmark .wm-tutor {
+    color: var(--accent);
+  }
+
+  .logo-tagline {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-top: -4px;
+  }
+
+  /* ── INLINE LOGO (footers, headers) ── */
+  .logo-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .logo-inline-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .logo-inline-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .logo-inline-icon svg {
+    width: 11px;
+    height: 11px;
+    fill: var(--black);
+  }
+
+  .logo-inline-text {
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    color: var(--gray-500);
+  }
+
+  .cover-inner h1 {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 20px;
+  }
+
+  .cover-inner h1 span {
+    color: var(--accent);
+  }
+
+  .cover-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--gray-300);
+    max-width: 420px;
+    margin: 0 auto 56px;
+    line-height: 1.55;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 56px;
+    justify-content: center;
+  }
+
+  .cover-stat {
+    text-align: center;
+  }
+
+  .cover-stat-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .cover-stat-label {
+    font-size: 10px;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  .cover-rule {
+    width: 48px;
+    height: 2px;
+    background: var(--gray-700);
+    margin: 48px auto 20px;
+    border: none;
+  }
+
+  .cover-footer {
+    font-size: 11px;
+    color: var(--gray-500);
+    letter-spacing: 0.04em;
+  }
+
+  /* ══════════════════════════════════════
+     PAGE HEADER — number + title bar
+     ══════════════════════════════════════ */
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .page-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(245,158,11,.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--black);
+    line-height: 1.2;
+  }
+
+  .section-intro {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1.5px solid var(--gray-200);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-top: 28px;
+    margin-bottom: 10px;
+  }
+
+  h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+
+  p { margin-bottom: 12px; }
+
+  /* ══════════════════════════════════════
+     CALLOUT BOXES
+     ══════════════════════════════════════ */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .callout-warning {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--accent);
+  }
+
+  .callout-info {
+    background: var(--blue-bg);
+    border-left: 4px solid var(--blue);
+  }
+
+  .callout-success {
+    background: var(--green-bg);
+    border-left: 4px solid var(--green);
+  }
+
+  .callout-danger {
+    background: var(--red-bg);
+    border-left: 4px solid var(--red);
+  }
+
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 12.5px;
+  }
+
+  /* ══════════════════════════════════════
+     CODE
+     ══════════════════════════════════════ */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    background: var(--gray-100);
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: var(--gray-800);
+  }
+
+  pre {
+    background: var(--gray-900);
+    color: #d4d4d8;
+    padding: 20px 24px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 14px 0;
+    line-height: 1.75;
+    border: 1px solid var(--gray-800);
+  }
+
+  pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-size: 11.5px;
+  }
+
+  .cmd-comment { color: #71717a; }
+  .cmd-highlight { color: #fbbf24; }
+
+  /* ══════════════════════════════════════
+     NUMBERED STEP LIST
+     ══════════════════════════════════════ */
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+  }
+
+  .steps li {
+    counter-increment: step;
+    padding: 14px 0 14px 52px;
+    position: relative;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .steps li:last-child { border-bottom: none; }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 34px;
+    height: 34px;
+    background: var(--gray-900);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .step-title {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  /* ══════════════════════════════════════
+     TIMELINE
+     ══════════════════════════════════════ */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 20px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--gray-200));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .timeline-label {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .timeline-desc {
+    font-size: 12.5px;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+
+  /* ══════════════════════════════════════
+     TABLES
+     ══════════════════════════════════════ */
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 16px 0;
+    font-size: 12.5px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+  }
+
+  th {
+    text-align: left;
+    font-weight: 700;
+    padding: 10px 16px;
+    background: var(--gray-900);
+    color: var(--white);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:nth-child(even) td {
+    background: var(--gray-50);
+  }
+
+  /* ══════════════════════════════════════
+     FEATURE GRID
+     ══════════════════════════════════════ */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .feature-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: box-shadow .15s;
+  }
+
+  .feature-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .feature-icon-amber { background: rgba(245,158,11,.12); }
+  .feature-icon-blue  { background: rgba(59,130,246,.1); }
+  .feature-icon-green { background: rgba(34,197,94,.1); }
+  .feature-icon-red   { background: rgba(239,68,68,.08); }
+  .feature-icon-purple { background: rgba(168,85,247,.1); }
+  .feature-icon-teal  { background: rgba(20,184,166,.1); }
+
+  .feature-card h4 {
+    margin-top: 0;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--gray-800);
+  }
+
+  .feature-card p {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 0;
+    line-height: 1.55;
+  }
+
+  /* ══════════════════════════════════════
+     FAQ
+     ══════════════════════════════════════ */
+  .faq-item {
+    border-bottom: 1px solid var(--gray-200);
+    padding: 14px 0;
+  }
+
+  .faq-item:last-child { border-bottom: none; }
+
+  .faq-q {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  .faq-a {
+    color: var(--gray-600);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  /* ══════════════════════════════════════
+     CTA BOX
+     ══════════════════════════════════════ */
+  .cta-box {
+    background: linear-gradient(135deg, var(--gray-900) 0%, #1e1e24 100%);
+    color: var(--white);
+    border-radius: 14px;
+    padding: 40px 36px;
+    text-align: center;
+    margin: 28px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(245,158,11,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-box h3 {
+    color: var(--white);
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .cta-box p {
+    color: var(--gray-400);
+    margin-bottom: 20px;
+    font-size: 13px;
+    position: relative;
+  }
+
+  .cta-link {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--black);
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(245,158,11,.3);
+  }
+
+  /* ══════════════════════════════════════
+     PAGE FOOTER
+     ══════════════════════════════════════ */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    margin-top: auto;
+    border-top: 1px solid var(--gray-100);
+    font-size: 10px;
+    color: var(--gray-400);
+  }
+
+  .page-footer-brand {
+    font-weight: 600;
+    color: var(--gray-500);
+  }
+
+  /* ══════════════════════════════════════
+     UTILITIES
+     ══════════════════════════════════════ */
+  .text-small { font-size: 11px; }
+  .text-muted { color: var(--gray-500); }
+  .text-accent { color: var(--accent); }
+  .text-center { text-align: center; }
+  .bold { font-weight: 700; }
+
+  ul, ol {
+    padding-left: 22px;
+    margin-bottom: 12px;
+  }
+
+  li { margin-bottom: 5px; }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--gray-200);
+    margin: 24px 0;
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ══════════════════════════════════════
+     EMAIL GATE OVERLAY
+     ══════════════════════════════════════ */
+  .gate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(168deg, #1a1a1f 0%, var(--black) 60%, #0d0d10 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    overflow: hidden;
+    transition: opacity .5s, visibility .5s;
+  }
+
+  .gate-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* same grid + glow as cover */
+  .gate-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .gate-overlay::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(245,158,11,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .gate-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    padding: 40px;
+  }
+
+  /* ── ICON EQUATION ── */
+  .icon-equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .icon-equation-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .icon-equation-skull {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .icon-equation-op {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gray-500);
+    line-height: 1;
+  }
+
+  .gate-form {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .gate-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255,255,255,.06);
+    border: 1.5px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .gate-input::placeholder {
+    color: var(--gray-500);
+  }
+
+  .gate-input:focus {
+    border-color: var(--accent);
+    background: rgba(255,255,255,.08);
+  }
+
+  .gate-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(245,158,11,.3);
+    transition: transform .1s, box-shadow .2s;
+    margin-top: 4px;
+  }
+
+  .gate-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(245,158,11,.4);
+  }
+
+  .gate-submit:active {
+    transform: translateY(0);
+  }
+
+  .gate-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .gate-error {
+    color: var(--red);
+    font-size: 12px;
+    min-height: 18px;
+    margin-top: 2px;
+  }
+
+  .gate-fine-print {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 16px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .gate-rr-brand {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--gray-500);
+    letter-spacing: 0.03em;
+  }
+
+  .gate-rr-brand svg {
+    opacity: .5;
+  }
+
+  /* honeypot */
+  .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; }
+
+  /* blurred doc behind gate */
+  .doc-gated {
+    filter: blur(6px);
+    pointer-events: none;
+    user-select: none;
+    transition: filter .5s;
+  }
+
+  .doc-gated.unlocked {
+    filter: none;
+    pointer-events: auto;
+    user-select: auto;
+  }
+
+  /* ══════════════════════════════════════
+     RR BRAND BAR (top of each page footer)
+     ══════════════════════════════════════ */
+  /* ── RR BRAND LOCKUP (matches v3 nav) ── */
+  .rr-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .rr-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    border: 1.5px solid rgba(255,255,255,.2);
+  }
+
+  .rr-avatar-dark {
+    border-color: rgba(0,0,0,.1);
+  }
+
+  .rr-name {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+
+  .rr-name-light { color: rgba(255,255,255,.5); }
+  .rr-name-dark  { color: var(--gray-400); }
+
+  .rr-brand-sm .rr-avatar { width: 20px; height: 20px; }
+  .rr-brand-sm .rr-name   { font-size: 11px; }
+
+  /* ══════════════════════════════════════
+     PRINT
+     ══════════════════════════════════════ */
+  /* ══════════════════════════════════════
+     MOBILE LAYOUT (phones + small tablets)
+     ══════════════════════════════════════ */
+  html, body { overflow-x: hidden; }
+  img { max-width: 100%; }
+  @media (max-width: 860px) {
+    .doc { width: auto; margin: 12px; gap: 14px; }
+    .paper { width: auto; min-height: 0; border-radius: 12px; }
+    .cover-paper { min-height: 0; }
+    .paper-body { padding: 34px 20px 28px; }
+    .cover-inner { padding: 56px 20px 44px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 14.5px; }
+    .gate-overlay { align-items: flex-start; overflow-y: auto; }
+    .gate-inner { width: 100%; max-width: none; padding: 48px 20px 32px; }
+    .logo-wordmark { font-size: 42px; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .logo-tagline { font-size: 10.5px; letter-spacing: .14em; margin-top: 2px; }
+    .cover-sub { font-size: 16px; margin-bottom: 32px; }
+    .icon-equation { gap: 10px; margin-bottom: 24px; }
+    .icon-equation-img { width: 48px; height: 48px; }
+    .icon-equation-skull { width: 56px; height: 56px; }
+    .cover-stats { gap: 22px; flex-wrap: wrap; }
+    h2 { font-size: 22px; }
+    .page-header { gap: 12px; }
+    .section-intro { font-size: 15px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    pre { padding: 14px 14px; font-size: 12px; }
+    pre code { white-space: pre-wrap; word-break: break-word; }
+    code { font-size: 12px; word-break: break-word; }
+    .cta-box { padding: 32px 20px; }
+    .cta-link { display: inline-block; max-width: 100%; white-space: normal; }
+    .page-footer { gap: 10px; }
+  }
+
+  @media print {
+    html, body { background: white; }
+    .gate-overlay { display: none !important; }
+    .doc { margin: 0; gap: 0; filter: none !important; }
+    .paper {
+      box-shadow: none;
+      border-radius: 0;
+      page-break-after: always;
+      min-height: 0;
+    }
+    .paper:last-child { page-break-after: auto; }
+  }
+
+  /* ── DREAM HUNTER ADDITIONS ── */
+  html { scroll-behavior: smooth; }
+  .path-pick { margin: 8px 0 30px; }
+  .path-q { font: 700 13px Inter; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .path-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 640px; margin: 0 auto; }
+  .path-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 12px 16px; border-radius: 16px;
+    background: rgba(255,255,255,.06); border: 1.5px solid rgba(245,158,11,.45); color: #fff; text-decoration: none; transition: all .15s; }
+  .path-btn:hover { background: rgba(245,158,11,.14); border-color: var(--accent); transform: translateY(-2px); }
+  .pb-e { font-size: 26px; line-height: 1; } .pb-t { font: 800 15px/1.25 Inter; } .pb-s { font: 600 12px Inter; color: var(--accent-light); }
+  .prompt-wrap { border-radius: 14px; overflow: hidden; border: 1px solid #27272a; background: #0f0f12; }
+  .prompt-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #18181b; color: #a1a1aa; font: 500 12px 'JetBrains Mono', monospace; }
+  .prompt-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px; }
+  .copy-btn { flex: none; border: 0; border-radius: 8px; padding: 8px 16px; background: var(--accent); color: #0a0a0a; font: 800 12px Inter; letter-spacing: .06em; cursor: pointer; }
+  .copy-btn.done { background: #22c55e; color: #fff; }
+  .prompt-box { margin: 0; max-height: 420px; overflow: auto; padding: 16px 18px; white-space: pre-wrap; word-break: break-word;
+    font: 400 12px/1.6 'JetBrains Mono', monospace; color: #e4e4e7; background: transparent; border: 0; border-radius: 0; }
+  @media (max-width: 640px) { .path-btns { grid-template-columns: 1fr; } }
+
+  .logo-quad { display:grid; grid-template-columns:repeat(2,26px); gap:4px; }
+  .logo-quad img { width:26px; height:26px; border-radius:7px; object-fit:cover; display:block; }
+  .site-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:8px 0 22px; }
+  .site-tile { display:flex; flex-direction:column; align-items:center; text-align:center; padding:14px 8px 12px;
+    border:1px solid var(--gray-200,#e4e4e7); border-radius:14px; background:#fafafa; }
+  .site-tile img { width:52px; height:52px; border-radius:13px; object-fit:cover; margin-bottom:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12); }
+  .site-name { font-weight:700; font-size:12.5px; line-height:1.2; color:#18181b; }
+  .site-what { font-size:11px; color:#71717a; margin-top:2px; }
+  .sheet-mock { font-size:12px; }
+  .sheet-mock .lnk { color:#2563eb; text-decoration:underline; }
+  @media (max-width: 640px) {
+    .site-grid { grid-template-columns:repeat(2,1fr); }
+    .logo-quad { grid-template-columns:repeat(2,22px); }
+    .logo-quad img { width:22px; height:22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ EMAIL GATE ════════════ -->
+<div class="gate-overlay" id="gate">
+  <div class="gate-inner">
+    <div class="icon-equation">
+      <img src="https://rickrobbins.com/skills/skool-dropout/claude-icon.png" alt="Claude" class="icon-equation-img">
+      <span class="icon-equation-op">+</span>
+      <div class="logo-quad">
+        <img src="logos/facebook-marketplace.jpg" alt="Facebook Marketplace">
+        <img src="logos/zillow.jpg" alt="Zillow">
+        <img src="logos/offerup.jpg" alt="OfferUp">
+        <img src="logos/petfinder.jpg" alt="Petfinder">
+      </div>
+      <span class="icon-equation-op">=</span>
+      <img src="icon.png" alt="Dream Hunter" class="icon-equation-skull">
+    </div>
+
+    <div class="logo-mark" style="margin-bottom:16px;">
+      <div class="logo-wordmark">
+        <span class="wm-skool">Dream</span>
+        <span class="wm-tutor">Hunter</span>
+      </div>
+      <div class="logo-tagline">Say what you want. Manifest anything.</div>
+    </div>
+
+    <p class="cover-sub" style="margin-bottom:0;">
+      Tell Claude what you're looking for. It hunts Facebook Marketplace, Zillow, OfferUp, Petfinder
+      and more in your own browser, and hands you a spreadsheet with every match and a link to each one.
+    </p>
+
+    <form class="gate-form" id="gateForm">
+      <input type="text" class="gate-input" name="name" placeholder="First name" autocomplete="given-name">
+      <input type="email" class="gate-input" name="email" placeholder="Email address" required autocomplete="email">
+      <div class="hp-field" aria-hidden="true">
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="elapsed" value="0">
+      <button type="submit" class="gate-submit" id="gateBtn">GET THE GUIDE + SKILL FILE</button>
+      <div class="gate-error" id="gateError"></div>
+    </form>
+
+    <p class="gate-fine-print">Instant access. No spam, unsubscribe anytime.</p>
+
+    <div class="gate-rr-brand">
+      <span class="rr-brand">
+        <img src="https://rickrobbins.com/rick.jpg" alt="Rick Robbins" class="rr-avatar">
+        <span class="rr-name rr-name-light">RICK ROBBINS</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="doc doc-gated" id="docContent">
+
+  <!-- ════════════ COVER ════════════ -->
+  <div class="paper">
+    <div class="cover-paper">
+      <div class="cover-inner">
+        <div class="cover-badge">Guide + Skill</div>
+
+        <div class="icon-equation">
+          <img src="https://rickrobbins.com/skills/skool-dropout/claude-icon.png" alt="Claude" class="icon-equation-img">
+          <span class="icon-equation-op">+</span>
+          <div class="logo-quad">
+            <img src="logos/facebook-marketplace.jpg" alt="Facebook Marketplace">
+            <img src="logos/zillow.jpg" alt="Zillow">
+            <img src="logos/offerup.jpg" alt="OfferUp">
+            <img src="logos/petfinder.jpg" alt="Petfinder">
+          </div>
+          <span class="icon-equation-op">=</span>
+          <img src="icon.png" alt="Dream Hunter" class="icon-equation-skull">
+        </div>
+
+        <div class="logo-mark" style="margin-bottom:16px;">
+          <div class="logo-wordmark">
+            <span class="wm-skool">Dream</span>
+            <span class="wm-tutor">Hunter</span>
+          </div>
+          <div class="logo-tagline">Say what you want. Manifest anything.</div>
+        </div>
+
+        <p class="cover-sub">
+          Your dream car, apartment, dog or couch is already listed somewhere. Dream Hunter has Claude
+          search for it in your own browser and put every match in one spreadsheet, with links.
+        </p>
+        <div class="path-pick">
+          <div class="path-q">Start here. Which one are you?</div>
+          <div class="path-btns">
+            <a href="#path-new" class="path-btn"><span class="pb-e">&#128075;</span><span class="pb-t">I've never used Claude</span><span class="pb-s">Easiest setup &rarr;</span></a>
+            <a href="#path-claude" class="path-btn"><span class="pb-e">&#128172;</span><span class="pb-t">I use Claude</span><span class="pb-s">Copy-paste prompt &rarr;</span></a>
+            <a href="#path-code" class="path-btn"><span class="pb-e">&#128187;</span><span class="pb-t">I use Claude Code</span><span class="pb-s">Install the skill &rarr;</span></a>
+          </div>
+        </div>
+        <div class="cover-stats">
+          <div class="cover-stat">
+            <span class="cover-stat-num">14+</span>
+            <span class="cover-stat-label">Sites It Can Hunt</span>
+          </div>
+          <div class="cover-stat">
+            <span class="cover-stat-num">50</span>
+            <span class="cover-stat-label">Listings Per Hunt</span>
+          </div>
+          <div class="cover-stat">
+            <span class="cover-stat-num">1</span>
+            <span class="cover-stat-label">Clean Spreadsheet</span>
+          </div>
+        </div>
+        <hr class="cover-rule">
+        <p class="cover-footer">Setup Guide &amp; Installation Instructions</p>
+        <div style="margin-top:24px;">
+          <span class="rr-brand">
+            <img src="https://rickrobbins.com/rick.jpg" alt="Rick Robbins" class="rr-avatar">
+            <span class="rr-name rr-name-light">RICK ROBBINS</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 1: THE PROBLEM ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">01</div>
+        <h2>The Problem</h2>
+      </div>
+      <p class="section-intro">The thing you want is out there. Finding it means hours of scrolling the same apps every day.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-amber">&#128241;</div>
+          <h4>Endless Scrolling</h4>
+          <p>Marketplace, OfferUp, Craigslist, Zillow. Same search, four apps, every night, and you still miss the good ones.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-blue">&#128465;</div>
+          <h4>Tabs Everywhere</h4>
+          <p>Thirty open tabs, a few screenshots and a note on your phone. Comparing price, mileage or square feet becomes guesswork.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-red">&#9203;</div>
+          <h4>Good Deals Go Fast</h4>
+          <p>The underpriced truck or the perfect rescue pup is gone by lunch. Whoever sees it first wins.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-purple">&#128269;</div>
+          <h4>Filters Don't Talk</h4>
+          <p>Every site has different filters and layouts. Nothing puts them side by side so you can just pick.</p>
+        </div>
+      </div>
+
+      <h3>What if you could just say what you want?</h3>
+      <p>
+        <em>"Find me a used Tacoma under $18k with less than 120k miles within 50 miles of 78704."</em>
+        A few minutes later you have a spreadsheet: price, miles, location, posted date and a link to every listing.
+      </p>
+      <p>
+        <strong>Dream Hunter</strong> makes that real. It's a skill for Claude that searches the sites you
+        already use, in your own browser, and organizes everything it finds.
+      </p>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 1 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 2: HOW IT WORKS ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">02</div>
+        <h2>How It Works</h2>
+      </div>
+      <p class="section-intro">One command. Three questions. One spreadsheet.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-label">You run <code>/dream-hunter</code></div>
+          <div class="timeline-desc">Or just tell Claude what you're looking for in plain English.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">It asks three questions</div>
+          <div class="timeline-desc">Which site? What exactly (item, budget, how far you'll drive, plus that site's own filters like beds, mileage or breed) and what you DON'T want? Excel or Google Sheet?</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">It opens the site in your browser</div>
+          <div class="timeline-desc">Your own Chrome, where you're already logged in. It sets the filters and checks they actually stuck.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">It hunts at human speed</div>
+          <div class="timeline-desc">Scroll, read, pause, repeat, up to 50 listings (or 100 if you ask). Duplicates, deal-breakers and anything outside your price or radius get tossed.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">It builds your spreadsheet</div>
+          <div class="timeline-desc">Columns that fit the site (price and miles for cars, beds and baths for homes, breed and age for pets), plus <strong>Pros and Cons</strong> for every listing. Every row links straight to the listing.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">It tells you the top 3</div>
+          <div class="timeline-desc">Best value, closest and newest, with links. Then it offers to widen the search or run it again tomorrow.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-success">
+        <div class="callout-title">What you get</div>
+        An Excel file or Google Sheet with every matching listing, the pros and cons of each one, clickable links, filters on every column, and a second tab that records exactly what you searched for and when.
+      </div>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 2 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 3: SITES ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">03</div>
+        <h2>Where It Hunts</h2>
+      </div>
+      <p class="section-intro">Built-in playbooks for 14 of the biggest listing sites, and it can figure out almost any other one.</p>
+
+      <div class="site-grid">
+        <div class="site-tile"><img src="logos/facebook-marketplace.jpg" alt=""><span class="site-name">Facebook Marketplace</span><span class="site-what">Furniture, cars, anything</span></div>
+        <div class="site-tile"><img src="logos/offerup.jpg" alt=""><span class="site-name">OfferUp</span><span class="site-what">Local deals</span></div>
+        <div class="site-tile"><img src="logos/craigslist.jpg" alt=""><span class="site-name">Craigslist</span><span class="site-what">Everything, still</span></div>
+        <div class="site-tile"><img src="logos/nextdoor.jpg" alt=""><span class="site-name">Nextdoor</span><span class="site-what">Neighbors selling</span></div>
+        <div class="site-tile"><img src="logos/zillow.jpg" alt=""><span class="site-name">Zillow</span><span class="site-what">Homes &amp; rentals</span></div>
+        <div class="site-tile"><img src="logos/realtor.jpg" alt=""><span class="site-name">Realtor.com</span><span class="site-what">Homes for sale</span></div>
+        <div class="site-tile"><img src="logos/redfin.jpg" alt=""><span class="site-name">Redfin</span><span class="site-what">Homes for sale</span></div>
+        <div class="site-tile"><img src="logos/apartments.jpg" alt=""><span class="site-name">Apartments.com</span><span class="site-what">Apartments</span></div>
+        <div class="site-tile"><img src="logos/petfinder.jpg" alt=""><span class="site-name">Petfinder</span><span class="site-what">Adopt a pet</span></div>
+        <div class="site-tile"><img src="logos/cargurus.jpg" alt=""><span class="site-name">CarGurus</span><span class="site-what">Used cars</span></div>
+        <div class="site-tile"><img src="logos/autotrader.jpg" alt=""><span class="site-name">Autotrader</span><span class="site-what">New &amp; used cars</span></div>
+        <div class="site-tile"><img src="logos/ebay.jpg" alt=""><span class="site-name">eBay</span><span class="site-what">Auctions &amp; Buy It Now</span></div>
+        <div class="site-tile"><img src="logos/mercari.jpg" alt=""><span class="site-name">Mercari</span><span class="site-what">Resale</span></div>
+        <div class="site-tile"><img src="logos/poshmark.jpg" alt=""><span class="site-name">Poshmark</span><span class="site-what">Fashion resale</span></div>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="callout-title">Any other site works too</div>
+        Point it at a site that isn't on the list (a local dealer, a breeder directory, an auction house). Dream Hunter reads the page, picks 6 to 10 columns that fit, tells you what it'll grab, then hunts.
+      </div>
+
+      <p class="text-small text-muted">Logos are trademarks of their owners, shown only to say which sites the skill works with. Dream Hunter isn't affiliated with or endorsed by any of them.</p>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 3 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 4: THE EASY WAY ════════════ -->
+  <div class="paper" id="path-new">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">04</div>
+        <h2>The Easy Way: Claude in Chrome</h2>
+      </div>
+      <p class="section-intro">Never used Claude? Start here. No terminal, no downloads, about 5 minutes.</p>
+
+      <ol class="steps">
+        <li>
+          <span class="step-title">Get a Claude account</span>
+          Go to <strong>claude.ai</strong> and sign up. Claude in Chrome needs a paid plan: <strong>Claude Pro</strong> ($20/mo) is plenty.
+        </li>
+        <li>
+          <span class="step-title">Add Claude to Chrome</span>
+          In Google Chrome, search the <strong>Chrome Web Store</strong> for <strong>"Claude"</strong> (by Anthropic) and click <strong>Add to Chrome</strong>. Pin it to your toolbar (the puzzle-piece icon), then sign in with your Claude account.
+        </li>
+        <li>
+          <span class="step-title">Log in to the sites you'll hunt</span>
+          Open Facebook (for Marketplace) or any site that needs an account and sign in like normal. Claude uses your browser, so it sees what you see. It never touches your passwords.
+        </li>
+        <li>
+          <span class="step-title">Open Claude and paste the prompt</span>
+          Click the Claude icon in your toolbar to open the side panel. Paste the <a href="#path-claude">Dream Hunter prompt</a> from the next page and press Enter.
+        </li>
+        <li>
+          <span class="step-title">Answer its questions</span>
+          It asks what you want, your budget, how far you'll drive and what you DON'T want. Then it hunts and builds your sheet while you watch.
+        </li>
+      </ol>
+
+      <div class="callout callout-info">
+        <div class="callout-title">Already use Claude?</div>
+        Skip steps 1 and 3 if they're done. All you need is the Chrome extension and the prompt on the next page.
+      </div>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 4 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 5: THE PROMPT ════════════ -->
+  <div class="paper" id="path-claude">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">05</div>
+        <h2>The Copy-Paste Prompt</h2>
+      </div>
+      <p class="section-intro">Paste this into Claude in Chrome. It turns Claude into Dream Hunter: it asks the right questions, hunts, and hands you the sheet.</p>
+
+      <div class="prompt-wrap">
+        <div class="prompt-bar">
+          <span>dream-hunter-prompt.txt</span>
+          <button type="button" class="copy-btn" id="copyPrompt">COPY PROMPT</button>
+        </div>
+        <pre class="prompt-box" id="dhPrompt">You are DREAM HUNTER, my personal listing hunter. You use this Chrome browser to find exactly what I want on listing sites, then give me a clean spreadsheet of the best matches with the pros and cons of each one.
+
+RULES (follow these always):
+- I log in to sites myself. Never type, ask for or store a password. If a site needs a login, ask me to sign in, then continue.
+- If you see a CAPTCHA or &quot;are you human&quot; check, stop and ask me to clear it. Never try to get around it.
+- Only read. Never message sellers, click &quot;Interested&quot;, favorite, apply or submit anything unless I ask for that specific thing.
+- Go at a normal human pace: scroll, pause a second or two, scroll again. Stop at 30 listings unless I ask for more. This is my personal search, not bulk scraping.
+- Never make up a value. If a listing doesn&#x27;t show something, leave it blank.
+
+STEP 1: Ask me these questions in ONE message, then wait for my answers:
+1. Which site should I hunt? (Facebook Marketplace, Zillow, OfferUp, Craigslist, Petfinder, Apartments.com, Realtor.com, Redfin, eBay, CarGurus, Autotrader, Mercari, or any other site)
+2. What are you looking for? Tell me the item, any must-haves, your budget (price range), your zip code or city, and how far you&#x27;re willing to drive.
+3. What are you NOT looking for? Any deal-breakers I should skip (like &quot;no leather&quot;, &quot;no salvage titles&quot;, &quot;no ground-floor units&quot;).
+4. Do you want the results in a Google Sheet, or just a table here in chat?
+Also ask any filter that matters for that site: condition for Marketplace, beds/baths/home type for Zillow or Redfin, breed/age/size for Petfinder, mileage/year for cars, pets allowed for rentals.
+
+STEP 2: Search.
+- Open the site in a tab and search using its own search box and filters. Set the price range, location and distance.
+- Before collecting anything, check the page actually shows my filters (price, location, distance). Fix anything wrong.
+
+STEP 3: Collect.
+- Read the results. Scroll, pause, read again, until you have up to 30 matches or no new ones load.
+- Open a listing only when you need a detail the results page doesn&#x27;t show.
+- Skip duplicates, anything outside my budget or distance, and anything that hits a deal-breaker.
+- For every listing, save: Title, Price, Location (and distance if shown), Posted date, the key details for that site (condition, miles, beds/baths, breed/age, etc.), and the full Link to the listing.
+- For every listing, also write PROS and CONS: 1-3 short points each, judged against what I asked for and based only on what the listing shows. Example Pros: &quot;under budget by $80; low miles; posted today&quot;. Example Cons: &quot;45 min away; no interior photos; sold as is&quot;. Missing info that matters counts as a con (&quot;mileage not listed&quot;).
+
+STEP 4: Deliver.
+- If I chose Google Sheet: open a new tab to https://sheets.new, click cell A1, and type the header row, then each listing as a row, pressing Tab between cells and Enter between rows. Columns: Title, Price, Location, Posted, Details, Pros, Cons, Link. Then name the sheet &quot;Dream Hunter - [what I searched] - [today&#x27;s date]&quot;.
+- Otherwise: show the results as a table here in chat with those same columns, so I can copy it straight into Excel or Google Sheets.
+
+STEP 5: Report back in a few short lines:
+- How many listings you found and where the sheet is.
+- My top 3: best value, closest, and newest, each with its top pro, top con and link.
+- Anything you skipped or stopped early on.
+- Offer one next step: widen the search, change the budget, or run the same hunt again tomorrow to catch new posts.
+
+Start now with Step 1.</pre>
+      </div>
+      <p class="text-small text-muted" style="margin-top:10px;">Prefer a file? <a href="dream-hunter-prompt.txt" download>Download the prompt as a .txt</a>.</p>
+
+      <h3>What you'll get</h3>
+      <ul>
+        <li><strong>Google Sheet:</strong> Claude opens a new sheet and fills it in, one row per listing, with Pros, Cons and a link to each one.</li>
+        <li><strong>Or a table in chat:</strong> copy it and paste it into Excel or Google Sheets.</li>
+      </ul>
+
+      <div class="callout callout-success">
+        <div class="callout-title">Tip: keep it handy</div>
+        Bookmark this page or download the .txt. Then any time you're hunting for something new, paste the prompt into Claude in Chrome and go.
+      </div>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 5 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 6: CLAUDE CODE ════════════ -->
+  <div class="paper" id="path-code">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">06</div>
+        <h2>Claude Code: What You Need</h2>
+      </div>
+      <p class="section-intro">For Claude Code users: the full skill, with Excel output and everything on your own machine. Setup takes about 10 minutes.</p>
+
+      <table>
+        <tr>
+          <th>Requirement</th>
+          <th>What It Is</th>
+          <th>Cost</th>
+        </tr>
+        <tr>
+          <td><strong>Claude Code</strong></td>
+          <td>Anthropic's AI assistant that runs on your computer and can use skills</td>
+          <td>Claude Pro ($20/mo) or higher</td>
+        </tr>
+        <tr>
+          <td><strong>Claude in Chrome</strong></td>
+          <td>Chrome extension that lets Claude use your browser, with your logins</td>
+          <td>Included with paid Claude plans</td>
+        </tr>
+        <tr>
+          <td><strong>Dream Hunter</strong></td>
+          <td>The skill: the playbook that tells Claude how to hunt and build the sheet</td>
+          <td>Yours with this guide</td>
+        </tr>
+      </table>
+
+      <div class="callout callout-warning">
+        <div class="callout-title">Optional extras</div>
+        <strong>Excel output</strong> uses Python (already on every Mac); Claude installs the one helper package for you. <strong>Google Sheets output</strong> works best if you connect Google Drive in Claude's settings. Without it you get a CSV and three clicks to import it.
+      </div>
+
+      <h3>System requirements</h3>
+      <ul>
+        <li><strong>macOS, Windows or Linux</strong></li>
+        <li><strong>Google Chrome</strong> (for Claude in Chrome), or Playwright if you'd rather not use Chrome (page 5)</li>
+        <li>An account on any site that needs a login (Facebook for Marketplace)</li>
+      </ul>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 6 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 5: INSTALL ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">07</div>
+        <h2>Install Claude Code + Chrome</h2>
+      </div>
+      <p class="section-intro">If you already use Claude Code, skip to step 3.</p>
+
+      <h3>Step 1: Install Claude Code</h3>
+      <p>Open your terminal and run:</p>
+      <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+      <p class="text-small text-muted">No npm? Install Node.js 18+ from nodejs.org first, then run the line above.</p>
+
+      <h3>Step 2: Launch and log in</h3>
+      <pre><code>claude
+<span class="cmd-comment"># A browser window opens. Log in with your Claude account.</span></code></pre>
+
+      <h3>Step 3: Add Claude in Chrome</h3>
+      <ol>
+        <li>Install the <strong>Claude</strong> extension from the Chrome Web Store and sign in.</li>
+        <li>In Claude Code, type <code>/chrome</code> and choose to connect.</li>
+        <li>In Chrome, log in to any site you'll hunt that needs an account (like Facebook).</li>
+      </ol>
+
+      <div class="callout callout-info">
+        <div class="callout-title">Rather use Playwright?</div>
+        Playwright opens its own separate browser instead of your Chrome. Add it with one line:
+        <pre style="margin:10px 0 6px;"><code>claude mcp add playwright -- npx @playwright/mcp@latest</code></pre>
+        Restart Claude Code. When a site needs a login, sign in inside the Playwright window yourself.
+      </div>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 7 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 6: INSTALL DREAM HUNTER ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">08</div>
+        <h2>Install Dream Hunter</h2>
+      </div>
+      <p class="section-intro">The skill is one small zip. Installing takes 30 seconds.</p>
+
+      <h3>Option A: One-line install (copy/paste into terminal)</h3>
+      <pre><code>mkdir -p ~/.claude/skills && curl -L -o /tmp/dream-hunter.zip https://rickrobbins.com/skills/dream-hunter/dream-hunter.zip && unzip -o /tmp/dream-hunter.zip -d ~/.claude/skills/</code></pre>
+
+      <h3>Option B: Download and unzip</h3>
+      <ol class="steps">
+        <li>
+          <span class="step-title">Download <code>dream-hunter.zip</code></span>
+          <div style="margin-top:10px;">
+            <a href="https://rickrobbins.com/skills/dream-hunter/dream-hunter.zip" download class="cta-link" style="font-size:12px;padding:10px 24px;">DOWNLOAD THE SKILL &rarr;</a>
+          </div>
+        </li>
+        <li>
+          <span class="step-title">Unzip it into your Claude skills folder</span>
+          <pre><code><span class="cmd-comment"># Create the folder if it doesn't exist</span>
+mkdir -p ~/.claude/skills
+
+<span class="cmd-comment"># Unzip the download into it</span>
+unzip ~/Downloads/dream-hunter.zip -d ~/.claude/skills/</code></pre>
+        </li>
+        <li>
+          <span class="step-title">Check it's installed</span>
+          Start Claude Code and type <code>/dream-hunter</code>. If it shows up, you're set.
+        </li>
+      </ol>
+
+      <div class="callout callout-success">
+        <div class="callout-title">What's inside the zip</div>
+        <code>SKILL.md</code> (the instructions), a playbook for each site (search links, filters and columns), a setup guide, and a small script that builds the spreadsheet. No accounts, no API keys.
+      </div>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 8 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 7: USING IT ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">09</div>
+        <h2>Using Dream Hunter</h2>
+      </div>
+      <p class="section-intro">Here's a real hunt from start to finish.</p>
+
+      <h3>Start a hunt</h3>
+      <pre><code>claude
+> /dream-hunter
+
+<span class="cmd-highlight">Which site? What are you looking for? Excel or Google Sheet?</span>
+
+> Facebook Marketplace. Gray sectional couch, under $400,
+  within 15 miles of 78704. No leather. Google Sheet.</code></pre>
+
+      <h3>What happens next</h3>
+      <ol>
+        <li>Claude opens Marketplace in your Chrome and sets the price, location and radius</li>
+        <li>It checks the filters on screen before collecting anything</li>
+        <li>It scrolls and reads listings at a normal human pace, up to 50</li>
+        <li>It builds your sheet and sends you the link</li>
+      </ol>
+
+      <h3>What you get</h3>
+      <table class="sheet-mock">
+        <tr><th>Title</th><th>Price</th><th>Pros</th><th>Cons</th><th>Link</th></tr>
+        <tr><td>Gray sectional w/ chaise</td><td>$250</td><td style="color:#15803d">Under budget, 2 mi away</td><td style="color:#b91c1c">Small stain on arm</td><td class="lnk">Open listing</td></tr>
+        <tr><td>West Elm Harmony sofa</td><td>$380</td><td style="color:#15803d">Like new, posted today</td><td style="color:#b91c1c">25 min drive</td><td class="lnk">Open listing</td></tr>
+        <tr><td>Modular gray couch</td><td>$175</td><td style="color:#15803d">Best price</td><td style="color:#b91c1c">No close-up photos</td><td class="lnk">Open listing</td></tr>
+        <tr><td colspan="5" class="text-muted" style="text-align:center;">&hellip; 47 more rows</td></tr>
+      </table>
+
+      <pre><code><span class="cmd-highlight">Found 50 listings. Top picks:</span>
+ Best value: Modular gray couch, $175 (no close-up photos)
+ Closest:    Gray sectional w/ chaise, $250 (2 mi)
+ Newest:     West Elm Harmony sofa, $380 (like new)
+
+<span class="cmd-comment">Want me to widen it to 25 miles, or run this again tomorrow?</span></code></pre>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 9 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 8: HUNT IDEAS ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">10</div>
+        <h2>What Will You Hunt?</h2>
+      </div>
+      <p class="section-intro">Anything that's listed somewhere. A few hunts to start with.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-amber">&#128663;</div>
+          <h4>Your Next Car</h4>
+          <p>"Tacoma under $18k, under 120k miles, within 50 miles." CarGurus, Autotrader and Marketplace, side by side.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-blue">&#127968;</div>
+          <h4>Your Next Home</h4>
+          <p>"3 bed, 2 bath under $450k with a yard." Zillow, Redfin or Realtor.com, with days on market in every row.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-green">&#128054;</div>
+          <h4>Your New Best Friend</h4>
+          <p>"Young lab mix, good with kids, within 30 miles." Every adoptable pup on Petfinder, with shelter and link.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-purple">&#128273;</div>
+          <h4>Your Next Apartment</h4>
+          <p>"1 bed under $1,600, pets allowed, near downtown." Apartments.com and Zillow rentals in one list.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-teal">&#128176;</div>
+          <h4>Flips &amp; Side Hustles</h4>
+          <p>"Free furniture and anything under $50 near me." Resellers use it to find inventory before anyone else does.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-red">&#9200;</div>
+          <h4>Daily Deal Alerts</h4>
+          <p>Ask Claude to run the same hunt every morning and show you only what's new since yesterday.</p>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 10 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 9: FAQ ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">11</div>
+        <h2>FAQ</h2>
+      </div>
+      <p class="section-intro">Common questions and straight answers.</p>
+
+      <div class="faq-item">
+        <div class="faq-q">Does Claude see or type my passwords?</div>
+        <div class="faq-a">No. You log in to Facebook (or any site) yourself, in your own browser. Dream Hunter never types, asks for or stores a password.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Is this allowed?</div>
+        <div class="faq-a">It's a personal search assistant: your account, your browser, a normal human pace and about 50 listings at a time, the same as you scrolling. It's not built for bulk scraping or reselling data, and some sites (Facebook, Zillow) prohibit that in their terms. Use it for your own hunts.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What if a site shows a CAPTCHA or "are you human" check?</div>
+        <div class="faq-a">Claude stops and asks you to clear it, then keeps going. It never tries to get around those checks.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Will it message sellers or click anything?</div>
+        <div class="faq-a">No. It only reads. It never messages sellers, clicks "Interested," applies or submits anything unless you ask it to do that specific thing.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Excel or Google Sheets?</div>
+        <div class="faq-a">Your pick, every hunt. Excel lands in your Downloads folder. Google Sheets is easier to share with a partner or family.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">I'm not technical. Can I still do this?</div>
+        <div class="faq-a">If you can copy and paste one line into a terminal, yes. After setup you just talk to Claude in plain English.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can it check for new listings every day?</div>
+        <div class="faq-a">Yes. Ask Claude to run your hunt again and compare it with your last sheet, and you'll see only what's new.</div>
+      </div>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 11 of 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PAGE 10: CTA ════════════ -->
+  <div class="paper">
+    <div class="paper-body">
+      <div class="page-header">
+        <div class="page-num">12</div>
+        <h2>Get Started</h2>
+      </div>
+      <p class="section-intro">You've read the guide. Here's your checklist. New to Claude? You only need <a href="#path-new">pages 4 and 5</a>.</p>
+
+      <h3>Quick-start checklist</h3>
+      <table>
+        <tr>
+          <th style="width: 44px;">&#9744;</th>
+          <th>Step</th>
+          <th style="width: 72px;">Time</th>
+        </tr>
+        <tr><td style="text-align:center;">&#9744;</td><td>Install Claude Code (<code>npm install -g @anthropic-ai/claude-code</code>)</td><td>2 min</td></tr>
+        <tr><td style="text-align:center;">&#9744;</td><td>Log in to Claude Code (follow the browser prompt)</td><td>1 min</td></tr>
+        <tr><td style="text-align:center;">&#9744;</td><td>Add the Claude in Chrome extension and type <code>/chrome</code> to connect</td><td>2 min</td></tr>
+        <tr><td style="text-align:center;">&#9744;</td><td>Install <code>dream-hunter.zip</code> into <code>~/.claude/skills</code></td><td>30 sec</td></tr>
+        <tr><td style="text-align:center;">&#9744;</td><td>Log in to any site that needs it (Facebook for Marketplace)</td><td>1 min</td></tr>
+        <tr><td style="text-align:center;">&#9744;</td><td>Run <code>/dream-hunter</code> and describe your dream find</td><td>3-5 min</td></tr>
+        <tr><td style="text-align:center;">&#9744;</td><td>Open your spreadsheet and pick a winner</td><td style="text-align:center;">&#127942;</td></tr>
+      </table>
+
+      <div class="cta-box">
+        <div style="display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:0 4px 16px rgba(245,158,11,.3);position:relative;">
+          <img src="icon.png" alt="Dream Hunter" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <h3>Download Dream Hunter</h3>
+        <p>Get the <code style="background:rgba(255,255,255,.1);color:#e4e4e7;">dream-hunter</code> skill and start hunting.</p>
+        <a href="https://rickrobbins.com/skills/dream-hunter/dream-hunter.zip" download class="cta-link">DOWNLOAD THE SKILL &rarr;</a>
+        <p style="margin-top: 14px; margin-bottom: 0;"><span class="text-small" style="color: #71717a;">One zip &bull; 14+ sites &bull; Excel or Google Sheets</span></p>
+      </div>
+
+      <hr>
+
+      <p class="text-center" style="margin-top: 16px;">
+        <span class="rr-brand" style="justify-content:center;">
+          <img src="https://rickrobbins.com/rick.jpg" alt="Rick Robbins" class="rr-avatar rr-avatar-dark">
+          <span class="rr-name rr-name-dark">RICK ROBBINS</span>
+        </span>
+        <br>
+        <span class="text-small text-muted">Questions? DM me on Instagram or reply to your download email.</span>
+      </p>
+
+      <div class="page-footer">
+        <span class="logo-inline"><span class="logo-inline-icon"><img src="icon.png" alt="DH"></span><span class="logo-inline-text">Dream Hunter</span></span>
+        <span>Page 12 of 12</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- .doc -->
+
+<script>
+(function() {
+  const gate = document.getElementById('gate');
+  const doc = document.getElementById('docContent');
+  const form = document.getElementById('gateForm');
+  const btn = document.getElementById('gateBtn');
+  const errEl = document.getElementById('gateError');
+  const pageLoaded = Date.now();
+
+  // Check if already unlocked
+  if (localStorage.getItem('dream-hunter-unlocked') === '1') {
+    gate.classList.add('hidden');
+    doc.classList.add('unlocked');
+    return;
+  }
+
+  // Track elapsed time for bot detection
+  form.querySelector('[name="elapsed"]').value = 0;
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    errEl.textContent = '';
+
+    const email = form.email.value.trim();
+    const name = form.name.value.trim();
+    const website = form.website.value; // honeypot
+    const elapsed = Date.now() - pageLoaded;
+
+    if (!email) {
+      errEl.textContent = 'Please enter your email address.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'SENDING...';
+
+    try {
+      const res = await fetch('/.netlify/functions/dream-hunter-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name, website, elapsed })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok && !data.success) {
+        throw new Error(data.error || 'Something went wrong');
+      }
+
+      // Success — unlock the guide
+      localStorage.setItem('dream-hunter-unlocked', '1');
+      gate.classList.add('hidden');
+      doc.classList.add('unlocked');
+
+    } catch (err) {
+      errEl.textContent = err.message || 'Something went wrong. Please try again.';
+      btn.disabled = false;
+      btn.textContent = 'GET THE GUIDE + SKILL FILE';
+    }
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  var b=document.getElementById('copyPrompt'), pre=document.getElementById('dhPrompt');
+  if(!b||!pre) return;
+  b.addEventListener('click',function(){
+    var t=pre.textContent;
+    function ok(){ b.textContent='COPIED ✓'; b.classList.add('done'); setTimeout(function(){ b.textContent='COPY PROMPT'; b.classList.remove('done'); },2200); }
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).then(ok,fallback); } else { fallback(); }
+    function fallback(){ var r=document.createRange(); r.selectNodeContents(pre); var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try{ document.execCommand('copy'); ok(); }catch(e){} sel.removeAllRanges(); }
+  });
+})();
+</script>
+</body>
+</html>
