@@ -288,7 +288,7 @@ h3.sub { font-size: clamp(40px, 4.6vw, 64px); max-width: 16ch; }
 <header id="bar">
   <a class="me" href="https://rickrobbins.com">Rick <span>Robbins</span></a>
   <nav>
-    <a href="#top">Overview</a><a href="#before">Before</a><a href="#os">The platform</a>
+    <a href="#top">Overview</a><a href="#before">Before</a><a href="#os">The platform</a><a href="#belong">Belong</a>
     <a href="#admin">Admin</a><a href="#customer">Customer</a><a href="#ops">Back office</a><a href="#viktor">Viktor</a><a href="#build">The build</a>
   </nav>
   <a class="btn" href="#talk">Let's talk</a>
@@ -411,31 +411,11 @@ h3.sub { font-size: clamp(40px, 4.6vw, 64px); max-width: 16ch; }
   </div>
 </section>
 
-<!-- JOURNEY 1: ADMIN -->
-<section id="admin">
+<!-- BELONG -->
+<section id="belong">
   <div class="wrap">
-    <div class="eyebrow">Journey 1 · The admin</div>
-    <h2 class="wide">One form becomes a <em>live sales page</em></h2>
-    <p class="lede">A host fills in one form. An admin approves it in one click. The platform generates the event's sales page, lists it on the calendar and opens checkout and a roster. No programmer, page builder or VA.</p>
-
-    <div class="feature">
-      <div class="copy rv">
-        <h3>The Events <em>dashboard</em></h3>
-        <p>Pending events wait for approval next to the live calendar. Open one to see its venue, pricing and hosts, preview the sales page it generates, then start the next one from + New Event.</p>
-        <ul class="ticks">
-          <li>Every event's details in one row, editable before it goes live</li>
-          <li>Preview shows the generated sales page exactly as buyers will see it</li>
-          <li>The form ends at "Submit for approval", nothing else to set up</li>
-        </ul>
-      </div>
-      <figure class="rv"><div class="frame" data-full="media/admin-events.mp4">
-        <div class="chrome"><i></i><i></i><i></i><span>community.sacredsons.com/admin/events</span></div>
-        <video src="media/admin-events.mp4" poster="media/admin-events.jpg" muted loop playsinline preload="metadata"></video></div></figure>
-    </div>
-
-    <div class="subsec" id="belong">
       <div class="eyebrow">Belong</div>
-      <h3 class="sub">One profile. <em>A place on the map.</em></h3>
+      <h2 class="wide">One profile. <em>A place on the map.</em></h2>
       <p class="lede">A member's profile is their record, their card in the directory and their pin on the map. It's one identity, built from what they've actually done.</p>
     <div class="feature">
       <div class="copy rv">
@@ -458,24 +438,29 @@ h3.sub { font-size: clamp(40px, 4.6vw, 64px); max-width: 16ch; }
       <figure class="rv"><div class="frame" data-full="media/map.mp4"><video src="media/map.mp4" poster="media/map-v.jpg" muted loop playsinline preload="metadata"></video></div>
         <h3>A <em>global</em> map</h3><p>Members and events worldwide. Find your nearest circle, event or brother.</p></figure>
     </div>
-    <div class="feature flip">
-      <div class="copy rv">
-        <h3>Points replace <em>payouts</em></h3>
-        <p>An internal wallet runs referrals, gifts and refunds in Sacred Sons points. One point is one dollar off at checkout.</p>
-        <ul class="ticks">
-          <li><b>Earned:</b> referral and affiliate codes credit the member who shared them</li>
-          <li><b>Sent:</b> members transfer points to each other, with a note and a branded email</li>
-          <li><b>Gifted:</b> points go out by email as a one-time coupon, even to non-members</li>
-          <li><b>Given out:</b> admins reward members straight from user management</li>
-          <li><b>Refunded:</b> a refund can be issued in points, so the value stays in the company</li>
-        </ul>
-        <p class="serif" style="color:var(--gold2)">No bank details to collect. No payouts to send.</p>
-      </div>
-      <figure class="rv"><div class="frame" data-full="media/wallet.jpg">
-        <div class="chrome"><i></i><i></i><i></i><span>community.sacredsons.com/wallet</span></div>
-        <img src="media/wallet.jpg" alt="My Wallet: send points and mint a coupon" loading="lazy"></div></figure>
-    </div>
+  </div>
+</section>
 
+<!-- JOURNEY 1: ADMIN -->
+<section id="admin">
+  <div class="wrap">
+    <div class="eyebrow">Journey 1 · The admin</div>
+    <h2 class="wide">One form becomes a <em>live sales page</em></h2>
+    <p class="lede">A host fills in one form. An admin approves it in one click. The platform generates the event's sales page, lists it on the calendar and opens checkout and a roster. No programmer, page builder or VA.</p>
+
+    <div class="feature">
+      <div class="copy rv">
+        <h3>The Events <em>dashboard</em></h3>
+        <p>Pending events wait for approval next to the live calendar. Open one to see its venue, pricing and hosts, preview the sales page it generates, then start the next one from + New Event.</p>
+        <ul class="ticks">
+          <li>Every event's details in one row, editable before it goes live</li>
+          <li>Preview shows the generated sales page exactly as buyers will see it</li>
+          <li>The form ends at "Submit for approval", nothing else to set up</li>
+        </ul>
+      </div>
+      <figure class="rv"><div class="frame" data-full="media/admin-events.mp4">
+        <div class="chrome"><i></i><i></i><i></i><span>community.sacredsons.com/admin/events</span></div>
+        <video src="media/admin-events.mp4" poster="media/admin-events.jpg" muted loop playsinline preload="metadata"></video></div></figure>
     </div>
 
     <div class="subsec" id="sales">
@@ -625,6 +610,16 @@ h3.sub { font-size: clamp(40px, 4.6vw, 64px); max-width: 16ch; }
       <figure class="rv"><div class="frame" data-full="media/bug-reports.jpg"><img src="media/bug-reports.jpg" alt="Bug reports and errors" loading="lazy"></div>
         <h3>Self-healing <em>bug reports</em></h3><p>A bug button on every page sends the screenshot, page and account straight to development. The fix ships and the reporter is told when.</p></figure>
     </div>
+    <div class="feature">
+      <div class="copy rv">
+        <h3>Points replace <em>payouts</em></h3>
+        <p>An internal wallet runs referrals, gifts and refunds in Sacred Sons points. One point is one dollar off at checkout.</p>
+        <p class="serif" style="color:var(--gold2)">No bank details to collect. No payouts to send.</p>
+      </div>
+      <figure class="rv"><div class="frame" data-full="media/wallet.jpg">
+        <div class="chrome"><i></i><i></i><i></i><span>community.sacredsons.com/wallet</span></div>
+        <img src="media/wallet.jpg" alt="My Wallet: send points and mint a coupon" loading="lazy"></div></figure>
+    </div>
     <div class="grid3 two">
       <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Intelligent payments</h3></div><p>Prices, coupons, affiliate codes, payment plans and scholarship points, generated on demand. Nothing is pre-built in Stripe.</p></div>
       <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><h3>Smart notifications</h3></div><p>Branded emails go out the moment an action happens, sent natively through the CRM's email API.</p></div>
@@ -646,6 +641,9 @@ h3.sub { font-size: clamp(40px, 4.6vw, 64px); max-width: 16ch; }
           <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><h3>Ask about any customer</h3></div><p>Viktor looks up any customer's full history in the platform and answers in the thread.</p></div>
           <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3>Work where the team works</h3></div><p>No new dashboard to learn. The team asks in Slack, the tool they already use all day.</p></div>
           <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Copy and reports on demand</h3></div><p>Drafts copy and pulls reports when asked, from the same data the platform runs on.</p></div>
+          <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="m10 17 4.5-4.5 1.5 1.5L11.5 18.5H10z"/></svg><h3>Update any landing page</h3></div><p>Ask for a change to a sales or landing page and it goes live on the platform, no editor to open.</p></div>
+          <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 7l2.5 2.5M19 4l2 2"/></svg><h3>Grant access to content</h3></div><p>Unlock a course, cohort or recording for any member by asking, straight from the thread.</p></div>
+          <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 7 10 7 10-7"/></svg><h3>Send email and SMS</h3></div><p>Messages to one member or a whole roster, written and sent through the CRM.</p></div>
         </div>
       </div>
       <div class="apps rv" aria-label="Viktor, Slack and GoHighLevel">
