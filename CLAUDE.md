@@ -56,3 +56,13 @@ Redesign the rickrobbins.com homepage using Claude Code skills.
 | File | Contents |
 |------|----------|
 | (add as you build) | |
+
+---
+
+## Deploying (read before touching the live site)
+
+- rickrobbins.com deploys **only** from this GitHub repo (`ricker89/rickrobbins.com`, branch `main`). Netlify builds every push.
+- **Never** run `netlify deploy` against the rickrobbins-com site (id `48d13870-1ea1-4dbd-ad60-6e4e9612c404`), from any folder. A manual upload replaces the whole site and deletes whatever that folder lacks.
+- To add something to the site, copy it into this repo, commit and push. Work built elsewhere either moves in here as a subfolder or gets its own Netlify site.
+- Undo = `git revert` + push, or republish an older deploy in Netlify.
+- Large source files (PSDs, full-size screenshots) stay in Dropbox, not here.

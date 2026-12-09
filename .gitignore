@@ -7,8 +7,6 @@
 # PSD source files
 *.psd
 
-# Upwork portfolio (generated)
-upwork-portfolio/
 
 # Large files (over 5MB, stay in Dropbox only)
 herovideo.mp4

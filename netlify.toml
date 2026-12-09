@@ -1,5 +1,7 @@
 [build]
   publish = "."
+  # Keep private notes and tooling off the public site (they stay in the repo).
+  command = "rm -rf .claude CLAUDE.md Untitled .gitignore"
   functions = "netlify/functions"
 
 [functions]
