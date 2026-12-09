@@ -1,7 +1,7 @@
 [build]
   publish = "."
-  # Keep private notes and tooling off the public site (they stay in the repo).
-  command = "rm -rf .claude CLAUDE.md Untitled .gitignore"
+  # Keep notes and tooling off the public site (they stay in the repo). Removes every CLAUDE.md, at any depth.
+  command = "find . -name CLAUDE.md -not -path './.git/*' -delete; rm -rf .claude .githooks Untitled .gitignore"
   functions = "netlify/functions"
 
 [functions]

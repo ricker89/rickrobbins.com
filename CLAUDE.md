@@ -63,6 +63,19 @@ Redesign the rickrobbins.com homepage using Claude Code skills.
 
 - rickrobbins.com deploys **only** from this GitHub repo (`ricker89/rickrobbins.com`, branch `main`). Netlify builds every push.
 - **Never** run `netlify deploy` against the rickrobbins-com site (id `48d13870-1ea1-4dbd-ad60-6e4e9612c404`), from any folder. A manual upload replaces the whole site and deletes whatever that folder lacks.
-- To add something to the site, copy it into this repo, commit and push. Work built elsewhere either moves in here as a subfolder or gets its own Netlify site.
+- To add something to the site, put it in this repo, commit and push. Work built elsewhere either moves in here as a subfolder or gets its own Netlify site.
 - Undo = `git revert` + push, or republish an older deploy in Netlify.
 - Large source files (PSDs, full-size screenshots) stay in Dropbox, not here.
+- This repo is **public on GitHub**. Anything committed can be read by anyone, even if the site doesn't show it.
+
+## How projects are organised (Rick, 2026-12-09)
+- **One folder per project, at the path of its URL.** Example: `case-studies/sacred-sons/` is rickrobbins.com/case-studies/sacred-sons/. Folder names are lowercase with hyphens (no spaces).
+- **Everything for a project lives in that folder.** Public files (the page, `media/`, `fonts/`) sit at the top. Everything behind it (raw captures, source videos, scripts, unused files) goes in that folder's `_private/`.
+- **`_private/` never goes online:** `.gitignore` ignores it everywhere, and `.githooks/pre-commit` and `.githooks/pre-push` refuse any commit containing it (`core.hooksPath` = `.githooks`; on a fresh clone run `git config core.hooksPath .githooks`). Never use `--no-verify`, `git add -f` on `_private`, or edit those rules to get around this.
+- Start new projects directly in their folder here (with a `_private/`), not in a random folder elsewhere. Moving files: `mv` and then verify, never copy (copies drift apart).
+- Each project folder gets a short `CLAUDE.md` (public in the repo, stripped from the website by the build) and, if needed, `_private/CLAUDE.md` for sensitive notes.
+
+| Project | Folder |
+|---|---|
+| Sacred Sons case study | `case-studies/sacred-sons/` |
+| Lead magnets | `skills/<name>/` |

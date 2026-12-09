@@ -36,3 +36,6 @@ Thumbs.db
 
 # Node
 node_modules/
+
+# Private project material (captures, raw video, scripts). Never committed, never published.
+_private/

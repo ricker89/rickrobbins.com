@@ -1,0 +1,9 @@
+#!/bin/sh
+# Refuse any commit that contains a file inside a _private folder.
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)_private/')
+if [ -n "$bad" ]; then
+  echo "BLOCKED: these files are inside a _private folder and must never be committed:" >&2
+  echo "$bad" | head -20 >&2
+  echo "Unstage them with: git reset -- <path>" >&2
+  exit 1
+fi
