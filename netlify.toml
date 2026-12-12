@@ -42,3 +42,9 @@
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
+
+# Viktor x Rick job-application page (static export of the Viktor-Interview app)
+[[redirects]]
+  from = "/victor-and-rick"
+  to = "/viktor-and-rick/"
+  status = 301

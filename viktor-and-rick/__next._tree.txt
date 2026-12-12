@@ -1,0 +1,10 @@
+:HL["/viktor-and-rick/_next/static/chunks/1bl69k2zyme2y.css","style"]
+:HL["/viktor-and-rick/_next/static/chunks/1r0gxoadwc1s2.css","style"]
+:HL["/viktor-and-rick/_next/static/chunks/2pp1eciexn686.css","style"]
+:HL["/viktor-and-rick/rick/people/rick-headshot.jpg","image"]
+:HL["/viktor-and-rick/assets/brand/logos/viktor-avatar-color.svg","image",{"fetchPriority":"high"}]
+:HL["/viktor-and-rick/assets/brand/logos/viktor-logo-pure-white.svg","image",{"fetchPriority":"high"}]
+:HL["/viktor-and-rick/rick/people/rick.jpg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"viktor-and-rick","h":96,"c":"$Q2"}]]
+0:{"b":"6YFNOhBWhlJhKxCCPkxTq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" viewBox="0 0 1440 740" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g filter="url(#wash-blur-bottom)">
+    <path d="M695.597 646.19C258.348 688.26 12.0329 607.096 -56.4686 561.254C-175.956 540.653 -246.242 593.241 -190.682 715.765C-135.123 838.289 301.993 842.987 1100.92 789.496C1899.84 736.005 1457.03 489.511 1362.31 480.475C1267.6 471.44 1242.16 593.602 695.597 646.19Z" fill="url(#blob-bottom)"/>
+  </g>
+  <defs>
+    <filter id="wash-blur-bottom" x="-25%" y="-40%" width="150%" height="180%">
+      <feGaussianBlur stdDeviation="41"/>
+    </filter>
+    <radialGradient id="blob-bottom" cx="0" cy="0" r="1" gradientTransform="matrix(162.239 356.883 -2497.86 132.485 716.62 465.117)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFBB98"/>
+      <stop offset="0.0642857" stop-color="#FFBB98"/>
+      <stop offset="0.507143" stop-color="#9E84FF"/>
+      <stop offset="0.803571" stop-color="#6E47FF"/>
+      <stop offset="1" stop-color="#150079"/>
+    </radialGradient>
+  </defs>
+</svg>
