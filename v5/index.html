@@ -54,7 +54,6 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 .cap{position:absolute;inset:auto 20px clamp(22px,4.5vh,48px);display:grid;justify-items:center;gap:14px;text-align:center;opacity:0;pointer-events:none}
 .cap>*{pointer-events:auto}
 .cap h3{margin:0;font-size:clamp(21px,1.9vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.2}.cap p{color:var(--soft);font-size:16px}
-@media(min-aspect-ratio:85/100){#work .cap:not(.show)>div:first-child{display:none}}
 #spot{display:none;padding:6px;border-radius:99px}.cap.open #spot{display:flex}.cap.open .name{display:none}
 #brand{width:min(280px,64vw);height:44px;border:0;background:none;outline:0;text-align:center;font:500 17px var(--f);letter-spacing:-.012em;color:inherit}#brand::placeholder{color:#86868b}#spot:focus-within{box-shadow:0 0 0 2px var(--ink)}
 .name{padding:12px 24px 13px;border-radius:22px}
@@ -80,7 +79,7 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 #dark{position:absolute;inset:0;background:radial-gradient(ellipse 70% 52% at 50% 46%,#1d1a14,#0b0a0a 62%,#060606)}
 #stage>*{position:absolute}
 #one{left:0;right:0;top:50%;text-align:center;padding:0 24px;pointer-events:none}
-#one h2{white-space:nowrap;font-size:clamp(30px,min(9.6vw,15vh),124px);letter-spacing:-.045em;line-height:1;padding-bottom:.1em;background:linear-gradient(95deg,#fff 20%,#f1d9a0 55%,#fff 85%);background-size:220% 100%;background-position:var(--g,0%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+#one h2{white-space:nowrap;display:inline-block;font-size:clamp(24px,min(7.4vw,14vh),108px);letter-spacing:-.045em;line-height:1;padding-bottom:.1em;background:linear-gradient(95deg,#fff 20%,#f1d9a0 55%,#fff 85%);background-size:220% 100%;background-position:var(--g,0%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 #say{left:0;right:0;top:50%;padding:0 24px;text-align:center}#say p{max-width:40ch;margin:auto;font-size:clamp(18px,1.9vw,26px);line-height:1.4;letter-spacing:-.02em;color:#a1a1a6;text-wrap:balance}
 .scr{left:50%;top:50%;margin:0;border-radius:14px;will-change:transform,opacity}
 .scr>div{overflow:hidden;border-radius:inherit;background:#0d0c0a;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.7);transition:box-shadow .25s}
@@ -95,16 +94,16 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 .cine header.glass{background:rgba(44,44,50,.55);color:#f5f5f7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 12px 36px rgba(0,0,0,.4)}.cine header nav a{color:#f5f5f7}.cine header nav a:hover{color:#fff}.cine header .btn{background:#f5f5f7;color:#1d1d1f}.cine #lamp{color:#ffd98a}
 .night #stage{background:#09090d}
 </style>
-<section id="portal" aria-label="Featured work: the Sacred Sons Portal"><div id="stage">
+<section id="portal" aria-label="Featured work: Custom Business Platform"><div id="stage">
 <div id="dark"></div>
-<div id="one"><h2>Sacred Sons Portal</h2></div>
+<div id="one"><h2>Custom Business Platform</h2></div>
 <div id="say"><p>One platform that runs a global men’s organization. Designed, built, and wired to an AI agent by Rick.</p></div>
 <figure class="scr" id="film" data-v="tour" data-t="One member’s journey"><div><video muted loop playsinline preload="none" aria-label="Main screen"></video></div><figcaption aria-live="polite">One member’s journey</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="map" data-t="Every member, mapped" aria-label="Show on the main screen: Every member, mapped"><div><video muted loop playsinline preload="none"></video></div><figcaption>Every member, mapped</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="admin" data-t="Self-publishing events" aria-label="Show on the main screen: Self-publishing events"><div><video muted loop playsinline preload="none"></video></div><figcaption>Self-publishing events</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="checkout" data-t="Checkout on demand" aria-label="Show on the main screen: Checkout on demand"><div><video muted loop playsinline preload="none"></video></div><figcaption>Checkout on demand</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="floor" data-t="The codebase, mapped" aria-label="Show on the main screen: The codebase, mapped"><div><video muted loop playsinline preload="none"></video></div><figcaption>The codebase, mapped</figcaption></figure>
-<div id="sum"><ul><li><b>28</b>tools replaced</li><li><b>218,000</b>lines of code</li><li><b>3,000+</b>histories rebuilt</li></ul><a class="btn" href="https://rickrobbins.com/viktor-and-rick/sacred-sons/">Explore the case study</a></div>
+<div id="sum"><ul><li><b>28</b>tools replaced</li><li><b>218,000</b>lines of code</li><li><b>3,000+</b>histories rebuilt</li></ul><a class="btn" href="#visit">Build one like this</a></div>
 </div></section>
 
 <style>
@@ -138,10 +137,10 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 #bar i{position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
 #ba{display:none;padding:3px;border-radius:99px;background:rgba(0,0,0,.06)}#ba button{min-height:38px;padding:0 14px;font-size:15px;color:var(--soft)}#ba button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}.has #ba{display:flex}
 #out{width:44px;padding:0;background:rgba(0,0,0,.06)}#out:hover{background:rgba(0,0,0,.12)}
-#sc{height:100%;padding-top:60px;overflow-y:auto;overscroll-behavior:contain;outline:0;-webkit-overflow-scrolling:touch}#sc img{width:100%}
-#pl{padding:clamp(64px,8vw,120px) 24px clamp(80px,9vw,130px);text-align:center}#pl p{max-width:40ch;margin:0 auto 32px;font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.02em;text-wrap:pretty}#pl button{background:var(--pale)}#cs{display:none}.reel #cs{display:inline-flex}.reel #bar{background:#fff}.reel #up{display:none}.reel #sc{background:#0b0a0a}.reel #pl{background:#fff}#im video{display:block;width:100%;aspect-ratio:16/9;background:#0b0a0a}#im ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);list-style:none;margin:0;padding:clamp(12px,2.4vw,26px)}#im li{color:#a1a1a6;font-size:14px;text-align:center}#im li video{border-radius:10px;margin-bottom:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}#pl button:hover{background:#e8e8ed}
+#sc{height:100%;padding-top:60px;overflow-y:auto;overscroll-behavior:contain;outline:0;-webkit-overflow-scrolling:touch}#sc img{width:100%}#im div{overflow:hidden}#im img{display:block}
+#pl{padding:clamp(64px,8vw,120px) 24px clamp(80px,9vw,130px);text-align:center}#pl p{max-width:40ch;margin:0 auto 32px;font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.02em;text-wrap:pretty}#pl button{background:var(--pale)}#cs{display:none}.reel #cs{display:inline-flex}.reel #bar{background:#fff}.reel #up{display:none}.reel #sc{background:#0b0a0a}.reel #pl{background:#fff}#im video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 0;background:#0b0a0a}#im ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);list-style:none;margin:0;padding:clamp(12px,2.4vw,26px)}#im li{color:#a1a1a6;font-size:14px;text-align:center}#im li video{border-radius:10px;margin-bottom:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}#pl button:hover{background:#e8e8ed}
 </style>
-<dialog id="in" aria-labelledby="it"><div id="win"><div id="bar" class="glass"><h2 id="it"></h2><div id="ba" role="group" aria-label="Version"><button id="bf" aria-pressed="false">Before</button><button id="af" aria-pressed="true">After</button></div><button id="out" aria-label="Close and go back to the gallery"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg></button><i id="pg"></i></div><div id="sc" tabindex="0"><div id="im"></div><div id="pl"><p id="ix"></p><a class="btn" id="cs" href="https://rickrobbins.com/viktor-and-rick/sacred-sons/">Explore the case study</a><button id="up">Back to the top</button></div></div></div></dialog>
+<dialog id="in" aria-labelledby="it"><div id="win"><div id="bar" class="glass"><h2 id="it"></h2><div id="ba" role="group" aria-label="Version"><button id="bf" aria-pressed="false">Before</button><button id="af" aria-pressed="true">After</button></div><button id="out" aria-label="Close and go back to the gallery"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg></button><i id="pg"></i></div><div id="sc" tabindex="0"><div id="im"></div><div id="pl"><p id="ix"></p><button class="btn" id="cs">Build one like this</button><button id="up">Back to the top</button></div></div></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>const IMG={
@@ -161,8 +160,6 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 "neil": "/v5/media/neil.jpg",
 "portal-1": "/v5/media/portal-1.jpg",
 "rick": "/v5/media/rick.jpg",
-"sacredsons-1": "/v5/media/sacredsons-1.jpg",
-"sacredsons-full": "/v5/media/sacredsons-full.jpg",
 "shems-1": "/v5/media/shems-1.jpg",
 "shems-full": "/v5/media/shems-full.jpg",
 "thriving-1": "/v5/media/thriving-1.jpg",
@@ -181,6 +178,7 @@ const VID={
 "tile": "/v5/media/tile.mp4",
 "vince": "/v5/media/vince.mp4",
 "shems": "/v5/media/shems.mp4",
+"yura": "/v5/media/yura.mp4",
 "apex": "/v5/media/apex.mp4",
 "eger": "/v5/media/eger.mp4",
 "map-hi": "/case-studies/sacred-sons/media/map.mp4",
@@ -198,19 +196,18 @@ const VID={
 };</script>
 <script>{
 // First wall: image id, name, kind, description. Images live in IMG above: <id>-1 is the tile, <id>-full is the whole page.
-// A sixth value is a video id: that tile plays on the wall. Tiles without one scroll slowly through their own page while you stand in front of them.
+// A sixth value is a video id: that tile plays on the wall. In the viewer it plays as the page's header, with the rest of the page below it (HEAD says where it ends).
 // A fifth value is the image id of the old site: that tile redesigns itself when a visitor arrives. The last entry is the open spot.
 const WORK=[
 ['vince-co','Vince Chafin','Speaker and facilitator','Brand and website for a transformational speaker with 25 years of work behind him. It opens on the moment the work is about: two men, mid embrace.','','vince'],
-['portal','Sacred Sons Portal','Community platform','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','tile'],
+['portal','Custom Business Platform','Community, courses, payments','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','tile'],
 ['shems','Shems Heartwell','Relationship coach','Full website for couples guide Shems Heartwell. It opens under a breaking wave, with light coming through the water.','','shems'],
-['yura','Mama Yura','Healing arts center, Peru','Website for an off-grid healing arts center in the Peruvian Amazon. Built to feel like arriving: hands, leaves, and smoke before a word of explanation.'],
+['yura','Mama Yura','Healing arts center, Peru','Website for an off-grid healing arts center in the Peruvian Amazon. Built to feel like arriving: hands, leaves, and smoke before a word of explanation.','','yura'],
 ['apex','Apex Athlete Group','Athlete representation','Brand site for a boutique athlete representation and development firm. One cinematic opening, three partners, nothing else in the way.','','apex'],
 ['wwa','Walking With Anthony','Spinal cord injury nonprofit','Website for a nonprofit funding the therapy that insurance will not. The donation form sits in the first screen, where the decision happens.'],
 ['cellevate','Cellevate','Contrast therapy','Landing page for a hot and cold contrast therapy studio, moving a visitor from pain to one $29 session.'],
 ['eger','Edith Eger Foundation','Legacy project','A home for the life and continuing work of Dr. Edith Eger, set in a garden rose and given room to breathe.','','eger'],
 ['bridal','Bridal FIT','Coaching program','Program site for a bridal movement and mindset method, dressed like the day it prepares you for.'],
-['sacredsons','Sacred Sons','Brand and website','Full brand identity and website for a global men’s organization. Designed to move men from curiosity to commitment.'],
 ['thriving','Thriving in Relationship','Course sales page','Sales page for a course by Shems Heartwell, wrapped in a painted wave that closes into a heart.'],
 ['jenn','Jenn Robbins','Actor and teaching artist','Portfolio for an actor, writer, and creative producer. House lights down, spotlight on.'],
 ['','Your brand','This spot is open','','']];
@@ -219,9 +216,9 @@ const SPOT=WORK.length-1;
 const WORDS=[
 ['alex','Alex Morrison','Expert Fundraising','It’s such a gift for us to have you in on this process. The way that you frame things has cracked open for us how to make everything better, and how to make people’s experience better. It’s been a real joy collaborating with you and having your perspective and excellence in production in this process. It’s really been awesome for us. Thank you.'],
 ['vince','Vince Chafin','Speaker, author, coach','People really like you and they look up to you. People like being with you and they like working with you. There’s clearly something in your integrity, responsibility, and accountability that people trust you and they want to be with you and work with you. And you’re calm. I don’t think I’ve ever seen you excited or mad or dysregulated in any way.'],
-['kale','Kale Ka’alekahi','Co-founder, Sacred Sons','Who’s one of the smartest guys I know? It’s you. You’re brilliant in so many ways, it’s unreal. I have an admiration and a respect for you because of your brilliance. There’s depth and there’s a level of sharing that I don’t get to experience with many people, but I have that with you.'],
-['neil','Neil Christiansen','Co-founder, Sacred Sons','This has been the most collaborative two years that the co-founders have had with any individual on multiple levels, from a personal connective place as friends all the way up to the high vision with a lot of integration necessary for us to get there. And yes, I do see you as the one that has architected this alongside us.'],
-['adam','Adam Jackson','Co-founder, Sacred Sons','Rick, working with you is the shit. You’re awesome. You fucking kill it. We have the potential to do great things, and we have done some great things, and we’re gonna do more. We’ve worked with some badass collaborators, and you’re the best.'],
+['kale','Kale Ka’alekahi','Co-founder','Who’s one of the smartest guys I know? It’s you. You’re brilliant in so many ways, it’s unreal. I have an admiration and a respect for you because of your brilliance. There’s depth and there’s a level of sharing that I don’t get to experience with many people, but I have that with you.'],
+['neil','Neil Christiansen','Co-founder','This has been the most collaborative two years that the co-founders have had with any individual on multiple levels, from a personal connective place as friends all the way up to the high vision with a lot of integration necessary for us to get there. And yes, I do see you as the one that has architected this alongside us.'],
+['adam','Adam Jackson','Co-founder','Rick, working with you is the shit. You’re awesome. You fucking kill it. We have the potential to do great things, and we have done some great things, and we’re gonna do more. We’ve worked with some badass collaborators, and you’re the best.'],
 ['','Frank Kern','Digital marketer, 2012','Hey Rick, I’ve been watching what you do and I have to say, your work is some of the best I’ve ever seen in personal branding. The way you capture who someone really is and translate that online is remarkable. Would love to connect.'],
 ['rick','Rick Robbins','','One of the longest careers in personal branding. Rick has traveled the world building brand websites for entrepreneurs, coaches, thought leaders, and creators. His mission now is to help people use AI to become the fullest expression of themselves, without becoming a carbon copy of everybody else.']];
 for(const k in VID)if(/^data:video/.test(VID[k])){const b=atob(VID[k].split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);VID[k]=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}
@@ -236,7 +233,9 @@ const from=(r,b)=>({transform:`translate(${r.x-b.left}px,${r.y-b.top}px) scale($
 const SCREENS=[['map','Every member, mapped'],['admin','Self-publishing events'],['checkout','Checkout on demand'],['floor','The codebase, mapped']];
 const reel=()=>{$('im').innerHTML=`<video src="${VID.tour}" poster="${VID['tour-p']||''}" controls autoplay muted loop playsinline aria-label="A 70 second film following one member through the platform"></video><ul>${SCREENS.map(([k,t])=>`<li><video src="${VID[k]}" poster="${VID[k+'-p']}" autoplay muted loop playsinline></video>${t}</li>`).join('')}</ul>`};
 dlg.addEventListener('close',()=>{$('im').innerHTML=''});
-const isFilm=a=>a[0]==='portal',show=(a,old)=>{win.classList.toggle('reel',isFilm(a));if(isFilm(a)){reel();sc.scrollTop=0;return}$('im').innerHTML=`<img src="${IMG[(old?a[4]:a[0])+'-full']}" alt="Full-length screenshot of the ${old?'old ':''}${a[1]} website">`;sc.scrollTop=0;$('bf').setAttribute('aria-pressed',!!old);$('af').setAttribute('aria-pressed',!old)};
+// playing headers in the viewer: how much of the video to show, and where the full-page image picks up below it (shares of the page width)
+const HEAD={vince:[.625,.625],shems:[.625,.546],yura:[.588,.686],apex:[.625,.625]};
+const isFilm=a=>a[0]==='portal',show=(a,old)=>{win.classList.toggle('reel',isFilm(a));if(isFilm(a)){reel();sc.scrollTop=0;return}const hd=!old&&!still&&HEAD[a[5]];$('im').innerHTML=(hd?`<video style="aspect-ratio:1/${hd[0]}" src="${VID[a[5]]}" poster="${IMG[a[0]+'-1']}" autoplay muted loop playsinline aria-hidden="true"></video>`:'')+`<div><img${hd?` style="margin-top:${-hd[1]*100}%"`:''} src="${IMG[(old?a[4]:a[0])+'-full']}" alt="Full-length screenshot of the ${old?'old ':''}${a[1]} website"></div>`;sc.scrollTop=0;$('bf').setAttribute('aria-pressed',!!old);$('af').setAttribute('aria-pressed',!old)};
 $('bf').onclick=()=>show(WORK[+dlg.dataset.i],true);$('af').onclick=()=>show(WORK[+dlg.dataset.i],false);
 function open(i){if(i===SPOT){$('visit').scrollIntoView({behavior:still?'auto':'smooth'});return}const a=WORK[i],r=rectOf(i);win.classList.toggle('has',!!a[4]);dlg.dataset.i=i;closing=false;
   dlg.showModal();show(a,false);$('it').textContent=a[1];$('ix').textContent=a[3];$('pg').style.transform='';sc.focus({preventScroll:true});if(still)return;
@@ -245,7 +244,7 @@ function open(i){if(i===SPOT){$('visit').scrollIntoView({behavior:still?'auto':'
 function shut(){if(closing)return;const r=rectOf(+dlg.dataset.i);if(still||!r){dlg.close();return}
   closing=true;const o={duration:440,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'},an=win.animate([to,from(r,win.getBoundingClientRect())],o),fd=dlg.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],o);
   an.onfinish=()=>{dlg.close();an.cancel();fd.cancel();closing=false}}
-$('out').onclick=shut;$('up').onclick=()=>sc.scrollTo({top:0,behavior:still?'auto':'smooth'});
+$('out').onclick=shut;$('cs').onclick=()=>{dlg.close();$('visit').scrollIntoView({behavior:still?'auto':'smooth'})};$('up').onclick=()=>sc.scrollTo({top:0,behavior:still?'auto':'smooth'});
 dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
 sc.addEventListener('scroll',()=>{$('pg').style.transform=`scaleX(${sc.scrollTop/Math.max(1,sc.scrollHeight-sc.clientHeight)})`},{passive:true});
 
@@ -297,8 +296,8 @@ room.prepend(gl.domElement);const aniso=gl.capabilities.getMaxAnisotropy();
 const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=aniso;return t},B=o=>new T.MeshBasicMaterial(o);
 const bend=(g,rb)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getX(i)/rb;p.setX(i,rb*Math.sin(t));p.setZ(i,rb-rb*Math.cos(t))}return g};
 const wallT=tex(canvas(8,512,c=>{const g=c.createLinearGradient(0,0,0,512);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#fafafb');g.addColorStop(1,'#ececf0');c.fillStyle=g;c.fillRect(0,0,8,512)}));
-let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,films=[],rolls=[],rl=null,setSpot=null,wt=0,wAt=0;
-function build(){if(world){scene.remove(world,mir)}for(const f of films)f.v.remove();films=[];rolls=[];rl=null;hits=[];world=new T.Group();
+let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,films=[],tiles=[],hv=-1,setSpot=null,wt=0,wAt=0,last=0;
+function build(){if(world){scene.remove(world,mir)}for(const f of films)f.v.remove();films=[];hits=[];tiles=[];world=new T.Group();
   W=words&&tall?3.5:4.8;H=words&&tall?4.6:3;CY=.62+H/2;
   const wall=new T.Mesh(new T.CylinderGeometry(R,R,16,96,1,true),B({map:wallT,side:T.BackSide}));wall.position.y=8;world.add(wall);
   const PX=words?(tall?1120:1600):1200,PY=Math.round(PX*H/W),rad=PX*.03;
@@ -313,44 +312,40 @@ function build(){if(world){scene.remove(world,mir)}for(const f of films)f.v.remo
     const set=t=>{t.anisotropy=aniso;fm.map=t;fm.color.set(0xffffff);fm.needsUpdate=true;dirty=true};
     if(!words&&a[5]){const v=document.createElement('video');for(const k of['muted','loop','playsinline'])v.setAttribute(k,'');v.muted=true;v.preload='auto';v.style.cssText='position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';v.setAttribute('aria-hidden','true');room.append(v);
       films.push({v,i,at:-1,t:null,src:VID[a[5]],go(){const t=this.t=new T.Texture(v);t.generateMipmaps=false;t.minFilter=T.LinearFilter;set(t)}})}
-    else if(!words&&i!==SPOT&&!old)rolls[i]={id:a[0],fm};
     if(old){wave={i,u:fm.uniforms};[[a[4],'a'],[a[0],'b']].forEach(([id,k])=>pic(id+'-1').then(im=>{if(im){const t=new T.Texture(im);t.anisotropy=aniso;t.needsUpdate=true;fm.uniforms[k].value=t;dirty=true}}))}
     else if(!words&&i===SPOT){setSpot=()=>{if(fm.map)fm.map.dispose();set(tex(spotPane(1440,900)))};setSpot()}
     else if(words)(a[0]?pic(a[0]):Promise.resolve(null)).then(im=>set(tex(pane(a,im,PX,PY))));else pic(a[0]+'-1').then(im=>{if(im){const t=new T.Texture(im);t.needsUpdate=true;set(t)}});
-    if(!words){if(i===SPOT){world.add(g);return}const lb=new T.Mesh(lg,B({map:tex(canvas(552,240,c=>{c.fillStyle='rgba(255,255,255,.96)';rr(c,2,2,548,236,34);c.fill();c.strokeStyle='#dcdce1';c.lineWidth=2;c.stroke();c.fillStyle='#1d1d1f';c.font=`600 40px ${FONT}`;c.fillText(a[1],36,104,480);c.fillStyle='#6e6e73';c.font=`400 29px ${FONT}`;c.fillText(a[2],36,156,480)})),transparent:true}));lb.position.set(W/2+.95,-.8,.66);lb.rotation.y=-.28;lb.renderOrder=3;g.add(lb)}
-    world.add(g)});
+    if(!words){if(i===SPOT){tiles[i]=g;world.add(g);return}const lb=new T.Mesh(lg,B({map:tex(canvas(552,240,c=>{c.fillStyle='rgba(255,255,255,.96)';rr(c,2,2,548,236,34);c.fill();c.strokeStyle='#dcdce1';c.lineWidth=2;c.stroke();c.fillStyle='#1d1d1f';c.font=`600 40px ${FONT}`;c.fillText(a[1],36,104,480);c.fillStyle='#6e6e73';c.font=`400 29px ${FONT}`;c.fillText(a[2],36,156,480)})),transparent:true}));lb.position.set(W/2+.95,-.8,.66);lb.rotation.y=-.28;lb.renderOrder=3;g.add(lb)}
+    tiles[i]=g;world.add(g)});
   scene.add(world);mir=world.clone();mir.scale.y=-1;scene.add(mir);dirty=true}
 /* polished floor: the room again, upside down, under a milky sheet */
 const floor=new T.Mesh(new T.CircleGeometry(R,96),B({color:0xf6f6f8,transparent:true,opacity:.74}));floor.rotation.x=-Math.PI/2;floor.renderOrder=5;scene.add(floor);
 const ring=new T.Mesh(new T.RingGeometry(R-.06,R,128),B({color:0xb8b9c0,transparent:true,opacity:.5,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;ring.renderOrder=6;scene.add(ring);
-const unit=()=>innerHeight*.85;
+const unit=()=>innerHeight*.7;
 function size(){w=room.clientWidth;h=room.clientHeight;gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();el.style.height=unit()*(N+.15)+h+'px';const t=cam.aspect<.85;if(t!==tall){tall=t;build()}dirty=true}
 const top=()=>el.getBoundingClientRect().top+scrollY,target=()=>cl((scrollY-top())/unit(),0,N);   // 0 = entrance, 1..N = pieces
 const toPiece=i=>scrollTo({top:top()+unit()*(i+1),behavior:still?'auto':'smooth'}),at=new T.Vector3();
-function play(){if(still)return false;let ch=false;for(const f of films){const v=f.v,on=pos<1?f.i<3:Math.abs(pos-1-f.i)<1.4;if(!on){if(!v.paused)v.pause();continue}
+function play(){if(still)return false;let ch=false;for(const f of films){const v=f.v,on=Math.abs(Math.max(0,pos-1)-f.i)<(tall?1.3:2.2);if(!on){if(!v.paused)v.pause();continue}
     if(!v.src)v.src=f.src;if(v.paused)v.play().catch(()=>{});if(v.readyState<2||!v.videoWidth)continue;if(!f.t)f.go();if(v.currentTime===f.at)continue;f.at=v.currentTime;f.t.needsUpdate=true;ch=true}return ch}
-// still sites: once you stop at one, its page glides down about three screens, then back to the top, on a loop
-function roll(now){if(still||words)return false;if(rl&&Math.abs(pos-1-rl.i)>.55){if(rl.t){rl.r.fm.map=rl.base;rl.t.dispose()}rl=null;return true}
-  const i=Math.round(pos-1),q=rolls[i];if(!rl){if(!q||pos<.9||Math.abs(pos-1-i)>.05)return false;const me=rl={i,r:q,t0:0};pic(q.id+'-full').then(im=>{if(rl!==me||!im)return;me.im=im;me.c=document.createElement('canvas');me.c.width=1120;me.c.height=700;me.x=me.c.getContext('2d');me.t0=performance.now()+700});return false}
-  if(!rl.im||now<rl.t0||!q)return false;const im=rl.im,vh=im.width*.625,max=Math.min(im.height-vh,vh*3.2),T1=max/vh*3600,k=(now-rl.t0)%(T1+4400),y=k<T1?max*ss(k/T1):k<T1+1200?max:k<T1+2600?max*(1-ss((k-T1-1200)/1400)):0;
-  if(y===rl.y)return false;rl.y=y;rl.x.drawImage(im,0,y,im.width,vh,0,0,1120,700);if(!rl.t){rl.base=rl.r.fm.map;const t=rl.t=new T.CanvasTexture(rl.c);t.generateMipmaps=false;t.minFilter=T.LinearFilter;rl.r.fm.map=t}rl.t.needsUpdate=true;return true}
+// the piece under the pointer leans out of the wall a little
+function lift(){let ch=false;if(!words)tiles.forEach((g,i)=>{const t=i===hv?1.045:1,k=g.scale.x;if(k===t)return;g.scale.setScalar(Math.abs(t-k)<.0006?t:k+(t-k)*.14);ch=true});return ch}
 function wash(now){if(!wave||still)return false;const d=Math.abs(pos-1-wave.i),u=wave.u;if(d>.8){if(u.p.value){u.p.value=0;cap0()}wt=0;wAt=0;return false}
   if(d<.06&&!wt)wt=now+900;if(!wt)return false;const k=cl((now-wt)/3000),p=k<=0?0:k>=1?1:.5-.5*Math.cos(Math.PI*Math.pow(k,.9));const ch=p!==u.p.value;u.p.value=p;u.t.value=(now-wt)/1000;const st=p>.5?1:0;if(st!==wAt){wAt=st;cap0()}return ch||now<wt}
 function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);cap.classList.toggle('open',cur===SPOT);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=cur===SPOT?'Claim this spot':isFilm(a)?'Watch the film':'View full site'}
-function place(){const hz=v*cam.aspect,D=Math.max(W/(2*hz*.88),H/(2*v*(words?.56:.5)));
-  const k=Math.floor(pos),f=pos-k,e=ss(cl((f-.16)/.68)),go=k+e,her=ss(1-cl(go)),p=Math.max(0,go-1),m=pos>1?Math.pow(Math.sin(Math.PI*e),2):0;  // each piece holds still for a beat
-  const a=lerp(p*STEP,tall?0:STEP,her),d=lerp(D+m*1.2,tall?21:19,her),back=a-m*.85,la=a+m*.22;
+function place(){const hz=v*cam.aspect,D=words?Math.max(W/(2*hz*.88),tall?0:10):Math.max(12.4,W/(2*hz*.8));  // one steady distance: nothing zooms until a piece is opened
+  const go=pos,her=ss(1-cl(go)),p=Math.max(0,go-1),a=p*STEP,d=lerp(D,Math.max(D+2,tall?21:19),her),back=a,la=a;
   cam.position.set(Math.sin(back)*(R-d)+tx*.35*Math.cos(a),lerp(CY+.1,2.3,her)-ty*.2,-Math.cos(back)*(R-d)+tx*.35*Math.sin(a));
-  at.set(Math.sin(la)*R,lerp(CY-2*D*v*.06,CY+2*19*v*(tall?(words?.2:.3):.3),her),-Math.cos(la)*R);cam.lookAt(at);
-  room.style.setProperty('--dy',lerp(tall?38:42,tall?80:82,her)+'%');room.style.setProperty('--k',lerp(.08,.32,her));const ho=cl(1-pos*2.6),r=Math.round(go),n=r-1,co=pos<.5?0:cl(1-Math.abs(go-r)*5);
+  at.set(Math.sin(la)*R,lerp(CY-2*D*v*(words?.06:tall?.07:.05),CY+2*19*v*(tall?(words?.2:.3):.3),her),-Math.cos(la)*R);cam.lookAt(at);
+  room.style.setProperty('--dy',lerp(tall?38:42,tall?80:82,her)+'%');room.style.setProperty('--k',lerp(.08,.32,her));const ho=cl(1-pos*2.6),r=Math.round(go),n=r-1,co=pos<.55?0:cl((.5-Math.abs(go-r))*9);
   hero.style.opacity=ho;if(hint)hint.style.opacity=ho;cap.style.opacity=co;cap.style.visibility=co<.05?'hidden':'visible';
   if(n!==cur&&n>=0){cur=n;if(words)q('.pill span').textContent=`${n+1} of ${N}`;else cap0();prev.disabled=n===0;next.disabled=n===N-1}}
-function tick(){requestAnimationFrame(tick);if(!seen||dlg.open&&!dirty)return;const t=target(),dp=t-pos;pos=still||Math.abs(dp)<.0005?t:pos+dp*.11;tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
-  const nw=performance.now(),a1=wash(nw),a3=play(),a4=roll(nw),wv=a1||a3||a4;if(!dirty&&!wv&&Math.abs(dp)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}
+function tick(){requestAnimationFrame(tick);const nw=performance.now(),dt=Math.min(.06,(nw-last)/1000);last=nw;if(!seen||dlg.open&&!dirty)return;const t=target(),dp=t-pos;pos=still||Math.abs(dp)<.0005?t:pos+dp*(1-Math.exp(-5*dt));tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
+  const a1=wash(nw),a3=play(),a4=lift(),wv=a1||a3||a4;if(!dirty&&!wv&&Math.abs(dp)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}
 const pv=new T.Vector3(),rect=i=>{const b=hits[i];if(!b)return null;b.updateWorldMatrix(true,false);const P=(x,y)=>{pv.set(x,y,.2).applyMatrix4(b.matrixWorld).project(cam);return[(pv.x+1)/2*w,(1-pv.y)/2*h]},[x,y]=P(-W/2,H/2),[x2]=P(W/2,H/2);return x2>x?{x,y:y+room.getBoundingClientRect().top,w:x2-x}:null};
 const ray=new T.Raycaster(),pick=e=>{const r=gl.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const o=ray.intersectObjects(hits)[0];return o?o.object.userData.i:-1};
 gl.domElement.addEventListener('click',e=>{const i=pick(e);if(i<0)return;if(!words&&i===SPOT)cur===i&&pos>.9?$('brand').focus():toPiece(i);else if(!words)open(i);else if(i!==cur||pos<.9)toPiece(i)});
-if(matchMedia('(hover:hover)').matches)room.addEventListener('pointermove',e=>{if(!still){mx=e.clientX/w*2-1;my=e.clientY/h*2-1}const i=pick(e);gl.domElement.style.cursor=i<0||words&&i===cur?'':'pointer'});
+if(matchMedia('(hover:hover)').matches)room.addEventListener('pointermove',e=>{if(!still){mx=e.clientX/w*2-1;my=e.clientY/h*2-1}const i=hv=pick(e);gl.domElement.style.cursor=i<0||words&&i===cur?'':'pointer'});
+room.addEventListener('pointerleave',()=>{hv=-1});
 prev.onclick=()=>toPiece(cur-1);next.onclick=()=>toPiece(cur+1);if(!words)q('.go').onclick=()=>open(cur);
 addEventListener('keydown',e=>{if(e.target.id==='brand')return;const t=el.getBoundingClientRect();if(dlg.open||t.top>innerHeight/2||t.bottom<innerHeight/2)return;const c=pos<.5?-1:cur;if(e.key==='ArrowRight'&&c<N-1)toPiece(c+1);if(e.key==='ArrowLeft'&&c>0)toPiece(c-1)});
 const io=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;dirty=true;if(!seen)for(const f of films)f.v.pause()});io.observe(room);
