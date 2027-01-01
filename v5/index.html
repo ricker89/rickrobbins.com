@@ -179,6 +179,7 @@ const VID={
 "tour": "/case-studies/sacred-sons/media/tour.mp4",
 "tour-p": "/case-studies/sacred-sons/media/tour.jpg",
 "tile": "/v5/media/tile.mp4",
+"vince": "/v5/media/vince.mp4",
 "map-hi": "/case-studies/sacred-sons/media/map.mp4",
 "admin-hi": "/case-studies/sacred-sons/media/admin-events.mp4",
 "checkout-hi": "/case-studies/sacred-sons/media/checkout.mp4",
@@ -194,10 +195,10 @@ const VID={
 };</script>
 <script>{
 // First wall: image id, name, kind, description. Images live in IMG above: <id>-1 is the tile, <id>-full is the whole page.
-// A sixth value is a video id: that tile plays on the wall and opens the film.
+// A sixth value is a video id: that tile plays on the wall. Tiles without one scroll slowly through their own page while you stand in front of them.
 // A fifth value is the image id of the old site: that tile redesigns itself when a visitor arrives. The last entry is the open spot.
 const WORK=[
-['vince-co','Vince Chafin','Speaker and facilitator','Brand and website for a transformational speaker with 25 years of work behind him. It opens on the moment the work is about: two men, mid embrace.'],
+['vince-co','Vince Chafin','Speaker and facilitator','Brand and website for a transformational speaker with 25 years of work behind him. It opens on the moment the work is about: two men, mid embrace.','','vince'],
 ['portal','Sacred Sons Portal','Community platform','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','tile'],
 ['shems','Shems Heartwell','Relationship coach','Full website for couples guide Shems Heartwell. It opens under a breaking wave, with light coming through the water.'],
 ['yura','Mama Yura','Healing arts center, Peru','Website for an off-grid healing arts center in the Peruvian Amazon. Built to feel like arriving: hands, leaves, and smoke before a word of explanation.'],
@@ -232,7 +233,7 @@ const from=(r,b)=>({transform:`translate(${r.x-b.left}px,${r.y-b.top}px) scale($
 const SCREENS=[['map','Every member, mapped'],['admin','Self-publishing events'],['checkout','Checkout on demand'],['floor','The codebase, mapped']];
 const reel=()=>{$('im').innerHTML=`<video src="${VID.tour}" poster="${VID['tour-p']||''}" controls autoplay muted loop playsinline aria-label="A 70 second film following one member through the platform"></video><ul>${SCREENS.map(([k,t])=>`<li><video src="${VID[k]}" poster="${VID[k+'-p']}" autoplay muted loop playsinline></video>${t}</li>`).join('')}</ul>`};
 dlg.addEventListener('close',()=>{$('im').innerHTML=''});
-const show=(a,old)=>{win.classList.toggle('reel',!!a[5]);if(a[5]){reel();sc.scrollTop=0;return}$('im').innerHTML=`<img src="${IMG[(old?a[4]:a[0])+'-full']}" alt="Full-length screenshot of the ${old?'old ':''}${a[1]} website">`;sc.scrollTop=0;$('bf').setAttribute('aria-pressed',!!old);$('af').setAttribute('aria-pressed',!old)};
+const isFilm=a=>a[0]==='portal',show=(a,old)=>{win.classList.toggle('reel',isFilm(a));if(isFilm(a)){reel();sc.scrollTop=0;return}$('im').innerHTML=`<img src="${IMG[(old?a[4]:a[0])+'-full']}" alt="Full-length screenshot of the ${old?'old ':''}${a[1]} website">`;sc.scrollTop=0;$('bf').setAttribute('aria-pressed',!!old);$('af').setAttribute('aria-pressed',!old)};
 $('bf').onclick=()=>show(WORK[+dlg.dataset.i],true);$('af').onclick=()=>show(WORK[+dlg.dataset.i],false);
 function open(i){if(i===SPOT){$('visit').scrollIntoView({behavior:still?'auto':'smooth'});return}const a=WORK[i],r=rectOf(i);win.classList.toggle('has',!!a[4]);dlg.dataset.i=i;closing=false;
   dlg.showModal();show(a,false);$('it').textContent=a[1];$('ix').textContent=a[3];$('pg').style.transform='';sc.focus({preventScroll:true});if(still)return;
@@ -293,8 +294,8 @@ room.prepend(gl.domElement);const aniso=gl.capabilities.getMaxAnisotropy();
 const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=aniso;return t},B=o=>new T.MeshBasicMaterial(o);
 const bend=(g,rb)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getX(i)/rb;p.setX(i,rb*Math.sin(t));p.setZ(i,rb-rb*Math.cos(t))}return g};
 const wallT=tex(canvas(8,512,c=>{const g=c.createLinearGradient(0,0,0,512);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#fafafb');g.addColorStop(1,'#ececf0');c.fillStyle=g;c.fillRect(0,0,8,512)}));
-let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,film=null,setSpot=null,wt=0,wAt=0;
-function build(){if(world){scene.remove(world,mir)}hits=[];world=new T.Group();
+let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,films=[],rolls=[],rl=null,setSpot=null,wt=0,wAt=0;
+function build(){if(world){scene.remove(world,mir)}for(const f of films)f.v.remove();films=[];rolls=[];rl=null;hits=[];world=new T.Group();
   W=words&&tall?3.5:4.8;H=words&&tall?4.6:3;CY=.62+H/2;
   const wall=new T.Mesh(new T.CylinderGeometry(R,R,16,96,1,true),B({map:wallT,side:T.BackSide}));wall.position.y=8;world.add(wall);
   const PX=words?(tall?1120:1600):1200,PY=Math.round(PX*H/W),rad=PX*.03;
@@ -308,7 +309,8 @@ function build(){if(world){scene.remove(world,mir)}hits=[];world=new T.Group();
     const old=!words&&a[4],fm=old?new T.ShaderMaterial({...WAVE,transparent:true,uniforms:{a:{value:wallT},b:{value:wallT},m:{value:mask},p:{value:still?1:0},t:{value:0}}}):B({color:0xe8e8ed,alphaMap:mask,transparent:true,alphaTest:.02}),f=new T.Mesh(pg,fm);f.position.z=.1+LAY*.014;f.renderOrder=3.5;f.userData.i=i;hits.push(f);g.add(f);
     const set=t=>{t.anisotropy=aniso;fm.map=t;fm.color.set(0xffffff);fm.needsUpdate=true;dirty=true};
     if(!words&&a[5]){const v=document.createElement('video');for(const k of['muted','loop','playsinline'])v.setAttribute(k,'');v.muted=true;v.preload='auto';v.style.cssText='position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';v.setAttribute('aria-hidden','true');room.append(v);
-      film={v,i,at:-1,t:null,src:VID[a[5]],go(){const t=this.t=new T.Texture(v);t.generateMipmaps=false;t.minFilter=T.LinearFilter;set(t)}}}
+      films.push({v,i,at:-1,t:null,src:VID[a[5]],go(){const t=this.t=new T.Texture(v);t.generateMipmaps=false;t.minFilter=T.LinearFilter;set(t)}})}
+    else if(!words&&i!==SPOT&&!old)rolls[i]={id:a[0],fm};
     if(old){wave={i,u:fm.uniforms};[[a[4],'a'],[a[0],'b']].forEach(([id,k])=>pic(id+'-1').then(im=>{if(im){const t=new T.Texture(im);t.anisotropy=aniso;t.needsUpdate=true;fm.uniforms[k].value=t;dirty=true}}))}
     else if(!words&&i===SPOT){setSpot=()=>{if(fm.map)fm.map.dispose();set(tex(spotPane(1440,900)))};setSpot()}
     else if(words)(a[0]?pic(a[0]):Promise.resolve(null)).then(im=>set(tex(pane(a,im,PX,PY))));else pic(a[0]+'-1').then(im=>{if(im){const t=new T.Texture(im);t.needsUpdate=true;set(t)}});
@@ -322,11 +324,16 @@ const unit=()=>innerHeight*.85;
 function size(){w=room.clientWidth;h=room.clientHeight;gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();el.style.height=unit()*(N+.15)+h+'px';const t=cam.aspect<.85;if(t!==tall){tall=t;build()}dirty=true}
 const top=()=>el.getBoundingClientRect().top+scrollY,target=()=>cl((scrollY-top())/unit(),0,N);   // 0 = entrance, 1..N = pieces
 const toPiece=i=>scrollTo({top:top()+unit()*(i+1),behavior:still?'auto':'smooth'}),at=new T.Vector3();
-function play(){if(!film||still)return false;const v=film.v,on=pos<2.2||Math.abs(pos-1-film.i)<1.4;if(on&&!v.src)v.src=film.src;if(!on){if(!v.paused)v.pause();return false}
-  if(v.paused)v.play().catch(()=>{});if(v.readyState<2||!v.videoWidth)return false;if(!film.t)film.go();if(v.currentTime===film.at)return false;film.at=v.currentTime;film.t.needsUpdate=true;return true}
+function play(){if(still)return false;let ch=false;for(const f of films){const v=f.v,on=pos<1?f.i<3:Math.abs(pos-1-f.i)<1.4;if(!on){if(!v.paused)v.pause();continue}
+    if(!v.src)v.src=f.src;if(v.paused)v.play().catch(()=>{});if(v.readyState<2||!v.videoWidth)continue;if(!f.t)f.go();if(v.currentTime===f.at)continue;f.at=v.currentTime;f.t.needsUpdate=true;ch=true}return ch}
+// still sites: once you stop at one, its page glides down about three screens, then back to the top, on a loop
+function roll(now){if(still||words)return false;if(rl&&Math.abs(pos-1-rl.i)>.55){if(rl.t){rl.r.fm.map=rl.base;rl.t.dispose()}rl=null;return true}
+  const i=Math.round(pos-1),q=rolls[i];if(!rl){if(!q||pos<.9||Math.abs(pos-1-i)>.05)return false;const me=rl={i,r:q,t0:0};pic(q.id+'-full').then(im=>{if(rl!==me||!im)return;me.im=im;me.c=document.createElement('canvas');me.c.width=1120;me.c.height=700;me.x=me.c.getContext('2d');me.t0=performance.now()+700});return false}
+  if(!rl.im||now<rl.t0||!q)return false;const im=rl.im,vh=im.width*.625,max=Math.min(im.height-vh,vh*3.2),T1=max/vh*3600,k=(now-rl.t0)%(T1+4400),y=k<T1?max*ss(k/T1):k<T1+1200?max:k<T1+2600?max*(1-ss((k-T1-1200)/1400)):0;
+  if(y===rl.y)return false;rl.y=y;rl.x.drawImage(im,0,y,im.width,vh,0,0,1120,700);if(!rl.t){rl.base=rl.r.fm.map;const t=rl.t=new T.CanvasTexture(rl.c);t.generateMipmaps=false;t.minFilter=T.LinearFilter;rl.r.fm.map=t}rl.t.needsUpdate=true;return true}
 function wash(now){if(!wave||still)return false;const d=Math.abs(pos-1-wave.i),u=wave.u;if(d>.8){if(u.p.value){u.p.value=0;cap0()}wt=0;wAt=0;return false}
   if(d<.06&&!wt)wt=now+900;if(!wt)return false;const k=cl((now-wt)/3000),p=k<=0?0:k>=1?1:.5-.5*Math.cos(Math.PI*Math.pow(k,.9));const ch=p!==u.p.value;u.p.value=p;u.t.value=(now-wt)/1000;const st=p>.5?1:0;if(st!==wAt){wAt=st;cap0()}return ch||now<wt}
-function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);cap.classList.toggle('open',cur===SPOT);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=cur===SPOT?'Claim this spot':a[5]?'Watch the film':'View full site'}
+function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);cap.classList.toggle('open',cur===SPOT);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=cur===SPOT?'Claim this spot':isFilm(a)?'Watch the film':'View full site'}
 function place(){const hz=v*cam.aspect,D=Math.max(W/(2*hz*.88),H/(2*v*(words?.56:.5)));
   const k=Math.floor(pos),f=pos-k,e=ss(cl((f-.16)/.68)),go=k+e,her=ss(1-cl(go)),p=Math.max(0,go-1),m=pos>1?Math.pow(Math.sin(Math.PI*e),2):0;  // each piece holds still for a beat
   const a=lerp(p*STEP,tall?0:STEP,her),d=lerp(D+m*1.2,tall?21:19,her),back=a-m*.85,la=a+m*.22;
@@ -336,14 +343,14 @@ function place(){const hz=v*cam.aspect,D=Math.max(W/(2*hz*.88),H/(2*v*(words?.56
   hero.style.opacity=ho;if(hint)hint.style.opacity=ho;cap.style.opacity=co;cap.style.visibility=co<.05?'hidden':'visible';
   if(n!==cur&&n>=0){cur=n;if(words)q('.pill span').textContent=`${n+1} of ${N}`;else cap0();prev.disabled=n===0;next.disabled=n===N-1}}
 function tick(){requestAnimationFrame(tick);if(!seen||dlg.open&&!dirty)return;const t=target(),dp=t-pos;pos=still||Math.abs(dp)<.0005?t:pos+dp*.11;tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
-  const nw=performance.now(),a1=wash(nw),a3=play(),wv=a1||a3;if(!dirty&&!wv&&Math.abs(dp)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}
+  const nw=performance.now(),a1=wash(nw),a3=play(),a4=roll(nw),wv=a1||a3||a4;if(!dirty&&!wv&&Math.abs(dp)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}
 const pv=new T.Vector3(),rect=i=>{const b=hits[i];if(!b)return null;b.updateWorldMatrix(true,false);const P=(x,y)=>{pv.set(x,y,.2).applyMatrix4(b.matrixWorld).project(cam);return[(pv.x+1)/2*w,(1-pv.y)/2*h]},[x,y]=P(-W/2,H/2),[x2]=P(W/2,H/2);return x2>x?{x,y:y+room.getBoundingClientRect().top,w:x2-x}:null};
 const ray=new T.Raycaster(),pick=e=>{const r=gl.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const o=ray.intersectObjects(hits)[0];return o?o.object.userData.i:-1};
 gl.domElement.addEventListener('click',e=>{const i=pick(e);if(i<0)return;if(!words&&i===SPOT)cur===i&&pos>.9?$('brand').focus():toPiece(i);else if(!words)open(i);else if(i!==cur||pos<.9)toPiece(i)});
 if(matchMedia('(hover:hover)').matches)room.addEventListener('pointermove',e=>{if(!still){mx=e.clientX/w*2-1;my=e.clientY/h*2-1}const i=pick(e);gl.domElement.style.cursor=i<0||words&&i===cur?'':'pointer'});
 prev.onclick=()=>toPiece(cur-1);next.onclick=()=>toPiece(cur+1);if(!words)q('.go').onclick=()=>open(cur);
 addEventListener('keydown',e=>{if(e.target.id==='brand')return;const t=el.getBoundingClientRect();if(dlg.open||t.top>innerHeight/2||t.bottom<innerHeight/2)return;const c=pos<.5?-1:cur;if(e.key==='ArrowRight'&&c<N-1)toPiece(c+1);if(e.key==='ArrowLeft'&&c>0)toPiece(c-1)});
-const io=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;dirty=true;if(!seen&&film)film.v.pause()});io.observe(room);
+const io=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;dirty=true;if(!seen)for(const f of films)f.v.pause()});io.observe(room);
 const ro=new ResizeObserver(size);ro.observe(room);size();pos=target();tick();
 return{rect,toPiece,redraw:build,spot:()=>setSpot&&setSpot()}}
 
