@@ -8,8 +8,8 @@ Single page at rickrobbins.com/v5/. Plain HTML, CSS and JS plus Three.js r128 fr
 - A sixth value is a video id. That tile plays its header on the wall. In the viewer the header plays on top and the page screenshot continues below it (`HEAD` holds where each one joins). `portal` opens the film instead.
 - The camera keeps one steady distance. Nothing zooms until a piece is opened.
 - The room grows to fit the number of entries (12 now). Past about 14 the walk gets long.
-- `#portal` is the featured Custom Business Platform section. Don't name the client anywhere in the page copy (Rick, 2027-01-01). Its film and main-screen videos load from `/case-studies/sacred-sons/media/` and `/viktor-and-rick/rick/sacred-sons/`, so don't move those files.
+- `#portal` is the featured Custom Business Platform section. Don't name the client anywhere in the page copy (Rick, 2027-01-01). Its main film is `media/film.mp4` (poster `media/film.jpg`): to swap in a new cut, replace those two files. The side screens' large versions load from `/case-studies/sacred-sons/media/`, so don't move those files.
 - The wall is a closed ring. Scrolling walks one lap, then the page continues. Drag, swipe, sideways wheel, arrow keys and the arrow buttons turn it either way without end.
-- The last `WORK` row (`me`) is Rick's photo. It hangs to the left of the first piece and opens his bio.
+- The first `WORK` row (`me`) is Rick's photo. It sits front and centre in the hero and opens his bio.
 - The words wall shows each speaker's portrait with the quote as a museum label. `FOC` holds each face position and crop.
 - `noindex` is on while this is a preview. Remove that line if this becomes the homepage.
