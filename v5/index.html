@@ -41,21 +41,12 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 .room{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#fff,#f5f5f7)}
 .room canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .hero{position:absolute;inset:clamp(100px,15vh,170px) 24px auto;text-align:center;display:grid;justify-items:center;gap:20px;pointer-events:none}
-.hero h1,.hero h2{font-size:clamp(40px,min(6.2vw,9.6vh),88px);max-width:14ch}
-.me{position:relative;aspect-ratio:1;--r:clamp(22px,2.5vw,36px);border-radius:var(--r);box-shadow:0 2px 6px rgba(30,32,44,.14),0 28px 54px -16px rgba(30,32,44,.42)}
-.me img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.me::before,.me::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.me::before{padding:clamp(7px,.85vw,12px);background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.16) 32%,rgba(20,26,40,.12) 62%,rgba(10,14,26,.5));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.me::after{box-shadow:inset 1px 1px 1px rgba(255,255,255,.85),inset -1px -1px 1px rgba(0,0,0,.45),inset 0 0 22px rgba(10,14,26,.2)}
-.night .me{box-shadow:0 28px 54px -14px #000}
-#work .me{width:clamp(100px,15svh,140px)}
-@media(min-aspect-ratio:85/100){#work .hero{inset:clamp(96px,15vh,170px) max(6vw,24px) auto;max-width:1280px;margin:auto;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(36px,6vw,96px);text-align:left;justify-items:start;align-items:center}#work .hero h1{align-self:end;max-width:none;font-size:clamp(38px,min(5.1vw,9.2vh),76px)}#work .hero p{align-self:start}#work .me{grid-column:2;grid-row:1/3;width:min(40vh,31vw,400px)}}
+.hero h1,.hero h2{font-size:clamp(42px,min(6.6vw,11vh),100px);max-width:15ch}
+@media(min-aspect-ratio:85/100){#work .hero{top:clamp(92px,13.5vh,150px)}#work .hero h1{max-width:26ch;text-wrap:balance}}
 .hero p{max-width:46ch;color:var(--soft);font-size:clamp(17px,1.5vw,21px);text-wrap:balance}
 .cap{position:absolute;inset:auto 20px clamp(22px,4.5vh,48px);display:grid;justify-items:center;gap:14px;text-align:center;opacity:0;pointer-events:none}
 .cap>*{pointer-events:auto}
 .cap h3{margin:0;font-size:clamp(21px,1.9vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.2}.cap p{color:var(--soft);font-size:16px}
-#spot{display:none;padding:6px;border-radius:99px}.cap.open #spot{display:flex}.cap.open .name{display:none}
-#brand{width:min(280px,64vw);height:44px;border:0;background:none;outline:0;text-align:center;font:500 17px var(--f);letter-spacing:-.012em;color:inherit}#brand::placeholder{color:#86868b}#spot:focus-within{box-shadow:0 0 0 2px var(--ink)}
 .name{padding:12px 24px 13px;border-radius:22px}
 .pill{display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px}.pill span{min-width:96px;font-size:15px;color:#424245;font-variant-numeric:tabular-nums}
 .pill .r{width:44px;padding:0;font-size:18px}.pill .r:hover{background:#fff9}.pill .r[disabled]{opacity:.25;cursor:default;background:none}
@@ -69,9 +60,9 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 <header id="top" class="glass"><a href="#work">Rick Robbins</a><nav><a href="#work">Work</a><a href="#portal">Platform</a><a href="#voice">Philosophy</a><a href="#words">Words</a><a href="#about" id="toAbout">About</a></nav><button id="lamp" aria-pressed="false" aria-label="After hours: turn the gallery lights off" title="After hours"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M17 11.9A7.4 7.4 0 0 1 8.1 3a7.4 7.4 0 1 0 8.9 8.9z"/></svg></button><a class="btn" href="#visit">Work with Rick</a></header>
 <main>
 <section id="work" class="walk" aria-label="Gallery of work"><div class="room">
-  <div class="hero"><div class="me"><img src="/v5/media/me.jpg" alt="Rick Robbins working on his laptop, city skyline behind him"></div><h1>Unlock the highest expression of your brand.</h1><p>I build websites, platforms, and marketing systems for coaches, educators, and mission-driven brands.</p></div>
-  <div class="cap"><div class="glass name"><h3></h3><p></p></div><div id="spot" class="glass"><input id="brand" maxlength="26" autocomplete="off" autocapitalize="words" aria-label="Your brand name" placeholder="Type your brand name"></div><div class="pill glass"><button class="r prev" aria-label="Previous piece">←</button><button class="btn go">View full site</button><button class="r next" aria-label="Next piece">→</button></div></div>
-  <p class="hint">Scroll to walk. Tap any piece to open it.</p><div class="flat"></div></div></section>
+  <div class="hero"><h1>Unlock the highest expression of your brand.</h1><p>I build websites, platforms, and marketing systems for coaches, educators, and mission-driven brands.</p></div>
+  <div class="cap"><div class="glass name"><h3></h3><p></p></div><div class="pill glass"><button class="r prev" aria-label="Previous piece">←</button><button class="btn go">View full site</button><button class="r next" aria-label="Next piece">→</button></div></div>
+  <p class="hint">Scroll or drag to walk. Tap any piece to open it.</p><div class="flat"></div></div></section>
 
 <style>
 #portal{position:relative;height:430vh;background:#060606}
@@ -125,7 +116,7 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 #visit .btn{min-height:54px;padding:0 30px;font-size:17px}#visit .m{margin:22px 0 0;font-size:16px;max-width:none}
 main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;margin:clamp(130px,18vw,240px) auto 0;padding-top:16px;border-top:1px solid #d2d2d7;font-size:14px;color:var(--soft)}main>section>footer span{margin-right:auto;padding:8px 0}main>section>footer a{padding:8px 0}main>section>footer a:hover{color:#000}@media(max-width:600px){main>section>footer span{width:100%}}
 </style>
-<section id="visit"><h2>Ready to unearth your gold?</h2><p>No pitch, no pressure. Just a conversation about who you are and what’s possible.</p><a class="btn" id="book" href="mailto:rick@rickrobbins.com?subject=15-minute%20call">Book a 15-minute call</a><p class="m">rick@rickrobbins.com</p>
+<section id="visit"><h2>Ready to unearth your gold?</h2><p>No pitch, no pressure. Just a conversation about who you are and what’s possible.</p><a class="btn" href="mailto:rick@rickrobbins.com?subject=15-minute%20call">Book a 15-minute call</a><p class="m">rick@rickrobbins.com</p>
 <footer><span>© 2027 Rick Robbins</span><a href="https://instagram.com/aspiritslife">Instagram</a><a href="https://linkedin.com/in/robbinsrick">LinkedIn</a><a href="mailto:rick@rickrobbins.com">Email</a></footer></section>
 </main>
 
@@ -157,6 +148,8 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 "jenn-1": "/v5/media/jenn-1.jpg",
 "jenn-full": "/v5/media/jenn-full.jpg",
 "kale": "/v5/media/kale.jpg",
+"kern": "/v5/media/kern.jpg",
+"me-1": "/v5/media/me-1.jpg",
 "neil": "/v5/media/neil.jpg",
 "portal-1": "/v5/media/portal-1.jpg",
 "rick": "/v5/media/rick.jpg",
@@ -197,7 +190,7 @@ const VID={
 <script>{
 // First wall: image id, name, kind, description. Images live in IMG above: <id>-1 is the tile, <id>-full is the whole page.
 // A sixth value is a video id: that tile plays on the wall. In the viewer it plays as the page's header, with the rest of the page below it (HEAD says where it ends).
-// A fifth value is the image id of the old site: that tile redesigns itself when a visitor arrives. The last entry is the open spot.
+// A fifth value is the image id of the old site: that tile redesigns itself when a visitor arrives. The last entry is Rick's photo, which hangs to the left of the first piece. The wall is a closed ring, so it loops forever.
 const WORK=[
 ['vince-co','Vince Chafin','Speaker and facilitator','Brand and website for a transformational speaker with 25 years of work behind him. It opens on the moment the work is about: two men, mid embrace.','','vince'],
 ['portal','Custom Business Platform','Community, courses, payments','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','tile'],
@@ -210,8 +203,8 @@ const WORK=[
 ['bridal','Bridal FIT','Coaching program','Program site for a bridal movement and mindset method, dressed like the day it prepares you for.'],
 ['thriving','Thriving in Relationship','Course sales page','Sales page for a course by Shems Heartwell, wrapped in a painted wave that closes into a heart.'],
 ['jenn','Jenn Robbins','Actor and teaching artist','Portfolio for an actor, writer, and creative producer. House lights down, spotlight on.'],
-['','Your brand','This spot is open','','']];
-const SPOT=WORK.length-1;
+['me','Rick Robbins','The person behind the work','']];
+const ME=WORK.length-1;
 // Second wall: image id, name, role, full text. The last one is the portrait.
 const WORDS=[
 ['alex','Alex Morrison','Expert Fundraising','It’s such a gift for us to have you in on this process. The way that you frame things has cracked open for us how to make everything better, and how to make people’s experience better. It’s been a real joy collaborating with you and having your perspective and excellence in production in this process. It’s really been awesome for us. Thank you.'],
@@ -219,7 +212,7 @@ const WORDS=[
 ['kale','Kale Ka’alekahi','Co-founder','Who’s one of the smartest guys I know? It’s you. You’re brilliant in so many ways, it’s unreal. I have an admiration and a respect for you because of your brilliance. There’s depth and there’s a level of sharing that I don’t get to experience with many people, but I have that with you.'],
 ['neil','Neil Christiansen','Co-founder','This has been the most collaborative two years that the co-founders have had with any individual on multiple levels, from a personal connective place as friends all the way up to the high vision with a lot of integration necessary for us to get there. And yes, I do see you as the one that has architected this alongside us.'],
 ['adam','Adam Jackson','Co-founder','Rick, working with you is the shit. You’re awesome. You fucking kill it. We have the potential to do great things, and we have done some great things, and we’re gonna do more. We’ve worked with some badass collaborators, and you’re the best.'],
-['','Frank Kern','Digital marketer, 2012','Hey Rick, I’ve been watching what you do and I have to say, your work is some of the best I’ve ever seen in personal branding. The way you capture who someone really is and translate that online is remarkable. Would love to connect.'],
+['kern','Frank Kern','Digital marketer, 2012','Hey Rick, I’ve been watching what you do and I have to say, your work is some of the best I’ve ever seen in personal branding. The way you capture who someone really is and translate that online is remarkable. Would love to connect.'],
 ['rick','Rick Robbins','','One of the longest careers in personal branding. Rick has traveled the world building brand websites for entrepreneurs, coaches, thought leaders, and creators. His mission now is to help people use AI to become the fullest expression of themselves, without becoming a carbon copy of everybody else.']];
 for(const k in VID)if(/^data:video/.test(VID[k])){const b=atob(VID[k].split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);VID[k]=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}
 for(const e of['touchend','click'])addEventListener(e,()=>{for(const v of document.querySelectorAll('.room>video,#film video'))if(v.src&&v.paused)v.play().catch(()=>{})},{passive:true});
@@ -237,7 +230,7 @@ dlg.addEventListener('close',()=>{$('im').innerHTML=''});
 const HEAD={vince:[.625,.625],shems:[.625,.546],yura:[.588,.686],apex:[.625,.625]};
 const isFilm=a=>a[0]==='portal',show=(a,old)=>{win.classList.toggle('reel',isFilm(a));if(isFilm(a)){reel();sc.scrollTop=0;return}const hd=!old&&!still&&HEAD[a[5]];$('im').innerHTML=(hd?`<video style="aspect-ratio:1/${hd[0]}" src="${VID[a[5]]}" poster="${IMG[a[0]+'-1']}" autoplay muted loop playsinline aria-hidden="true"></video>`:'')+`<div><img${hd?` style="margin-top:${-hd[1]*100}%"`:''} src="${IMG[(old?a[4]:a[0])+'-full']}" alt="Full-length screenshot of the ${old?'old ':''}${a[1]} website"></div>`;sc.scrollTop=0;$('bf').setAttribute('aria-pressed',!!old);$('af').setAttribute('aria-pressed',!old)};
 $('bf').onclick=()=>show(WORK[+dlg.dataset.i],true);$('af').onclick=()=>show(WORK[+dlg.dataset.i],false);
-function open(i){if(i===SPOT){$('visit').scrollIntoView({behavior:still?'auto':'smooth'});return}const a=WORK[i],r=rectOf(i);win.classList.toggle('has',!!a[4]);dlg.dataset.i=i;closing=false;
+function open(i){if(i===ME){$('toAbout').click();return}const a=WORK[i],r=rectOf(i);win.classList.toggle('has',!!a[4]);dlg.dataset.i=i;closing=false;
   dlg.showModal();show(a,false);$('it').textContent=a[1];$('ix').textContent=a[3];$('pg').style.transform='';sc.focus({preventScroll:true});if(still)return;
   dlg.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'});
   if(r)win.animate([from(r,win.getBoundingClientRect()),to],{duration:700,easing:'cubic-bezier(.5,0,.1,1)'})}
@@ -253,29 +246,16 @@ const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.heig
 const pics={},pic=id=>pics[id]||(pics[id]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=IMG[id]}));
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
 const wrap=(c,t,w)=>{const o=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){o.push(l);l=x}else l=n}o.push(l);return o};
-/* a pane of frosted glass: the person's own photo, melted down to light, under a white haze */
-function pane(a,im,w,h){return canvas(w,h,c=>{const me=a[0]==='rick',tall=h>w,pad=tall?84:112;
-  c.fillStyle='#eef0f4';c.fillRect(0,0,w,h);
-  if(im){let s=canvas(5,5,x=>{x.imageSmoothingQuality='high';x.drawImage(im,0,0,5,5)});s=canvas(40,40,x=>{x.imageSmoothingQuality='high';x.drawImage(s,0,0,40,40)});c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(s,-w*.1,-h*.1,w*1.2,h*1.2)}
-  const g=c.createLinearGradient(0,0,w*.5,h);g.addColorStop(0,'rgba(255,255,255,.92)');g.addColorStop(1,'rgba(255,255,255,.74)');c.fillStyle=g;c.fillRect(0,0,w,h);
-  let x=pad,y=pad,bw=w-pad*2,bh=h-pad*2;
-  if(me&&im){const pw=tall?w:h*.8,ph=tall?h*.46:h,s=Math.max(pw/im.width,ph/im.height);c.drawImage(im,0,im.height*(tall?.08:0),pw/s,Math.min(ph/s,im.height),0,0,pw,ph);
-    if(tall){y=ph+64;bh=h-y-pad*.8}else{x=pw+90;bw=w-x-pad*.9}}
-  const foot=me?0:tall?170:180;let fs=tall?64:60,ls;const head=me?(tall?100:130):0;
-  do{fs-=1;c.font=`500 ${fs}px ${FONT}`;ls=wrap(c,a[3],bw)}while(ls.length*fs*1.36>bh-foot-head&&fs>24);
-  c.textBaseline='top';
-  if(me){if(!tall)y=(h-head-ls.length*fs*1.42)/2;c.fillStyle='#1d1d1f';c.font=`600 ${tall?72:84}px ${FONT}`;c.fillText(a[1],x,y,bw);y+=head;c.font=`500 ${fs}px ${FONT}`;c.fillStyle='#515154'}else c.fillStyle='#1d1d1f';
-  ls.forEach((l,i)=>c.fillText(l,x,y+i*fs*(me?1.42:1.36)));
-  if(!me){const d=tall?116:124,fy=h-pad-d;let tx=x;if(im){c.save();c.beginPath();c.arc(x+d/2,fy+d/2,d/2,0,7);c.clip();c.drawImage(im,x,fy,d,d);c.restore();tx+=d+32}
-    c.fillStyle='#1d1d1f';c.font=`600 40px ${FONT}`;c.fillText(a[1],tx,fy+d/2-46);c.fillStyle='#6e6e73';c.font=`400 35px ${FONT}`;c.fillText(a[2],tx,fy+d/2+8)}
-  c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=6;rr(c,3,3,w-6,h-6,44);c.stroke()})}
+/* second wall: the speaker is the artwork, their words are the label beside it. FOC = where the face is, and how close to crop */
+const FOC={alex:[.5,.36,1],vince:[.5,.27,.8],kale:[.5,.42,1],neil:[.45,.22,.84],adam:[.5,.34,1],kern:[.55,.42,.96],rick:[.45,.27,1]};
+const portrait=(a,im,w,h)=>canvas(w,h,c=>{const[fx,fy,z]=FOC[a[0]]||[.5,.35,1],ar=w/h,sw=Math.min(im.width,im.height*ar)*z,sh=sw/ar;
+  c.imageSmoothingQuality='high';c.drawImage(im,cl(fx*im.width-sw/2,0,im.width-sw),cl(fy*im.height-sh*(ar>1?.46:.38),0,im.height-sh),sw,sh,0,0,w,h);
+  c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=5;rr(c,2.5,2.5,w-5,h-5,w*.028);c.stroke()});
+function label(a,tall){const w=tall?1120:1080,x=tall?60:76,fs=tall?54:54,lh=Math.round(fs*1.38),f=`400 ${fs}px ${FONT}`;let ls;canvas(1,1,c=>{c.font=f;ls=wrap(c,a[2]?'“'+a[3]+'”':a[3],w-x*2)});
+  const top=x+(a[2]?168:108);return canvas(w,Math.round(top+ls.length*lh+x*.86),c=>{const h=c.canvas.height;c.fillStyle='#fff';rr(c,1,1,w-2,h-2,20);c.fill();c.strokeStyle='#e2e2e7';c.lineWidth=2;c.stroke();c.textBaseline='top';
+    c.fillStyle='#1d1d1f';c.font=`600 ${tall?60:60}px ${FONT}`;c.fillText(a[1],x,x-4,w-x*2);c.fillStyle='#6e6e73';if(a[2]){c.font=`400 46px ${FONT}`;c.fillText(a[2],x,x+70,w-x*2)}
+    c.fillStyle='#333336';c.font=f;ls.forEach((l,i)=>c.fillText(l,x,top+i*lh))})}
 
-let brand='';
-const spotPane=(w,h)=>canvas(w,h,c=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#eef0f5');g.addColorStop(1,'#fafafc');c.fillStyle=g;c.fillRect(0,0,w,h);
-  for(const[x,y,r,k]of[[.2,.15,.5,'205,216,240'],[.85,.9,.55,'238,214,220'],[.8,.1,.35,'214,236,230']]){const q=c.createRadialGradient(w*x,h*y,0,w*x,h*y,w*r);q.addColorStop(0,`rgba(${k},.75)`);q.addColorStop(1,`rgba(${k},0)`);c.fillStyle=q;c.fillRect(0,0,w,h)}
-  const t=brand||'Your brand';let fs=w*.135;c.textAlign='center';c.textBaseline='middle';do{fs-=2;c.font=`600 ${fs}px ${FONT}`}while(c.measureText(t).width>w*.82);c.fillStyle=brand?'#1d1d1f':'rgba(29,29,31,.28)';c.fillText(t,w/2,h*.46);
-  c.font=`400 ${w*.029}px ${FONT}`;c.fillStyle='#6e6e73';c.fillText(brand?'This spot has your name on it.':'This spot is open.',w/2,h*.46+fs*.5+w*.05);c.textAlign='left';
-  c.strokeStyle='#fff';c.lineWidth=8;rr(c,4,4,w-8,h-8,w*.03);c.stroke()});
 /* the wave that redesigns a site: old on the right, new on the left, foam and refraction at the edge */
 const WAVE={vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
 fragmentShader:`precision highp float;varying vec2 u;uniform sampler2D a,b,m;uniform float p,t;
@@ -291,21 +271,21 @@ let gl=null;try{gl=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){document.body.classList.add('nogl');el.style.height='auto';
   q('.flat').innerHTML=words?ITEMS.map(a=>`<blockquote>${a[3]}<footer>${a[1]}</footer></blockquote>`).join(''):ITEMS.slice(0,-1).map((a,i)=>`<button data-i="${i}"><img src="${IMG[a[0]+'-1']}" alt=""><span>${a[1]}</span></button>`).join('');
   if(!words)q('.flat').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};return null}
-const R=Math.max(12,6.85*(N+.25)/(Math.PI*2)),STEP=Math.min(7.4/R,Math.PI*2/(N+.25)),scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,80),v=Math.tan(19*Math.PI/180),LAY=7;
+const R=(words?8.4:7.4)*N/(Math.PI*2),STEP=Math.PI*2/N,mod=x=>((x%N)+N)%N,ring0=x=>Math.min(mod(x),N-mod(x)),scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,80),v=Math.tan(19*Math.PI/180),LAY=7;
 room.prepend(gl.domElement);const aniso=gl.capabilities.getMaxAnisotropy();
 const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=aniso;return t},B=o=>new T.MeshBasicMaterial(o);
 const bend=(g,rb)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getX(i)/rb;p.setX(i,rb*Math.sin(t));p.setZ(i,rb-rb*Math.cos(t))}return g};
 const wallT=tex(canvas(8,512,c=>{const g=c.createLinearGradient(0,0,0,512);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#fafafb');g.addColorStop(1,'#ececf0');c.fillStyle=g;c.fillRect(0,0,8,512)}));
-let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,films=[],tiles=[],hv=-1,setSpot=null,wt=0,wAt=0,last=0;
+let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,films=[],tiles=[],hv=-1,wt=0,wAt=0,last=0,sp=0,st=0,wl=0,pxs=600,LC=0,grab=null,moved=false;
 function build(){if(world){scene.remove(world,mir)}for(const f of films)f.v.remove();films=[];hits=[];tiles=[];world=new T.Group();
-  W=words&&tall?3.5:4.8;H=words&&tall?4.6:3;CY=.62+H/2;
+  W=words?(tall?3.5:3.2):4.8;H=words?(tall?2.5:4):3;CY=words&&tall?4.94:.62+H/2;LC=words&&tall?3.27:CY;
   const wall=new T.Mesh(new T.CylinderGeometry(R,R,16,96,1,true),B({map:wallT,side:T.BackSide}));wall.position.y=8;world.add(wall);
-  const PX=words?(tall?1120:1600):1200,PY=Math.round(PX*H/W),rad=PX*.03;
+  const PX=words?(tall?1120:1000):1200,PY=Math.round(PX*H/W),rad=PX*.03;
   const mask=tex(canvas(PX,PY,c=>{c.fillStyle='#000';c.fillRect(0,0,PX,PY);c.fillStyle='#fff';rr(c,1,1,PX-2,PY-2,rad);c.fill()}));
   const shT=tex(canvas(320,256,c=>{c.shadowColor='rgba(30,32,44,.5)';c.shadowBlur=34;c.shadowOffsetX=640;c.fillStyle='#000';c.fillRect(-640+58,50,204,156)}));
   const shG=bend(new T.PlaneGeometry(W*1.57,H*1.64,24,1),R),pg=bend(new T.PlaneGeometry(W,H,40,1),8),lg=new T.PlaneGeometry(1.15,.5);
   const shM=B({map:shT,transparent:true,depthWrite:false}),side=B({color:0xc9cad0,alphaMap:mask,transparent:true,alphaTest:.3});
-  ITEMS.forEach((a,i)=>{const g=new T.Group(),an=i*STEP;g.position.set(Math.sin(an)*R,CY,-Math.cos(an)*R);g.rotation.y=-an;
+  ITEMS.forEach((a,i)=>{const g=new T.Group(),an=i*STEP+(words&&!tall?-1.625/R:0);g.position.set(Math.sin(an)*R,CY,-Math.cos(an)*R);g.rotation.y=-an;
     const sh=new T.Mesh(shG,shM);sh.position.set(0,-.26,.04);sh.renderOrder=2;g.add(sh);
     for(let k=0;k<LAY;k++){const m=new T.Mesh(pg,side);m.position.z=.1+k*.014;m.renderOrder=3+k*.01;g.add(m)}
     const old=!words&&a[4],fm=old?new T.ShaderMaterial({...WAVE,transparent:true,uniforms:{a:{value:wallT},b:{value:wallT},m:{value:mask},p:{value:still?1:0},t:{value:0}}}):B({color:0xe8e8ed,alphaMap:mask,transparent:true,alphaTest:.02}),f=new T.Mesh(pg,fm);f.position.z=.1+LAY*.014;f.renderOrder=3.5;f.userData.i=i;hits.push(f);g.add(f);
@@ -313,9 +293,11 @@ function build(){if(world){scene.remove(world,mir)}for(const f of films)f.v.remo
     if(!words&&a[5]){const v=document.createElement('video');for(const k of['muted','loop','playsinline'])v.setAttribute(k,'');v.muted=true;v.preload='auto';v.style.cssText='position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';v.setAttribute('aria-hidden','true');room.append(v);
       films.push({v,i,at:-1,t:null,src:VID[a[5]],go(){const t=this.t=new T.Texture(v);t.generateMipmaps=false;t.minFilter=T.LinearFilter;set(t)}})}
     if(old){wave={i,u:fm.uniforms};[[a[4],'a'],[a[0],'b']].forEach(([id,k])=>pic(id+'-1').then(im=>{if(im){const t=new T.Texture(im);t.anisotropy=aniso;t.needsUpdate=true;fm.uniforms[k].value=t;dirty=true}}))}
-    else if(!words&&i===SPOT){setSpot=()=>{if(fm.map)fm.map.dispose();set(tex(spotPane(1440,900)))};setSpot()}
-    else if(words)(a[0]?pic(a[0]):Promise.resolve(null)).then(im=>set(tex(pane(a,im,PX,PY))));else pic(a[0]+'-1').then(im=>{if(im){const t=new T.Texture(im);t.needsUpdate=true;set(t)}});
-    if(!words){if(i===SPOT){tiles[i]=g;world.add(g);return}const lb=new T.Mesh(lg,B({map:tex(canvas(552,240,c=>{c.fillStyle='rgba(255,255,255,.96)';rr(c,2,2,548,236,34);c.fill();c.strokeStyle='#dcdce1';c.lineWidth=2;c.stroke();c.fillStyle='#1d1d1f';c.font=`600 40px ${FONT}`;c.fillText(a[1],36,104,480);c.fillStyle='#6e6e73';c.font=`400 29px ${FONT}`;c.fillText(a[2],36,156,480)})),transparent:true}));lb.position.set(W/2+.95,-.8,.66);lb.rotation.y=-.28;lb.renderOrder=3;g.add(lb)}
+    else if(words)(a[0]?pic(a[0]):Promise.resolve(null)).then(im=>{if(im)set(tex(portrait(a,im,PX,PY)))});else pic(a[0]+'-1').then(im=>{if(im){const t=new T.Texture(im);t.needsUpdate=true;set(t)}});
+    if(!words){const lb=new T.Mesh(lg,B({map:tex(canvas(552,240,c=>{c.fillStyle='rgba(255,255,255,.96)';rr(c,2,2,548,236,34);c.fill();c.strokeStyle='#dcdce1';c.lineWidth=2;c.stroke();c.fillStyle='#1d1d1f';c.font=`600 40px ${FONT}`;c.fillText(a[1],36,104,480);c.fillStyle='#6e6e73';c.font=`400 29px ${FONT}`;c.fillText(a[2],36,156,480)})),transparent:true}));lb.position.set(W/2+.95,-.8,.66);lb.rotation.y=-.28;lb.renderOrder=3;g.add(lb)}
+        if(words){const tw=tall?3.5:2.9,c=label(a,tall),th=tw*c.height/c.width,t=new T.Group(),ta=i*STEP+(tall?0:1.775/R);t.position.set(Math.sin(ta)*R,CY-H/2+(tall?-.18-th/2:th/2),-Math.cos(ta)*R);t.rotation.y=-ta;
+      const ts=new T.Mesh(shG,shM);ts.scale.set(tw/W*.97,th/H*.98,1);ts.position.set(0,-.1,.03);ts.renderOrder=2;t.add(ts);
+      const geo=bend(new T.PlaneGeometry(tw,th,20,1),R),ct=tex(c),edge=new T.Mesh(geo,B({map:ct,color:0xc4c5cc,transparent:true}));edge.position.set(.014,-.018,.1);edge.renderOrder=3.1;t.add(edge);const face=new T.Mesh(geo,B({map:ct,transparent:true}));face.position.z=.13;face.renderOrder=3.2;t.add(face);world.add(t)}
     tiles[i]=g;world.add(g)});
   scene.add(world);mir=world.clone();mir.scale.y=-1;scene.add(mir);dirty=true}
 /* polished floor: the room again, upside down, under a milky sheet */
@@ -324,33 +306,43 @@ const ring=new T.Mesh(new T.RingGeometry(R-.06,R,128),B({color:0xb8b9c0,transpar
 const unit=()=>innerHeight*.7;
 function size(){w=room.clientWidth;h=room.clientHeight;gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();el.style.height=unit()*(N+.15)+h+'px';const t=cam.aspect<.85;if(t!==tall){tall=t;build()}dirty=true}
 const top=()=>el.getBoundingClientRect().top+scrollY,target=()=>cl((scrollY-top())/unit(),0,N);   // 0 = entrance, 1..N = pieces
-const toPiece=i=>scrollTo({top:top()+unit()*(i+1),behavior:still?'auto':'smooth'}),at=new T.Vector3();
-function play(){if(still)return false;let ch=false;for(const f of films){const v=f.v,on=Math.abs(Math.max(0,pos-1)-f.i)<(tall?1.3:2.2);if(!on){if(!v.paused)v.pause();continue}
+const at=new T.Vector3(),base=t=>!words&&tall?Math.min(t,1)-1+Math.max(0,t-1):Math.max(0,t-1),calm=still?'auto':'smooth';
+const step=d=>{const P=base(target());st=Math.round(P+st)+d-P};
+function toPiece(i){const b=el.getBoundingClientRect(),t=target();let P=base(t);if(t<1||b.top>1||b.bottom<innerHeight-1){scrollTo({top:top()+unit(),behavior:calm});P=0}const k=Math.round(P+st);let d=mod(i-k);if(d>N/2)d-=N;st=k+d-P}
+function play(){if(still)return false;let ch=false;for(const f of films){const v=f.v,on=ring0(wl-f.i)<(tall?1.3:2.2);if(!on){if(!v.paused)v.pause();continue}
     if(!v.src)v.src=f.src;if(v.paused)v.play().catch(()=>{});if(v.readyState<2||!v.videoWidth)continue;if(!f.t)f.go();if(v.currentTime===f.at)continue;f.at=v.currentTime;f.t.needsUpdate=true;ch=true}return ch}
 // the piece under the pointer leans out of the wall a little
 function lift(){let ch=false;if(!words)tiles.forEach((g,i)=>{const t=i===hv?1.045:1,k=g.scale.x;if(k===t)return;g.scale.setScalar(Math.abs(t-k)<.0006?t:k+(t-k)*.14);ch=true});return ch}
-function wash(now){if(!wave||still)return false;const d=Math.abs(pos-1-wave.i),u=wave.u;if(d>.8){if(u.p.value){u.p.value=0;cap0()}wt=0;wAt=0;return false}
+function wash(now){if(!wave||still)return false;const d=ring0(wl-wave.i),u=wave.u;if(d>.8){if(u.p.value){u.p.value=0;cap0()}wt=0;wAt=0;return false}
   if(d<.06&&!wt)wt=now+900;if(!wt)return false;const k=cl((now-wt)/3000),p=k<=0?0:k>=1?1:.5-.5*Math.cos(Math.PI*Math.pow(k,.9));const ch=p!==u.p.value;u.p.value=p;u.t.value=(now-wt)/1000;const st=p>.5?1:0;if(st!==wAt){wAt=st;cap0()}return ch||now<wt}
-function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);cap.classList.toggle('open',cur===SPOT);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=cur===SPOT?'Claim this spot':isFilm(a)?'Watch the film':'View full site'}
-function place(){const hz=v*cam.aspect,D=words?Math.max(W/(2*hz*.88),tall?0:10):Math.max(12.4,W/(2*hz*.8));  // one steady distance: nothing zooms until a piece is opened
-  const go=pos,her=ss(1-cl(go)),p=Math.max(0,go-1),a=p*STEP,d=lerp(D,Math.max(D+2,tall?21:19),her),back=a,la=a;
-  cam.position.set(Math.sin(back)*(R-d)+tx*.35*Math.cos(a),lerp(CY+.1,2.3,her)-ty*.2,-Math.cos(back)*(R-d)+tx*.35*Math.sin(a));
-  at.set(Math.sin(la)*R,lerp(CY-2*D*v*(words?.06:tall?.07:.05),CY+2*19*v*(tall?(words?.2:.3):.3),her),-Math.cos(la)*R);cam.lookAt(at);
-  room.style.setProperty('--dy',lerp(tall?38:42,tall?80:82,her)+'%');room.style.setProperty('--k',lerp(.08,.32,her));const ho=cl(1-pos*2.6),r=Math.round(go),n=r-1,co=pos<.55?0:cl((.5-Math.abs(go-r))*9);
+function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=cur===ME?'Meet Rick':isFilm(a)?'Watch the film':'View full site'}
+function place(){const hz=v*cam.aspect,D=words?tall?Math.max(W/(2*hz*.9),5.85*h/(h-205)/(2*v)):Math.max(6.45/(2*hz*.9),H/(2*v*.56)):Math.max(12.4,W/(2*hz*.8));  // one steady distance: nothing zooms until a piece is opened
+  const go=pos,her=ss(1-cl(go)),far=Math.max(D+1,Math.min(tall?21:19,R*2-1.2));wl=base(pos)+sp;const a=wl*STEP,d=lerp(D,far,her),back=a,la=a;pxs=STEP*R*h/(2*d*v);
+  cam.position.set(Math.sin(back)*(R-d)+tx*.35*Math.cos(a),lerp(LC+.1,2.3,her)-ty*.2,-Math.cos(back)*(R-d)+tx*.35*Math.sin(a));
+  at.set(Math.sin(la)*R,lerp(LC-2*D*v*(words?tall?0:.03:tall?.07:.05),LC+2*far*v*(words?tall?.24:.27:.3),her),-Math.cos(la)*R);cam.lookAt(at);
+  room.style.setProperty('--dy',lerp(tall?38:42,tall?80:82,her)+'%');room.style.setProperty('--k',lerp(.08,.32,her));const ho=cl(1-pos*2.6),r=Math.round(wl),n=mod(r),co=pos<.55?0:cl((.5-Math.abs(wl-r))*9);
   hero.style.opacity=ho;if(hint)hint.style.opacity=ho;cap.style.opacity=co;cap.style.visibility=co<.05?'hidden':'visible';
-  if(n!==cur&&n>=0){cur=n;if(words)q('.pill span').textContent=`${n+1} of ${N}`;else cap0();prev.disabled=n===0;next.disabled=n===N-1}}
-function tick(){requestAnimationFrame(tick);const nw=performance.now(),dt=Math.min(.06,(nw-last)/1000);last=nw;if(!seen||dlg.open&&!dirty)return;const t=target(),dp=t-pos;pos=still||Math.abs(dp)<.0005?t:pos+dp*(1-Math.exp(-5*dt));tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
-  const a1=wash(nw),a3=play(),a4=lift(),wv=a1||a3||a4;if(!dirty&&!wv&&Math.abs(dp)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}
+  if(n!==cur){cur=n;if(words)q('.pill span').textContent=`${n+1} of ${N}`;else cap0();}}
+function tick(){requestAnimationFrame(tick);const nw=performance.now(),dt=Math.min(.06,(nw-last)/1000);last=nw;if(!seen||dlg.open&&!dirty)return;const t=target(),dp=t-pos;pos=still||Math.abs(dp)<.0005?t:pos+dp*(1-Math.exp(-5*dt));const ds=st-sp;sp=still||Math.abs(ds)<.0005?st:sp+ds*(1-Math.exp(-(grab&&grab.on?22:6)*dt));tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
+  const a1=wash(nw),a3=play(),a4=lift(),wv=a1||a3||a4;if(!dirty&&!wv&&Math.abs(dp)<.0005&&Math.abs(ds)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}
 const pv=new T.Vector3(),rect=i=>{const b=hits[i];if(!b)return null;b.updateWorldMatrix(true,false);const P=(x,y)=>{pv.set(x,y,.2).applyMatrix4(b.matrixWorld).project(cam);return[(pv.x+1)/2*w,(1-pv.y)/2*h]},[x,y]=P(-W/2,H/2),[x2]=P(W/2,H/2);return x2>x?{x,y:y+room.getBoundingClientRect().top,w:x2-x}:null};
 const ray=new T.Raycaster(),pick=e=>{const r=gl.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const o=ray.intersectObjects(hits)[0];return o?o.object.userData.i:-1};
-gl.domElement.addEventListener('click',e=>{const i=pick(e);if(i<0)return;if(!words&&i===SPOT)cur===i&&pos>.9?$('brand').focus():toPiece(i);else if(!words)open(i);else if(i!==cur||pos<.9)toPiece(i)});
-if(matchMedia('(hover:hover)').matches)room.addEventListener('pointermove',e=>{if(!still){mx=e.clientX/w*2-1;my=e.clientY/h*2-1}const i=hv=pick(e);gl.domElement.style.cursor=i<0||words&&i===cur?'':'pointer'});
+gl.domElement.addEventListener('click',e=>{const i=pick(e);if(i<0)return;if(moved)return;if(!words)open(i);else if(i!==cur||pos<.9)toPiece(i)});
+/* drag, swipe or sideways wheel: the ring turns either way, without end, and settles on a piece */
+const gd=gl.domElement;gd.addEventListener('dragstart',e=>e.preventDefault());
+gd.addEventListener('pointerdown',e=>{moved=false;if(e.button)return;grab={x:e.clientX,y:e.clientY,s:st,on:false,vx:0,px:e.clientX,t:e.timeStamp}});
+addEventListener('pointermove',e=>{const g=grab;if(!g)return;const dx=e.clientX-g.x;if(!g.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-g.y))return;g.on=moved=true;gd.style.cursor='grabbing'}
+  const dtm=Math.max(1,e.timeStamp-g.t);g.vx=g.vx*.6+(e.clientX-g.px)/dtm*.4;g.px=e.clientX;g.t=e.timeStamp;st=g.s-dx/pxs});
+const drop=e=>{const g=grab;grab=null;if(!g||!g.on)return;gd.style.cursor='';const P=base(target()),fl=e.timeStamp-g.t<90?cl(g.vx*260/pxs,-2,2):0;let k=Math.round(P+st-fl);const k0=Math.round(P+g.s);if(k===k0&&Math.abs(g.px-g.x)>40)k+=g.px<g.x?1:-1;st=k-P};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+room.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();st+=e.deltaX/pxs}},{passive:false});
+if(matchMedia('(hover:hover)').matches)room.addEventListener('pointermove',e=>{if(!still){mx=e.clientX/w*2-1;my=e.clientY/h*2-1}if(grab&&grab.on)return;const i=hv=pick(e);gl.domElement.style.cursor=i<0||words&&i===cur?'grab':'pointer'});
 room.addEventListener('pointerleave',()=>{hv=-1});
-prev.onclick=()=>toPiece(cur-1);next.onclick=()=>toPiece(cur+1);if(!words)q('.go').onclick=()=>open(cur);
-addEventListener('keydown',e=>{if(e.target.id==='brand')return;const t=el.getBoundingClientRect();if(dlg.open||t.top>innerHeight/2||t.bottom<innerHeight/2)return;const c=pos<.5?-1:cur;if(e.key==='ArrowRight'&&c<N-1)toPiece(c+1);if(e.key==='ArrowLeft'&&c>0)toPiece(c-1)});
+prev.onclick=()=>step(-1);next.onclick=()=>step(1);if(!words)q('.go').onclick=()=>open(cur);
+addEventListener('keydown',e=>{const t=el.getBoundingClientRect();if(dlg.open||t.top>innerHeight/2||t.bottom<innerHeight/2)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 const io=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;dirty=true;if(!seen)for(const f of films)f.v.pause()});io.observe(room);
 const ro=new ResizeObserver(size);ro.observe(room);size();pos=target();tick();
-return{rect,toPiece,redraw:build,spot:()=>setSpot&&setSpot()}}
+return{rect,toPiece,redraw:build}}
 
 /* the platform room: a film fills the screen, then pulls back into a command center. Tap a side screen to put it on the main one. */
 {const sec=$('portal'),st=$('stage'),film=$('film'),sats=[...st.querySelectorAll('.sat')],all=[film,...sats],one=$('one'),say=$('say'),sum=$('sum'),fc=film.querySelector('figcaption'),seg=(p,a,b)=>ss(cl((p-a)/(b-a)));
@@ -382,10 +374,6 @@ const no=new IntersectionObserver(x=>{near=x[x.length-1].isIntersecting;if(!near
 const fo=new ResizeObserver(fit);fo.observe(st);fit();draw(0);go()}
 
 const A=gallery($('work'),WORK,false),C=gallery($('words'),WORDS,true);if(A)rectOf=A.rect;
-/* the open spot: a visitor hangs their own name on the wall */
-const bi=$('brand'),named=()=>{brand=bi.value.trim();if(A)A.spot();$('book').href='mailto:rick@rickrobbins.com?subject='+encodeURIComponent(brand?'15-minute call about '+brand:'15-minute call')};
-bi.oninput=()=>{named();window.claude?.hot?.snapshot?.(()=>({brand:bi.value}))};bi.onkeydown=e=>{if(e.key==='Enter'){bi.blur();open(SPOT)}};
-window.claude?.hot?.ready?.(d=>{if(d?.brand){bi.value=d.brand;named()}});
 /* after hours: lights off, the pointer or finger is the flashlight */
 const lamp=$('lamp');lamp.onclick=()=>{const on=document.body.classList.toggle('night');lamp.setAttribute('aria-pressed',on);lamp.setAttribute('aria-label',on?'Turn the gallery lights on':'After hours: turn the gallery lights off')};
 for(const m of document.querySelectorAll('.room')){const beam=(x,y)=>{const b=m.getBoundingClientRect();m.style.setProperty('--x',x-b.left+'px');m.style.setProperty('--y',y-b.top+'px')};m.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')beam(e.clientX,e.clientY)},{passive:true});m.addEventListener('touchmove',e=>beam(e.touches[0].clientX,e.touches[0].clientY),{passive:true})}
