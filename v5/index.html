@@ -358,7 +358,7 @@ function draw(p){const phone=w<700,top=phone?h*.145:Math.max(88,h*.118),full=Mat
   put(film,0,lerp(lerp(h*(phone?.16:.17)+full*.155,26,grow),phone?py:cy,wall),0,lerp(.55,1,grow)*cw/full,0,seg(en,.6,1));fc.style.opacity=back;fc.style.fontSize=(phone?13:15)*full/fw+'px';fc.style.paddingTop=9*full/fw+'px';
   sats.forEach((s,i)=>{const sx=i<2?-1:1,row=i%2,e=seg(p,.54+i*.016,.72+i*.016);let sw,x,y,ro;
     if(phone){sw=w*.435*k;x=sx*w*.2275;y=py+fh/2+38+sw*.28+10+row*(sw*.5625+32);ro=0}
-    else{sw=Math.min(w*.222,(h*.27)*16/9);x=sx*(fw/2+sw*.5+w*.012);y=cy+(row?1:-1)*(sw*.28+21)+12;ro=-sx*24}
+    else{const hi=92,lo=h-sum.offsetHeight-cl(h*.04,20,48)-14;sw=Math.min(w*.222,((lo-hi)/2-42)*1.6);x=sx*(fw/2+sw*.5+w*.012);y=(hi+lo-h)/2+(row?1:-1)*(sw*.281+19);ro=-sx*24}  // side screens always end above the list
     s.style.width=sw+'px';put(s,x+sx*(1-e)*w*.4,y,lerp(-600,phone?0:10,e),1,ro*(2-e),e)});
   const q=seg(p,.74,.86);sum.style.opacity=q;sum.style.visibility=q<.01?'hidden':'visible';sum.style.transform=`translateY(${(1-q)*30}px)`}
 const load=f=>{const v=f.querySelector('video'),k=f.dataset.v;v.poster=VID[k+'-p']||'';v.src=f===film&&VID[k+'-hi']||VID[k]};
