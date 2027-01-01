@@ -53,7 +53,6 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 .cap>*{pointer-events:auto}
 .cap h3{margin:0;font-size:clamp(21px,1.9vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.2}.cap p{color:var(--soft);font-size:16px}
 @media(min-aspect-ratio:85/100){#work .cap:not(.show)>div:first-child{display:none}}
-.cap:not(.open) .go:not(:focus-visible){position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}.cap.open .n{display:none}
 #spot{display:none;padding:6px;border-radius:99px}.cap.open #spot{display:flex}.cap.open .name{display:none}
 #brand{width:min(280px,64vw);height:44px;border:0;background:none;outline:0;text-align:center;font:500 17px var(--f);letter-spacing:-.012em;color:inherit}#brand::placeholder{color:#86868b}#spot:focus-within{box-shadow:0 0 0 2px var(--ink)}
 .name{padding:12px 24px 13px;border-radius:22px}
@@ -69,7 +68,7 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 <main>
 <section id="work" class="walk" aria-label="Gallery of work"><div class="room">
   <div class="hero"><div class="me"><img src="/v5/media/me.jpg" alt="Rick Robbins working on his laptop, city skyline behind him"></div><h1>Unlock the highest expression of your brand.</h1><p>I build websites, platforms, and marketing systems for coaches, educators, and mission-driven brands.</p></div>
-  <div class="cap"><div class="glass name"><h3></h3><p></p></div><div id="spot" class="glass"><input id="brand" maxlength="26" autocomplete="off" autocapitalize="words" aria-label="Your brand name" placeholder="Type your brand name"></div><div class="pill glass"><button class="r prev" aria-label="Previous piece">←</button><span class="n"></span><button class="btn go">View full site</button><button class="r next" aria-label="Next piece">→</button></div></div>
+  <div class="cap"><div class="glass name"><h3></h3><p></p></div><div id="spot" class="glass"><input id="brand" maxlength="26" autocomplete="off" autocapitalize="words" aria-label="Your brand name" placeholder="Type your brand name"></div><div class="pill glass"><button class="r prev" aria-label="Previous piece">←</button><button class="btn go">View full site</button><button class="r next" aria-label="Next piece">→</button></div></div>
   <p class="hint">Scroll to walk. Tap any piece to open it.</p><div class="flat"></div></div></section>
 
 <style>
@@ -163,10 +162,10 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 "sacredsons-full": "/v5/media/sacredsons-full.jpg",
 "shems-1": "/v5/media/shems-1.jpg",
 "shems-full": "/v5/media/shems-full.jpg",
-"shems-old-1": "/v5/media/shems-old-1.jpg",
-"shems-old-full": "/v5/media/shems-old-full.jpg",
 "thriving-1": "/v5/media/thriving-1.jpg",
 "thriving-full": "/v5/media/thriving-full.jpg",
+"vince-co-1": "/v5/media/vince-co-1.jpg",
+"vince-co-full": "/v5/media/vince-co-full.jpg",
 "vince": "/v5/media/vince.jpg",
 "wwa-1": "/v5/media/wwa-1.jpg",
 "wwa-full": "/v5/media/wwa-full.jpg",
@@ -197,9 +196,10 @@ const VID={
 const WORK=[
 ['yura','Mama Yura','Healing arts center, Peru','Website for an off-grid healing arts center in the Peruvian Amazon. Built to feel like arriving: hands, leaves, and smoke before a word of explanation.'],
 ['portal','Sacred Sons Portal','Community platform','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','tile'],
+['vince-co','Vince Chafin','Speaker and facilitator','Brand and website for a transformational speaker with 25 years of work behind him. It opens on the moment the work is about: two men, mid embrace.'],
 ['apex','Apex Athlete Group','Athlete representation','Brand site for a boutique athlete representation and development firm. One cinematic opening, three partners, nothing else in the way.'],
 ['wwa','Walking With Anthony','Spinal cord injury nonprofit','Website for a nonprofit funding the therapy that insurance will not. The donation form sits in the first screen, where the decision happens.'],
-['shems','Shems Heartwell','Relationship coach',`Full redesign for couples guide Shems Heartwell. The old site led with someone else’s quote. The new one leads with what couples came for.`,'shems-old'],
+['shems','Shems Heartwell','Relationship coach','Full website for couples guide Shems Heartwell. It opens under a breaking wave, with light coming through the water.'],
 ['cellevate','Cellevate','Contrast therapy','Landing page for a hot and cold contrast therapy studio, moving a visitor from pain to one $29 session.'],
 ['eger','Edith Eger Foundation','Legacy project','A home for the life and continuing work of Dr. Edith Eger, set in a garden rose and given room to breathe.'],
 ['bridal','Bridal FIT','Coaching program','Program site for a bridal movement and mindset method, dressed like the day it prepares you for.'],
@@ -283,12 +283,12 @@ let gl=null;try{gl=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){document.body.classList.add('nogl');el.style.height='auto';
   q('.flat').innerHTML=words?ITEMS.map(a=>`<blockquote>${a[3]}<footer>${a[1]}</footer></blockquote>`).join(''):ITEMS.slice(0,-1).map((a,i)=>`<button data-i="${i}"><img src="${IMG[a[0]+'-1']}" alt=""><span>${a[1]}</span></button>`).join('');
   if(!words)q('.flat').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};return null}
-const R=N>11?13.5:12,STEP=Math.min(7.4/R,Math.PI*2/(N+.25)),scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,80),v=Math.tan(19*Math.PI/180),LAY=7;
+const R=Math.max(12,6.85*(N+.25)/(Math.PI*2)),STEP=Math.min(7.4/R,Math.PI*2/(N+.25)),scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,80),v=Math.tan(19*Math.PI/180),LAY=7;
 room.prepend(gl.domElement);const aniso=gl.capabilities.getMaxAnisotropy();
 const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=aniso;return t},B=o=>new T.MeshBasicMaterial(o);
 const bend=(g,rb)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getX(i)/rb;p.setX(i,rb*Math.sin(t));p.setZ(i,rb-rb*Math.cos(t))}return g};
 const wallT=tex(canvas(8,512,c=>{const g=c.createLinearGradient(0,0,0,512);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#fafafb');g.addColorStop(1,'#ececf0');c.fillStyle=g;c.fillRect(0,0,8,512)}));
-let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,film=null,setSpot=null,arrow=null,wt=0,wAt=0;
+let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,film=null,setSpot=null,wt=0,wAt=0;
 function build(){if(world){scene.remove(world,mir)}hits=[];world=new T.Group();
   W=words&&tall?3.5:4.8;H=words&&tall?4.6:3;CY=.62+H/2;
   const wall=new T.Mesh(new T.CylinderGeometry(R,R,16,96,1,true),B({map:wallT,side:T.BackSide}));wall.position.y=8;world.add(wall);
@@ -297,8 +297,6 @@ function build(){if(world){scene.remove(world,mir)}hits=[];world=new T.Group();
   const shT=tex(canvas(320,256,c=>{c.shadowColor='rgba(30,32,44,.5)';c.shadowBlur=34;c.shadowOffsetX=640;c.fillStyle='#000';c.fillRect(-640+58,50,204,156)}));
   const shG=bend(new T.PlaneGeometry(W*1.57,H*1.64,24,1),R),pg=bend(new T.PlaneGeometry(W,H,40,1),8),lg=new T.PlaneGeometry(1.15,.5);
   const shM=B({map:shT,transparent:true,depthWrite:false}),side=B({color:0xc9cad0,alphaMap:mask,transparent:true,alphaTest:.3});
-  const disc=new T.PlaneGeometry(.58,.58),glyph=new T.PlaneGeometry(.4,.4),discM=B({transparent:true,depthWrite:false,map:tex(canvas(192,192,c=>{c.shadowColor='rgba(20,22,32,.34)';c.shadowBlur=14;c.shadowOffsetY=4;c.fillStyle='rgba(255,255,255,.94)';c.beginPath();c.arc(96,94,78,0,7);c.fill()}))});
-  arrow=tex(canvas(192,192,c=>{c.strokeStyle='#1d1d1f';c.lineWidth=15;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(96,46);c.lineTo(96,142);c.moveTo(58,105);c.lineTo(96,143);c.lineTo(134,105);c.stroke()}));const glyphM=B({transparent:true,depthWrite:false,map:arrow});
   ITEMS.forEach((a,i)=>{const g=new T.Group(),an=i*STEP;g.position.set(Math.sin(an)*R,CY,-Math.cos(an)*R);g.rotation.y=-an;
     const sh=new T.Mesh(shG,shM);sh.position.set(0,-.26,.04);sh.renderOrder=2;g.add(sh);
     for(let k=0;k<LAY;k++){const m=new T.Mesh(pg,side);m.position.z=.1+k*.014;m.renderOrder=3+k*.01;g.add(m)}
@@ -309,7 +307,7 @@ function build(){if(world){scene.remove(world,mir)}hits=[];world=new T.Group();
     if(old){wave={i,u:fm.uniforms};[[a[4],'a'],[a[0],'b']].forEach(([id,k])=>pic(id+'-1').then(im=>{if(im){const t=new T.Texture(im);t.anisotropy=aniso;t.needsUpdate=true;fm.uniforms[k].value=t;dirty=true}}))}
     else if(!words&&i===SPOT){setSpot=()=>{if(fm.map)fm.map.dispose();set(tex(spotPane(1440,900)))};setSpot()}
     else if(words)(a[0]?pic(a[0]):Promise.resolve(null)).then(im=>set(tex(pane(a,im,PX,PY))));else pic(a[0]+'-1').then(im=>{if(im){const t=new T.Texture(im);t.needsUpdate=true;set(t)}});
-    if(!words){if(i===SPOT){world.add(g);return}[[disc,discM,0],[glyph,glyphM,.004]].forEach(([ge,ma,z],k)=>{const m=new T.Mesh(ge,ma);m.position.set(0,-H/2+(a[5]?.33:.46),.1+LAY*.014+.03+z);m.renderOrder=3.8+k*.05;g.add(m)});const lb=new T.Mesh(lg,B({map:tex(canvas(552,240,c=>{c.fillStyle='rgba(255,255,255,.96)';rr(c,2,2,548,236,34);c.fill();c.strokeStyle='#dcdce1';c.lineWidth=2;c.stroke();c.fillStyle='#1d1d1f';c.font=`600 40px ${FONT}`;c.fillText(a[1],36,104,480);c.fillStyle='#6e6e73';c.font=`400 29px ${FONT}`;c.fillText(a[2],36,156,480)})),transparent:true}));lb.position.set(W/2+.95,-.8,.66);lb.rotation.y=-.28;lb.renderOrder=3;g.add(lb)}
+    if(!words){if(i===SPOT){world.add(g);return}const lb=new T.Mesh(lg,B({map:tex(canvas(552,240,c=>{c.fillStyle='rgba(255,255,255,.96)';rr(c,2,2,548,236,34);c.fill();c.strokeStyle='#dcdce1';c.lineWidth=2;c.stroke();c.fillStyle='#1d1d1f';c.font=`600 40px ${FONT}`;c.fillText(a[1],36,104,480);c.fillStyle='#6e6e73';c.font=`400 29px ${FONT}`;c.fillText(a[2],36,156,480)})),transparent:true}));lb.position.set(W/2+.95,-.8,.66);lb.rotation.y=-.28;lb.renderOrder=3;g.add(lb)}
     world.add(g)});
   scene.add(world);mir=world.clone();mir.scale.y=-1;scene.add(mir);dirty=true}
 /* polished floor: the room again, upside down, under a milky sheet */
@@ -320,10 +318,9 @@ function size(){w=room.clientWidth;h=room.clientHeight;gl.setPixelRatio(Math.min
 const top=()=>el.getBoundingClientRect().top+scrollY,target=()=>cl((scrollY-top())/unit(),0,N);   // 0 = entrance, 1..N = pieces
 const toPiece=i=>scrollTo({top:top()+unit()*(i+1),behavior:still?'auto':'smooth'}),at=new T.Vector3();
 function play(){if(!film||still)return false;const on=pos<1.2||Math.abs(pos-1-film.i)<1.3;if(on&&!film.v.src)film.v.src=film.src;if(on&&film.v.paused)film.v.play().catch(()=>{});else if(!on&&!film.v.paused)film.v.pause();return !!film.on&&on}
-function nudge(now){if(!arrow||still)return false;const t=(now%2100)/2100,k=t<.5?0:(t-.5)/.5,e=k<.5?Math.pow(k*2,2)*.5:-Math.pow(2-k*2,2)*.5;if(e===arrow.offset.y)return false;arrow.offset.y=k?e*1.7:0;return true}   // slides out the bottom, back in the top
 function wash(now){if(!wave||still)return false;const d=Math.abs(pos-1-wave.i),u=wave.u;if(d>.8){if(u.p.value){u.p.value=0;cap0()}wt=0;wAt=0;return false}
   if(d<.06&&!wt)wt=now+900;if(!wt)return false;const k=cl((now-wt)/3000),p=k<=0?0:k>=1?1:.5-.5*Math.cos(Math.PI*Math.pow(k,.9));const ch=p!==u.p.value;u.p.value=p;u.t.value=(now-wt)/1000;const st=p>.5?1:0;if(st!==wAt){wAt=st;cap0()}return ch||now<wt}
-function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);cap.classList.toggle('open',cur===SPOT);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.n').textContent=`${cur+1} of ${N}`;q('.go').textContent=cur===SPOT?'Claim this spot':'View full site'}
+function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);cap.classList.toggle('open',cur===SPOT);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=cur===SPOT?'Claim this spot':a[5]?'Watch the film':'View full site'}
 function place(){const hz=v*cam.aspect,D=Math.max(W/(2*hz*.88),H/(2*v*(words?.56:.5)));
   const k=Math.floor(pos),f=pos-k,e=ss(cl((f-.16)/.68)),go=k+e,her=ss(1-cl(go)),p=Math.max(0,go-1),m=pos>1?Math.pow(Math.sin(Math.PI*e),2):0;  // each piece holds still for a beat
   const a=lerp(p*STEP,tall?0:STEP,her),d=lerp(D+m*1.2,tall?21:19,her),back=a-m*.85,la=a+m*.22;
@@ -333,7 +330,7 @@ function place(){const hz=v*cam.aspect,D=Math.max(W/(2*hz*.88),H/(2*v*(words?.56
   hero.style.opacity=ho;if(hint)hint.style.opacity=ho;cap.style.opacity=co;cap.style.visibility=co<.05?'hidden':'visible';
   if(n!==cur&&n>=0){cur=n;if(words)q('.pill span').textContent=`${n+1} of ${N}`;else cap0();prev.disabled=n===0;next.disabled=n===N-1}}
 function tick(){requestAnimationFrame(tick);if(!seen||dlg.open&&!dirty)return;const t=target(),dp=t-pos;pos=still||Math.abs(dp)<.0005?t:pos+dp*.11;tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
-  const nw=performance.now(),a1=wash(nw),a2=nudge(nw),a3=play(),wv=a1||a2||a3;if(!dirty&&!wv&&Math.abs(dp)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}
+  const nw=performance.now(),a1=wash(nw),a3=play(),wv=a1||a3;if(!dirty&&!wv&&Math.abs(dp)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}
 const pv=new T.Vector3(),rect=i=>{const b=hits[i];if(!b)return null;b.updateWorldMatrix(true,false);const P=(x,y)=>{pv.set(x,y,.2).applyMatrix4(b.matrixWorld).project(cam);return[(pv.x+1)/2*w,(1-pv.y)/2*h]},[x,y]=P(-W/2,H/2),[x2]=P(W/2,H/2);return x2>x?{x,y:y+room.getBoundingClientRect().top,w:x2-x}:null};
 const ray=new T.Raycaster(),pick=e=>{const r=gl.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const o=ray.intersectObjects(hits)[0];return o?o.object.userData.i:-1};
 gl.domElement.addEventListener('click',e=>{const i=pick(e);if(i<0)return;if(!words&&i===SPOT)cur===i&&pos>.9?$('brand').focus():toPiece(i);else if(!words)open(i);else if(i!==cur||pos<.9)toPiece(i)});
