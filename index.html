@@ -63,23 +63,28 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
   <div class="flat"></div></div></section>
 
 <style>
-.feat{--ac:#e9c987;--glow:226,178,88;--hi:#f1d9a0;position:relative;height:390vh;background:#060606}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f5f5f7;perspective:1100px;color:#f5f5f7}
-.dark{position:absolute;inset:0;background:radial-gradient(ellipse 70% 52% at 50% 46%,#1d1a14,#0b0a0a 62%,#060606)}
-.stage>*{position:absolute}
-.one{left:0;right:0;top:50%;text-align:center;padding:0 24px;pointer-events:none}
-.one h2{white-space:nowrap;display:inline-block;font-size:clamp(24px,min(7.4vw,14vh),108px);letter-spacing:-.045em;line-height:1;padding-bottom:.1em;background:linear-gradient(95deg,#fff 20%,var(--hi) 55%,#fff 85%);background-size:220% 100%;background-position:var(--g,0%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
-.say{left:0;right:0;top:50%;padding:0 24px;text-align:center}.say p{max-width:40ch;margin:auto;font-size:clamp(18px,1.9vw,26px);line-height:1.4;letter-spacing:-.02em;color:#a1a1a6;text-wrap:balance}
-.scr{left:50%;top:50%;margin:0;border-radius:14px;will-change:transform,opacity}
-.scr>div{overflow:hidden;border-radius:inherit;background:#0d0c0a;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.7);transition:box-shadow .25s}
+/* featured work: a command center. A dark panel wipes open as it arrives (--e, 0 to 1) with every screen already in place */
+.feat{--ac:#e9c987;--glow:226,178,88;--hi:#f1d9a0;--e:1;position:relative;background:#f5f5f7;color:#f5f5f7}
+.stage{position:relative;overflow:hidden;overflow:clip;clip-path:inset(calc((1 - var(--e))*9%) calc((1 - var(--e))*8%) 0 round calc((1 - var(--e))*44px));background:#060606;padding:clamp(104px,13vh,132px) 20px clamp(56px,7vh,84px);display:grid;justify-content:center;grid-template-columns:min(1360px,100%,158vh)}
+.stage>*{min-width:0}
+.dark{position:absolute;inset:0;background:radial-gradient(ellipse 70% 46% at 50% 40%,#1f1b14,#0b0a0a 64%,#060606)}
+.one{position:relative;text-align:center}.one h2{display:inline-block;font-size:clamp(40px,min(5vw,8.4vh),76px);letter-spacing:-.045em;line-height:1.05;padding-bottom:.08em;background:linear-gradient(95deg,#fff 20%,var(--hi) 55%,#fff 85%);background-size:220% 100%;background-position:calc(100% - var(--e)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.say{position:relative;text-align:center}.say p{max-width:none;margin:6px auto 0;font-size:clamp(17px,1.3vw,20px);line-height:1.4;letter-spacing:-.015em;color:#a1a1a6;text-wrap:balance}
+.wall{position:relative;display:grid;grid-template-columns:1fr 2.1fr 1fr;grid-template-rows:auto auto;gap:14px clamp(14px,1.8vw,26px);align-items:center;margin-top:clamp(20px,3.4vh,34px);perspective:1300px}
+.scr{margin:0;border-radius:14px;min-width:0}.scr:nth-child(1){grid-area:1/2/3/3}.scr:nth-child(2){grid-area:1/1}.scr:nth-child(3){grid-area:2/1}.scr:nth-child(4){grid-area:1/3}.scr:nth-child(5){grid-area:2/3}
+.sat{--s:-1;cursor:pointer;transform:translateX(calc((1 - var(--e))*var(--s)*46%)) rotateY(calc(var(--s)*-20deg))}.sat:nth-child(n+4){--s:1}.film{transform:scale(calc(.9 + var(--e)*.1))}
+.scr>div{overflow:hidden;border-radius:inherit;background:#0d0c0a;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 60px rgba(0,0,0,.6);transition:box-shadow .25s}
 .scr video{width:100%;height:100%;object-fit:cover;display:block}
-.scr figcaption{white-space:nowrap;padding:10px 2px 0;font-size:14px;line-height:1.3;color:#a1a1a6;text-align:center}
-.sat{cursor:pointer}.sat:focus-visible{outline:0}.sat:is(:hover,:focus-visible)>div{box-shadow:0 0 0 2px var(--ac),0 0 60px rgba(var(--glow),.25),0 30px 80px rgba(0,0,0,.7)}.sat:is(:hover,:focus-visible) figcaption{color:#fff}
-.film{z-index:2}.film>div{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 140px rgba(var(--glow),.2),0 40px 90px rgba(0,0,0,.7)}.film figcaption{color:#f5f5f7;opacity:0}
-.sum{left:0;right:0;bottom:clamp(20px,4vh,48px);padding:0 24px;display:grid;justify-items:center;gap:clamp(12px,2.2vh,24px);text-align:center;opacity:0;z-index:3}
-.sum p{font-size:clamp(14px,1.05vw,16px);color:var(--ac);margin-bottom:calc(-1*clamp(2px,.8vh,8px))}.sum ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.8vw,30px);width:min(1180px,100%);list-style:none;margin:0;padding:0}.sum li{font-size:clamp(13px,1vw,15px);line-height:1.35;color:#a1a1a6;text-wrap:balance}.sum b{display:block;font-size:clamp(19px,1.75vw,27px);font-weight:600;letter-spacing:-.03em;line-height:1.3;color:#fff}
+.scr figcaption{white-space:nowrap;padding:9px 2px 0;font-size:14px;line-height:1.3;color:#a1a1a6;text-align:center}
+.sat:focus-visible{outline:0}.sat:is(:hover,:focus-visible)>div{box-shadow:0 0 0 2px var(--ac),0 0 60px rgba(var(--glow),.25),0 24px 60px rgba(0,0,0,.6)}.sat:is(:hover,:focus-visible) figcaption{color:#fff}
+.film>div{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 120px rgba(var(--glow),.2),0 30px 80px rgba(0,0,0,.6)}.film figcaption{color:#f5f5f7}
+.sum{position:relative;display:grid;justify-items:center;margin-top:clamp(22px,3.6vh,38px)}.sum p{font-size:16px;color:var(--ac);margin-bottom:14px}
+.sum ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:100%;list-style:none;margin:0 0 clamp(22px,3.4vh,34px);padding:0}.sum li{padding:16px 16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.055);font-size:15px;line-height:1.36;color:#aeaeb4}.sum b{display:block;margin-bottom:5px;font-size:clamp(19px,1.5vw,22px);font-weight:600;letter-spacing:-.03em;line-height:1.2;color:#fff}
 .sum .btn{background:#f5f5f7;color:#1d1d1f;min-height:50px;padding:0 26px}.sum .btn:hover{background:#fff}
-@media(max-width:699px){.scr figcaption{font-size:13px;padding-top:6px}.sum{gap:12px}.sum ul{grid-template-columns:repeat(3,auto);justify-content:space-evenly;gap:2px 14px}.sum li span{display:none}.sum b{font-size:18px}}@media(max-width:699px) and (max-height:780px){.sum p{display:none}}
+@media(max-width:1099px){.sum ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:699px){.stage{padding:84px 16px 64px;grid-template-columns:100%}.wall{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:16px 12px;margin-top:26px}.scr:nth-child(n){grid-area:auto}.scr:nth-child(1){grid-column:1/-1}.sat:nth-child(n){transform:translateX(calc((1 - var(--e))*var(--s)*30%))}.sat:nth-child(even){--s:-1}.sat:nth-child(odd){--s:1}.scr figcaption{font-size:13px;padding-top:7px;white-space:normal}.sum{margin-top:34px}.sum ul{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}.sum li{padding:15px 15px 17px}.sum b{font-size:20px}}
+/* back to top */
+#up{position:fixed;z-index:15;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:50px;height:50px;min-height:0;padding:0;border-radius:50%;justify-content:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}#up.on{opacity:1;visibility:visible;transform:none}.cine #up{background:rgba(44,44,50,.6);color:#f5f5f7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 12px 36px rgba(0,0,0,.4)}
 .cine header.glass{background:rgba(44,44,50,.55);color:#f5f5f7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 12px 36px rgba(0,0,0,.4)}.cine header nav a{color:#f5f5f7}.cine header nav a:hover{color:#fff}.cine header .btn{background:#f5f5f7;color:#1d1d1f}
 #filthy{--ac:#ffe14d;--glow:0,190,190;--hi:#ff4fb0}#filthy .one h2{font-size:clamp(44px,min(12vw,17vh),128px)}#filthy .dark{background:radial-gradient(ellipse 74% 56% at 50% 46%,#06302f,#051514 60%,#040a0a)}#filthy .one h2{background-image:linear-gradient(95deg,#fff 12%,#ffe14d 40%,#ff3f9f 62%,#fff 90%)}
 </style>
@@ -88,23 +93,27 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 <div class="dark"></div>
 <div class="one"><h2>Filthy Friday</h2></div>
 <div class="say"><p>A party on a Caribbean island that became a cult brand. Co-founded, branded, and marketed by Rick.</p></div>
+<div class="wall">
 <figure class="scr film" data-v="ff/main" data-t="Friday in Bocas"><div><video muted loop playsinline preload="none" aria-label="Main screen"></video></div><figcaption aria-live="polite">Friday in Bocas</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="ff/brand" data-t="The brand, from scratch" aria-label="Show on the main screen: The brand, from scratch"><div><video muted loop playsinline preload="none"></video></div><figcaption>The brand, from scratch</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="ff/night" data-t="On the night" aria-label="Show on the main screen: On the night"><div><video muted loop playsinline preload="none"></video></div><figcaption>On the night</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="ff/site" data-t="Tickets and onboarding" aria-label="Show on the main screen: Tickets and onboarding"><div><video muted loop playsinline preload="none"></video></div><figcaption>Tickets and onboarding</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="ff/merch" data-t="The merch" aria-label="Show on the main screen: The merch"><div><video muted loop playsinline preload="none"></video></div><figcaption>The merch</figcaption></figure>
+</div>
 <div class="sum"><p>What made it a cult</p><ul><li><b>The ritual</b><span>Fridays, from 2017 to 2023</span></li><li><b>The place</b><span>Three islands in one day</span></li><li><b>The symbols</b><span>A logo people wore home</span></li><li><b>The tribe</b><span>100,000 guests</span></li><li><b>The machine</b><span>Ticket to check&#8209;in, automated</span></li><li><b>The money</b><span>From $0 to over $1M a year</span></li></ul><a class="btn" href="https://rickrobbins.com/book/" data-book>Build my cult brand</a></div>
 </div></section>
 -->
-<section id="portal" class="feat" aria-label="Featured work: Custom Business Platform"><div class="stage">
+<section id="portal" class="feat" aria-label="Featured work: Custom Software"><div class="stage">
 <div class="dark"></div>
-<div class="one"><h2>Custom Business Platform</h2></div>
+<div class="one"><h2>Custom Software</h2></div>
 <div class="say"><p>One platform that runs a global men’s organization. Designed, built, and wired to an AI agent by Rick.</p></div>
+<div class="wall">
 <figure class="scr film" data-v="film" data-t="28 tools, one platform"><div><video muted loop playsinline preload="none" aria-label="Main screen"></video></div><figcaption aria-live="polite">28 tools, one platform</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="map" data-t="Every member, mapped" aria-label="Show on the main screen: Every member, mapped"><div><video muted loop playsinline preload="none"></video></div><figcaption>Every member, mapped</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="admin" data-t="Self-publishing events" aria-label="Show on the main screen: Self-publishing events"><div><video muted loop playsinline preload="none"></video></div><figcaption>Self-publishing events</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="checkout" data-t="Checkout on demand" aria-label="Show on the main screen: Checkout on demand"><div><video muted loop playsinline preload="none"></video></div><figcaption>Checkout on demand</figcaption></figure>
 <figure class="scr sat" role="button" tabindex="0" data-v="tour" data-t="One member’s journey" aria-label="Show on the main screen: One member’s journey"><div><video muted loop playsinline preload="none"></video></div><figcaption>One member’s journey</figcaption></figure>
+</div>
 <div class="sum"><p>What it fixed</p><ul><li><b>Sales</b><span>One purchase leads to the next</span></li><li><b>Finance</b><span>Checkout, plans and revenue, live</span></li><li><b>Marketing</b><span>Event pages publish themselves</span></li><li><b>Operations</b><span>Rosters, emails and Zoom run on their own</span></li><li><b>Retention</b><span>Every customer’s history in one profile</span></li><li><b>Trust</b><span>Problems get reported, then fixed</span></li></ul><a class="btn" href="https://rickrobbins.com/book/" data-book>Build one like this</a></div>
 </div></section>
 
@@ -132,6 +141,7 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 <section id="visit"><h2 aria-label="Unlock the highest expression of your personal brand">Unlock the highest expression of your <span class="air" id="yours">personal brand</span></h2><p>No pitch, no pressure. Just a conversation about who you are and what’s possible.</p><a class="btn" href="https://rickrobbins.com/book/" data-book>Book a 15-minute call</a><p class="m">rick@rickrobbins.com</p>
 <footer><span>© 2027 Rick Robbins</span><a href="https://instagram.com/aspiritslife">Instagram</a><a href="https://linkedin.com/in/robbinsrick">LinkedIn</a><a href="mailto:rick@rickrobbins.com">Email</a></footer></section>
 </main>
+<button id="up" class="glass" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15.5V3M3.5 8.5L9 3l5.5 5.5"/></svg></button>
 
 <style>
 #in{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);overflow:hidden;background:rgba(245,245,247,.55);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}#in::backdrop{background:none}
@@ -253,7 +263,7 @@ const WORK=[
 ['shems','Shems Heartwell','Relationship coach','Full website for couples guide Shems Heartwell. It opens under a breaking wave, with light coming through the water.','','shems'],
 // hidden for now (2027-01-01), uncomment to bring it back: ['viktor','Viktor','Creative direction, concept work','Concept campaign directed by Rick for Viktor, the AI employee he builds with: billboards, brand films, and ads reworked and set in motion.','','viktor'],
 ['yura','Mama Yura','Healing arts center, Peru','Website for an off-grid healing arts center in the Peruvian Amazon. Built to feel like arriving: hands, leaves, and smoke before a word of explanation.','','yura'],
-['portal','Sacred Sons','Custom business platform','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','platform'],
+['portal','Sacred Sons','Custom software','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','platform'],
 ['wwa','Walking With Anthony','Spinal cord injury nonprofit','Website for a nonprofit funding the therapy that insurance will not. The donation form sits in the first screen, where the decision happens.'],
 ['eger','Edith Eger Foundation','Legacy project','A home for the life and continuing work of Dr. Edith Eger, set in a garden rose and given room to breathe.','','eger'],
 ['cellevate','Cellevate','Contrast therapy','Landing page for a hot and cold contrast therapy studio, moving a visitor from pain to one $29 session.'],
@@ -475,34 +485,19 @@ const io=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;dirty=tr
 const ro=new ResizeObserver(size);ro.observe(room);size();pos=PN?0:target();if(PN)sp=slide=turned();tick();
 return{rect,toPiece,redraw:build}}
 
-/* the two featured rooms: a film fills the screen, then pulls back into a command center. Tap a side screen to put it on the main one. */
-for(const sec of document.querySelectorAll('.feat')){const st=sec.querySelector('.stage'),film=st.querySelector('.film'),sats=[...st.querySelectorAll('.sat')],all=[film,...sats],one=st.querySelector('.one'),say=st.querySelector('.say'),sum=st.querySelector('.sum'),fc=film.querySelector('figcaption'),seg=(p,a,b)=>ss(cl((p-a)/(b-a)));
-let p=-1,near=false,inside=false,w=0,h=0,en=0,was=-1;
-const put=(e,x,y,z,sc,ry,o)=>{e.style.opacity=o;e.style.visibility=o<.01?'hidden':'visible';e.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) scale(${sc})`};
-function draw(p){const phone=w<700,top=phone?h*.145:Math.max(88,h*.118),full=Math.min(w*.94,(h-150)*16/9);
-  st.querySelector('.dark').style.opacity=seg(en,.1,.7);
-  const grow=seg(p,.06,.34),hide=seg(p,.13,.26),wall=seg(p,.5,.72),back=seg(p,.68,.8),tin=seg(en,.5,.95);
-  one.style.opacity=tin*(1-hide)+back;one.style.setProperty('--g',(100-120*p)+'%');
-  const big=h*(phone?-.2:-.19)-h*.1*hide;one.style.transform=`translateY(-50%) translateY(${back>0?-h/2+top+(phone?14:30):big}px) scale(${back>0?(phone?.84:.44):1})`;
-  say.style.opacity=tin*(1-seg(p,.08,.2));say.style.transform=`translateY(${h*(phone?-.07:-.045)-h*.1*hide}px)`;
-  const k=phone?cl((h-top-54-116-sum.offsetHeight-Math.max(20,h*.04))/(w*.995),.55,1):1,fw=phone?w*.9*k:Math.min(w*.42,(h*.43)*16/9),cw=lerp(full,fw,wall),fh=fw*.5625,cy=-h*.04,py=-h*.5+top+54+fh/2;film.style.width=full+'px';
-  put(film,0,lerp(lerp(h*(phone?.16:.17)+full*.155,26,grow),phone?py:cy,wall),0,lerp(.55,1,grow)*cw/full,0,seg(en,.6,1));fc.style.opacity=back;fc.style.fontSize=(phone?13:15)*full/fw+'px';fc.style.paddingTop=9*full/fw+'px';
-  sats.forEach((s,i)=>{const sx=i<2?-1:1,row=i%2,e=seg(p,.54+i*.016,.72+i*.016);let sw,x,y,ro;
-    if(phone){sw=w*.435*k;x=sx*w*.2275;y=py+fh/2+38+sw*.28+10+row*(sw*.5625+32);ro=0}
-    else{const hi=92,lo=h-sum.offsetHeight-cl(h*.04,20,48)-14;sw=Math.min(w*.222,((lo-hi)/2-42)*1.6);x=sx*(fw/2+sw*.5+w*.012);y=(hi+lo-h)/2+(row?1:-1)*(sw*.281+19);ro=-sx*24}  // side screens always end above the list
-    s.style.width=sw+'px';put(s,x+sx*(1-e)*w*.4,y,lerp(-600,phone?0:10,e),1,ro*(2-e),e)});
-  const q=seg(p,.74,.86);sum.style.opacity=q;sum.style.visibility=q<.01?'hidden':'visible';sum.style.transform=`translateY(${(1-q)*30}px)`}
+/* featured work: the panel wipes open as it arrives, straight into the command center. Tap a side screen to put it on the main one. */
+for(const sec of document.querySelectorAll('.feat')){const st=sec.querySelector('.stage'),film=st.querySelector('.film'),sats=[...st.querySelectorAll('.sat')],all=[film,...sats];let near=false,was=-1,vw=innerWidth,vh=innerHeight;
+addEventListener('resize',()=>{if(innerWidth!==vw||!window.PHONE){vw=innerWidth;vh=innerHeight}});
 const load=f=>{const v=f.querySelector('video'),k=f.dataset.v;v.poster=VID[k+'-p']||img(k);v.src=f===film&&VID[k+'-hi']||vid(k)};
 function swap(s){const a={...film.dataset},b={...s.dataset};Object.assign(film.dataset,b);Object.assign(s.dataset,a);
   for(const f of[film,s]){f.querySelector('figcaption').textContent=f.dataset.t;load(f);f.querySelector('video').play().catch(()=>{});if(!still)f.firstElementChild.animate([{opacity:.15,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,0,.1,1)'})}
   s.setAttribute('aria-label','Show on the main screen: '+s.dataset.t)}
 for(const s of sats){s.onclick=()=>swap(s);s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();swap(s)}}}
-const fit=()=>{w=st.clientWidth;h=st.clientHeight;was=-1};
-const go=()=>{requestAnimationFrame(go);if(!near)return;const b=sec.getBoundingClientRect(),t=cl(-b.top/(b.height-h));en=cl(1-b.top/h);inside=b.top<h*.12&&b.bottom>60;
-  p=p<0||still?t:p+(t-p)*.14;if(Math.abs(t-p)<.0002)p=t;if(p+en*9!==was){was=p+en*9;draw(p)}sec.dataset.on=inside?1:'';document.body.classList.toggle('cine',!!document.querySelector('.feat[data-on="1"]'));
-  all.forEach((f,i)=>{const v=f.querySelector('video'),on=en>.4&&b.bottom>0&&!dlg.open&&(!i||p>.46);if(on&&!v.src)load(f);if(on&&v.paused&&!still)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()})};
+const go=()=>{requestAnimationFrame(go);if(!near)return;const b=sec.getBoundingClientRect(),e=still?1:ss(cl((vh-b.top)/(vh*.72)));if(Math.abs(e-was)>.0005||e!==was&&(e===0||e===1)){was=e;sec.style.setProperty('--e',e.toFixed(4))}
+  const on=b.top<60&&b.bottom>60?'1':'';if(sec.dataset.on!==on){sec.dataset.on=on;document.body.classList.toggle('cine',!!document.querySelector('.feat[data-on="1"]'))}
+  for(const f of all){const v=f.querySelector('video'),q=f.getBoundingClientRect(),see=q.bottom>-40&&q.top<vh+40&&!dlg.open&&!rd.open&&!bk.open;if(see&&!v.src)load(f);if(see&&v.paused&&!still)v.play().catch(()=>{});else if(!see&&!v.paused)v.pause()}};
 const no=new IntersectionObserver(x=>{near=x[x.length-1].isIntersecting;if(!near){sec.dataset.on='';document.body.classList.toggle('cine',!!document.querySelector('.feat[data-on="1"]'));for(const f of all)f.querySelector('video').pause()}},{rootMargin:'40% 0px'});no.observe(sec);
-const fo=new ResizeObserver(fit);fo.observe(st);fit();draw(0);go()}
+go()}
 
 /* phones: tagline, photo, then the museum as its own section, then the people */
 function phone(){const W=$('work'),mk=(t,c,h)=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;return e};
@@ -514,6 +509,7 @@ function phone(){const W=$('work'),mk=(t,c,h)=>{const e=document.createElement(t
 
 let A=null,C=null;if(PHONE)phone();else{A=gallery($('work'),WORK,false);if(A)rectOf=A.rect;
 if(A&&PH){const W=$('words');W.style.height=W.querySelector('.room').clientHeight*2.65+'px';new IntersectionObserver((x,o)=>{if(x.some(e=>e.isIntersecting)){o.disconnect();C=gallery(W,WORDS,true)}},{rootMargin:'120% 0px'}).observe(W)}else C=gallery($('words'),WORDS,true);}
+{const u=$('up');u.onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});const f=()=>u.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',f,{passive:true});f()}
 $('toWork').onclick=e=>{if(A){e.preventDefault();A.toPiece(0)}};
 // the closing line turns through the same words the old hero did
 {const ws=['personal brand','online community','digital product','online course','nonprofit','crazy idea','side hustle'],y=$('yours');let i=0,on=false;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(y);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!on)return;y.textContent=ws[i=(i+1)%ws.length];y.classList.remove('in');void y.offsetWidth;y.classList.add('in')},2400)}
