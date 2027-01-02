@@ -7,9 +7,10 @@ Single page at rickrobbins.com/v5/. Plain HTML, CSS and JS plus Three.js r128 fr
 - A fifth value in a `WORK` row is an old site's image id. That tile washes from old to new when a visitor arrives. Switched off for now: the Shems before/after is saved in commit af0e862 for a future section.
 - A sixth value is a video id. That tile plays its header on the wall. In the viewer the header plays on top and the page screenshot continues below it (`HEAD` holds where each one joins). `portal` opens the film instead.
 - The camera keeps one steady distance. Nothing zooms until a piece is opened.
+- Two featured rooms share one layout (`.feat`): `#filthy` (the cult brand) then `#portal` (the systems). Filthy Friday's videos are in `media/ff/`: replace `main.mp4` and `main.jpg` to swap its main film. Colours per room are the `--ac`, `--glow` and `--hi` values.
 - `#portal` is the featured Custom Business Platform section. Don't name the client anywhere in the page copy (Rick, 2027-01-01). Its main film is `media/film.mp4` (poster `media/film.jpg`): to swap in a new cut, replace those two files. The side screens' large versions load from `/case-studies/sacred-sons/media/`, so don't move those files.
 - The wall is a closed ring. Scrolling walks one lap, then the page continues. Drag, swipe, sideways wheel, arrow keys and the arrow buttons turn it either way without end.
-- The first `WORK` row (`me`) is Rick's photo. It sits front and centre in the hero and opens his bio. The frame is tall at the entrance and relaxes to the normal shape on scroll (`FRAME`, `shape`).
+- Rick's portrait is not a `WORK` row. It hangs between the last and first pieces at the entrance only, fades on scroll, and the wall closes behind it. So the last row (`filthy`) and first row (`portal`) flank him in the hero on purpose: cult brand on one side, systems on the other.
 - The words wall keeps one zoomed-out distance and turns slowly by itself (it pauses on hover, drag and while a card is open). Clicking a person opens their photo and full quote. Phones show name and role on the wall, quote on tap.
 - The words wall shows each speaker's portrait with the quote as a museum label. `FOC` holds each face position and crop.
 - Every booking button carries `data-book` and opens the same GoHighLevel calendar as `/book` in a popup. Without script it just links to `/book`.
