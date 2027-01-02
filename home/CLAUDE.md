@@ -22,10 +22,12 @@ The page at rickrobbins.com. Plain HTML, CSS and JS plus Three.js r128 from cdnj
 The About window (`#rd`) shows the bio plus Rick's work history from the `JOBS` list, taken from /viktor-and-rick. Sacred Sons ends in 2026 there because he has left. Update `JOBS` when a role changes.
 
 ## Phones (reworked 2027-01-02)
-Order: tagline, his photo with "About me", the museum, the platform section, testimonials (sideways swipe).
+Order: tagline, his photo alone (no name, no button), the museum, the platform section, testimonials (sideways swipe), the closing line, his "About me" card, the booking button.
 - The museum on phones is the same 3D wall (`gallery()` with `PN`), framed as one short section, a little taller than it is wide. Never tie a full lap to the page scroll and never fill the whole tall screen with it: Rick found both awkward.
-- One piece slides in as the section arrives (`slide`, a pure function of scroll). After that only the thumb moves the wall: it follows a sideways swipe one to one (`pxs`), keeps its speed on release, and settles on a piece. No auto tour (Rick, 2027-01-02). Arrows and tapping a side piece also work. Up and down always belongs to the page (`touch-action:pan-y`).
-- The name tag hangs above the piece, so the floor reflects only the image. Reflections on the floor are a must.
+- Scrolling the page turns the wall gently the whole time it is in view, one way down and the other way up (`turned`). When the page stops, the wall rolls on to the next whole piece.
+- Sideways belongs to the thumb: the wall follows a swipe one to one (`pxs`), keeps its speed on release, and settles on a piece. No auto tour. Arrows and tapping a side piece also work. Up and down always belongs to the page (`touch-action:pan-y`).
+- Titles sit straight on the wall above each piece, no box. The wall is pure white at the top so the hero runs into it without a seam. Keep both.
+- Reflections on the floor are a must, and only of the image.
 - Window height is read once: the address bar changing it mid-scroll is what made the first version jump.
 - One wall video plays at a time. If the browser drops the WebGL context the wall redraws, or becomes a plain grid after 5 seconds.
 - Tried and dropped: full-screen museum with a scroll-driven lap, plain vertical list ("hallway"), sticky card stack, swatch deck on a binder ring. The deck is in git history (commit 7d62a42).
