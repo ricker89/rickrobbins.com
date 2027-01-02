@@ -32,6 +32,12 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 .hero{position:absolute;inset:clamp(100px,15vh,170px) 24px auto;text-align:center;display:grid;justify-items:center;gap:20px;pointer-events:none}
 .hero h1,.hero h2{font-size:clamp(42px,min(6.6vw,11vh),100px);max-width:15ch}
 @media(min-aspect-ratio:85/100){#work .hero{top:clamp(92px,13.5vh,150px)}#work .hero h1{max-width:27ch;text-wrap:balance}}
+/* two promises, two temperatures: heat for the brand, open air for the founder. The colour sweeps in, then drifts */
+.hot,.air{--ink2:linear-gradient(#1d1d1f,#1d1d1f);background-image:var(--ink2),var(--g);background-size:0% 100%,260% 100%;background-position:100% 0,0% 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hot{--g:linear-gradient(100deg,#6a2cf5,#d6178f 22%,#f5243f 40%,#f4560f 54%,#f5243f 68%,#d6178f 82%,#6a2cf5)}
+.air{--g:linear-gradient(100deg,#2b45f0,#0a78f0 22%,#0295c9 40%,#02997c 54%,#0295c9 68%,#0a78f0 82%,#2b45f0)}
+@media(prefers-reduced-motion:no-preference){.hot{animation:lit 1.3s cubic-bezier(.6,0,.15,1) .5s backwards,drift 11s ease-in-out infinite alternate}.air{animation:lit 1.5s cubic-bezier(.6,0,.15,1) 1.1s backwards,drift 13s ease-in-out infinite alternate}}
+@keyframes lit{from{background-size:100% 100%,260% 100%}}@keyframes drift{to{background-position:100% 0,100% 0}}
 .hero p{max-width:46ch;color:var(--soft);font-size:clamp(17px,1.5vw,21px);text-wrap:balance}
 .cap{position:absolute;inset:auto 20px clamp(22px,4.5vh,48px);display:grid;justify-items:center;gap:14px;text-align:center;opacity:0;pointer-events:none}
 .cap>*{pointer-events:auto}
@@ -47,7 +53,7 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 <header id="top" class="glass"><a href="#work">Rick Robbins</a><nav><a href="#work" id="toWork">Work</a><a href="#portal">Applications</a><a href="#words">Testimonials</a><a href="#about" id="toAbout">About</a></nav><a class="btn" href="https://rickrobbins.com/book/" data-book>Work with Rick</a></header>
 <main>
 <section id="work" class="walk" aria-label="Gallery of work"><div class="room">
-  <div class="hero"><h1>I build cult brands and the systems that set founders free.</h1></div>
+  <div class="hero"><h1>I build <span class="hot">cult brands</span> and the systems that <span class="air">set founders free</span>.</h1></div>
   <div class="cap"><div class="glass name"><h3></h3><p></p></div><div class="pill glass"><button class="r prev" aria-label="Previous piece">←</button><button class="btn go">View full site</button><button class="r next" aria-label="Next piece">→</button></div></div>
   <div class="flat"></div></div></section>
 
