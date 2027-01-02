@@ -27,6 +27,23 @@
   to = "/v3.html"
   status = 200
 
+# The homepage until 2027-01-01, kept at /homepage-2026
+[[redirects]]
+  from = "/homepage-2026"
+  to = "/homepage-2026.html"
+  status = 200
+
+# The museum was previewed at /v5 before it became the homepage
+[[redirects]]
+  from = "/v5"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/v5/index.html"
+  to = "/"
+  status = 301
+
 [[redirects]]
   from = "/sacred-sons-portal"
   to = "/sacred-sons-portal.html"

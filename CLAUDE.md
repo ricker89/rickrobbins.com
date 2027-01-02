@@ -1,3 +1,13 @@
+# START HERE: the homepage changed on 2027-01-01
+
+- **rickrobbins.com is now the 3D museum.** The page is `index.html`, its images and videos are in `home/media/`, and how it works is in `home/CLAUDE.md`. Read that before editing it.
+- **The previous homepage is archived** at rickrobbins.com/homepage-2026 (`homepage-2026.html`, hidden from search). Older drafts are still at /v2, /v3 and /v4.
+- The museum was built at /v5. That address now redirects to the homepage and the `v5/` folder is gone.
+- **Pull before you touch anything** (`git pull origin main`). This was done from a Claude cloud session and pushed to GitHub, so a copy on a Mac or in Dropbox is out of date until it pulls. Don't overwrite GitHub with an older copy.
+- The "retired copy" notice below is about the old folder `Clients/Rick Robbins/RickRobbins.com`. If this folder is a clone of `ricker89/rickrobbins.com` that is up to date with `main`, it is the live one and fine to work in.
+
+---
+
 # RETIRED COPY: DO NOT EDIT OR DEPLOY FROM THIS FOLDER
 
 rickrobbins.com now publishes only from GitHub `ricker89/rickrobbins.com` (branch `main`), automatically on every push.
@@ -47,7 +57,7 @@ I help people help people. Personal brand websites for coaches, seekers, and bel
 
 ## Current Priority
 
-Redesign the rickrobbins.com homepage using Claude Code skills.
+The museum homepage is live (2027-01-01). Next: new Filthy Friday film, new platform film, more work on the wall.
 
 ---
 
@@ -63,7 +73,10 @@ Redesign the rickrobbins.com homepage using Claude Code skills.
 
 | File | Contents |
 |------|----------|
-| (add as you build) | |
+| `index.html` | The homepage (3D museum) |
+| `home/CLAUDE.md` | How the homepage works and how to add work |
+| `home/media/` | Homepage images and videos |
+| `homepage-2026.html` | The homepage before 2027-01-01 |
 
 ---
 
@@ -85,5 +98,6 @@ Redesign the rickrobbins.com homepage using Claude Code skills.
 
 | Project | Folder |
 |---|---|
+| Homepage (museum) | `index.html` + `home/` |
 | Sacred Sons case study | `case-studies/sacred-sons/` |
 | Lead magnets | `skills/<name>/` |
