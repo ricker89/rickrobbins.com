@@ -22,7 +22,7 @@ The page at rickrobbins.com. Plain HTML, CSS and JS plus Three.js r128 from cdnj
 The About window (`#rd`) shows the bio plus Rick's work history from the `JOBS` list, taken from /viktor-and-rick. Sacred Sons ends in 2026 there because he has left. Update `JOBS` when a role changes.
 
 ## Featured section
-`.feat` is ordinary page flow, not a pinned scroll. A dark panel wipes open as it arrives (`--e`) straight into the command center: one main screen, four side screens that swap onto it, then "What it fixed" as outlined cards. Rick removed the full-screen film intro on 2027-01-02, don't bring it back. The hidden `#filthy` room uses the same markup.
+`.feat` is ordinary page flow, not a pinned scroll. A dark panel wipes open as it arrives (`--e`) straight into the command center: one main screen, four side screens that swap onto it, then "What it fixed" as centered cards (warm gradient, 1px black stroke). The screens animate into the lockup: the main one slides up first, then the side ones slide in around it (`.in`), and it replays each time the section comes back into view. Rick removed the full-screen film intro on 2027-01-02, don't bring it back. The hidden `#filthy` room uses the same markup.
 
 ## Phones (reworked 2027-01-02)
 Order: tagline, his photo alone (no name, no button), the museum, the platform section, testimonials (sideways swipe), the closing line, his "About me" card, the booking button.
