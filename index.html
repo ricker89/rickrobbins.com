@@ -178,10 +178,16 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 .pf{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8e8ed}.pf img,.pf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pf video{opacity:0;transition:opacity .35s}.pf video.on{opacity:1}
 .pl{display:block}.pl b{display:block;font-weight:600;letter-spacing:-.02em;line-height:1.2}.pl i{display:block;font-style:normal;color:var(--soft)}.pl em{font-style:normal;font-weight:500;color:#fff;background:var(--ink);border-radius:99px;white-space:nowrap}
 .ph .more{display:flex;margin:0 auto;min-height:54px;padding:0 28px;border-radius:99px;font-weight:500;font-size:17px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 10px 30px rgba(0,0,0,.1)}
-/* 1. the hallway: each piece tips up off the floor as you reach it */
-.hall .pc{width:calc(100% - 28px);max-width:560px;margin:0 auto 60px;perspective:1000px}
-.hall .pf{border-radius:16px;transform-origin:50% 100%;will-change:transform;box-shadow:0 1px 3px rgba(30,32,44,.12),0 24px 44px -16px rgba(30,32,44,.42)}
-.hall .pl{display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:13px 14px 13px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.09),0 8px 22px rgba(30,32,44,.08)}.hall .pl span{flex:1}.hall .pl b{font-size:18px}.hall .pl i{font-size:15px;line-height:1.35;margin-top:2px}.hall .pl em{font-size:14px;line-height:1;padding:12px 15px}.hall .pl small{display:none}
+/* 1. the swatches: a fan of cards on one rivet. Scroll and the top one swings off to the left, the next turns in from the right */
+#work.fan{overflow-x:clip}.fan .room{position:sticky;height:100vh;height:100svh;padding:0;background:none}#work.fan{background:linear-gradient(#fff,#f5f5f7)}#work.fan .hero{position:absolute;inset:0 0 auto;padding:clamp(84px,16.5vh,120px) 20px 0}
+.deck{position:absolute;left:50%;top:0;width:0;transform-origin:0 0}
+.deck .pc{position:absolute;left:calc(var(--w)/-2);top:0;width:var(--w);height:var(--h);transform-origin:50% 138%;will-change:transform}
+.deck .pi{display:flex;flex-direction:column;position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 18px 40px -14px rgba(30,32,44,.38)}
+.deck .pf{flex:none}.deck .pl{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:18px 20px 18px}.deck .pl b{font-size:26px;letter-spacing:-.03em}.deck .pl i{font-size:16px;margin-top:2px}.deck .pl small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font-size:15px;line-height:1.4;margin-top:10px;color:#424245}.deck .pl em{margin-top:auto;font-size:15px;line-height:1;padding:15px 20px}
+.deck .me .pf{flex:1;aspect-ratio:auto}.deck .me .pf img{object-position:45% 24%}.deck .me .pl{flex:none;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 14px 14px 20px}.deck .me .pl b{font-size:20px}.deck .me .pl em{margin:0;padding:13px 17px}
+.deck .pi::after{content:"";position:absolute;inset:0;background:#dfe0e6;opacity:var(--d,0);pointer-events:none}
+@media(max-height:500px){.deck .pl{padding:10px 18px}.deck .pl small,.deck .pl em,.deck .pl i{display:none!important}.deck .pl b{font-size:18px}}
+@media(max-width:359px){#work.ph .hero h1{font-size:33px}header>a{white-space:nowrap;font-size:15px}header .btn{padding:0 15px}}
 /* 2. the stack: every piece slides over the last */
 .stack .pc{position:sticky;top:98px;width:calc(100% - 28px);max-width:480px;margin:0 auto 26px}
 .stack .pi{display:flex;flex-direction:column;position:relative;height:min(100svh - 138px,540px);min-height:430px;border-radius:26px;overflow:hidden;background:#fff;transform-origin:50% 0;will-change:transform;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 -8px 30px rgba(30,32,44,.1),0 20px 40px -18px rgba(30,32,44,.3)}
@@ -192,7 +198,7 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 .ph .wc{flex:0 0 min(78vw,300px);scroll-snap-align:center}.wc img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;box-shadow:0 20px 38px -16px rgba(30,32,44,.4)}
 .wc .pl{margin-top:14px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.09),0 8px 22px rgba(30,32,44,.08)}.wc b{font-size:18px}.wc i{font-size:15px}.wc small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin-top:10px;font-size:16px;line-height:1.45;color:#333336}.ph .wc u{display:block;margin-top:10px;text-decoration:none;font-size:15px;font-weight:500}
 </style>
-<script>/* phones get their own version of the page, without 3D. rickrobbins.com/?phone=stack shows the card stack, otherwise the hallway */
+<script>/* phones get their own version of the page, without 3D. rickrobbins.com/?phone=stack shows the card stack, otherwise the swatch fan */
 window.PHONE=matchMedia('(max-width:700px),(pointer:coarse) and (max-height:500px)').matches;
 if(!PHONE)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
 <script>const IMG={
@@ -479,23 +485,31 @@ const no=new IntersectionObserver(x=>{near=x[x.length-1].isIntersecting;if(!near
 const fo=new ResizeObserver(fit);fo.observe(st);fit();draw(0);go()}
 
 /* phones: the same work and the same people, built for a thumb. Every position comes straight from the scroll, so up is the exact reverse of down */
-function phone(){const W=$('work'),room=W.querySelector('.room'),stack=new URLSearchParams(location.search).get('phone')==='stack',FIRST=6,act=a=>isFilm(a)?'Watch film':CASE[a[0]]?'Case study':'View site';
-  W.classList.add('ph');const me=document.createElement('button');me.className='pm';me.setAttribute('aria-label','About Rick');me.innerHTML=`<img src="${img('rick')}" alt="Rick Robbins with his laptop">`;me.onclick=()=>open(WORK.length);room.append(me);
-  const list=document.createElement('div');list.className=stack?'stack':'hall';
-  list.innerHTML=WORK.map((a,i)=>`<button class="pc" data-i="${i}"${i>=FIRST?' hidden style="display:none"':''}><span class="pi" style="${stack?'':'display:block'}"><span class="pf"><img src="${img(a[0]+'-1')}" alt="" ${i>1?'loading="lazy"':''}></span><span class="pl">${stack?`<b>${a[1]}</b><i>${a[2]}</i><small>${a[3]}</small>`:`<span><b>${a[1]}</b><i>${a[2]}</i></span>`}<em>${act(a)}</em></span></span></button>`).join('');
-  room.append(list);const cards=[...list.children].map((e,i)=>({e,i,pi:e.firstElementChild,f:e.querySelector('.pf'),v:null}));
-  list.onclick=e=>{const b=e.target.closest('.pc');if(b)open(+b.dataset.i)};
-  if(WORK.length>FIRST){const m=document.createElement('button');m.className='more';m.textContent=`See all ${WORK.length} projects`;m.style.marginTop=stack?'44px':'0';m.onclick=()=>{for(const c of cards){c.e.hidden=false;c.e.style.display=''}m.remove();last=-1};room.append(m)}
-  rectOf=i=>{const n=i===WORK.length?me:cards[i]&&cards[i].f;if(!n)return null;const b=n.getBoundingClientRect();return b.width?{x:b.left,y:b.top,w:b.width,h:b.height}:null};
-  let vw=innerWidth,vh=innerHeight,last=-1,live=null,near=true;addEventListener('resize',()=>{if(innerWidth!==vw){vw=innerWidth;vh=innerHeight}last=-1});  // the address bar coming and going changes nothing
-  const play=c=>{if(live===c)return;if(live&&live.v){const o=live.v;o.pause();o.remove();o.removeAttribute('src');o.load();live.v=null}live=c;if(!c||still||!WORK[c.i][5])return;
+function phone(){const W=$('work'),room=W.querySelector('.room'),hero=W.querySelector('.hero'),stack=new URLSearchParams(location.search).get('phone')==='stack',FIRST=6,NW=WORK.length,act=a=>isFilm(a)?'Watch film':CASE[a[0]]?'Case study':'View site';
+  W.classList.add('ph',stack?'pile':'fan');const mk=(t,c,h)=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;return e},body=a=>`<span class="pl"><b>${a[1]}</b><i>${a[2]}</i><small>${stack?a[3]:((a[3].match(/^.*?[a-z]{3}\.(?= |$)/)||[a[3]])[0].split(', with an ')[0].replace(/\.?$/,'.'))}</small><em>${act(a)}</em></span>`;
+  const list=mk('div',stack?'stack':'deck',WORK.map((a,i)=>`<button class="pc" data-i="${i}"${stack&&i>=FIRST?' hidden style="display:none"':''}><span class="pi"><span class="pf"><img src="${img(a[0]+'-1')}" alt="" ${i>2?'loading="lazy"':''}></span>${body(a)}</span></button>`).join(''));
+  const me=stack?mk('button','pm',`<img src="${img('rick')}" alt="Rick Robbins with his laptop">`):mk('button','pc me',`<span class="pi"><span class="pf"><img src="${img('rick')}" alt="Rick Robbins with his laptop"></span><span class="pl"><b>Rick Robbins</b><em>About me</em></span></span>`);me.dataset.i=NW;if(stack)room.append(me);else list.prepend(me);room.append(list);
+  const cards=[...list.children].map(e=>({e,i:+e.dataset.i,pi:e.firstElementChild,f:e.querySelector('.pf'),v:null}));
+  let H=0,step=1,pos=0,cw=0,ch=0,y0=0,y1=0,s0=1,vw=innerWidth,last=-1,live=null,near=true;
+  const go=k=>scrollTo({top:W.getBoundingClientRect().top+scrollY+step*k,behavior:still?'auto':'smooth'});
+  function fit(){if(stack)return;H=room.clientHeight;step=H*.54;cw=Math.min(vw*.82,330);ch=Math.max(230,Math.min(H-122,458));list.style.setProperty('--w',cw+'px');list.style.setProperty('--h',ch+'px');y0=hero.offsetHeight+30;s0=cl((H-y0-34)/ch,.45,1);y1=Math.max(84,76+(H-76-ch)*.42);W.style.height=H+step*NW+H*.12+'px'}
+  if(stack&&NW>FIRST){const m=mk('button','more',`See all ${NW} projects`);m.style.marginTop='44px';m.onclick=()=>{for(const c of cards){c.e.hidden=false;c.e.style.display=''}m.remove();last=-1};room.append(m)}
+  let swiped=false,tx=0,ty=0;
+  const tap=e=>{const b=e.target.closest('.pc,.pm');if(!b||swiped)return;const k=cards.findIndex(c=>c.e===b);if(!stack&&Math.abs(k-pos)>.4){go(k);return}open(+b.dataset.i)};list.onclick=tap;if(stack)me.onclick=tap;
+  if(!stack){room.addEventListener('touchstart',e=>{swiped=false;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});room.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(t.clientY-ty)*1.4){swiped=true;setTimeout(()=>swiped=false,350);go(cl(Math.round(pos)+(dx<0?1:-1),0,NW))}},{passive:true})}  // a sideways flick turns one card
+  rectOf=i=>{const c=cards.find(c=>c.i===i),n=c?c.f:me;if(!n||c&&c.e.hidden)return null;const b=n.getBoundingClientRect();return b.width?{x:b.left,y:b.top,w:b.width,h:b.height}:null};
+  addEventListener('resize',()=>{if(innerWidth!==vw){vw=innerWidth;fit()}last=-1});  // the address bar coming and going changes nothing
+  const play=c=>{if(live===c)return;if(live&&live.v){const o=live.v;o.pause();o.remove();o.removeAttribute('src');o.load();live.v=null}live=c;if(!c||still||!WORK[c.i]||!WORK[c.i][5])return;
     const v=c.v=document.createElement('video');for(const k of['muted','loop','playsinline'])v.setAttribute(k,'');v.muted=true;v.onplaying=()=>v.classList.add('on');v.src=vid(WORK[c.i][5]);c.f.append(v);v.play().catch(()=>{})};
-  function draw(){const on=cards.filter(c=>!c.e.hidden),R=on.map(c=>c.e.getBoundingClientRect());let best=null,bd=1e9;
-    if(stack){const cov=R.map(b=>cl(1-(b.top-98)/(b.height+26)));let top=-1;on.forEach((c,k)=>{let d=0;for(let j=k+1;j<on.length&&j<k+5;j++)d+=cov[j];if(!still)c.pi.style.transform=`translateY(${-Math.min(d,2)*9}px) scale(${1-.045*Math.min(d,4)})`;c.pi.style.setProperty('--d',Math.min(d*.28,.7));c.pi.style.visibility=d>3.2?'hidden':'visible';if(cov[k]>.5)top=k});if(top>=0&&R[top].bottom>120)best=on[top]}
-    else on.forEach((c,k)=>{const b=R[k],e=still?1:ss(cl((vh-b.top)/(vh*.5)));c.f.style.transform=e>=1?'none':`translateY(${(1-e)*46}px) rotateX(${(1-e)*-24}deg) scale(${.88+.12*e})`;const mid=Math.abs(b.top+b.width*.31-vh*.42);if(mid<bd&&b.bottom>60&&b.top<vh*.8){bd=mid;best=c}});
+  function draw(){let best=null;
+    if(stack){const on=cards.filter(c=>!c.e.hidden),R=on.map(c=>c.e.getBoundingClientRect()),cov=R.map(b=>cl(1-(b.top-98)/(b.height+26)));let top=-1;on.forEach((c,k)=>{let d=0;for(let j=k+1;j<on.length&&j<k+5;j++)d+=cov[j];if(!still)c.pi.style.transform=`translateY(${-Math.min(d,2)*9}px) scale(${1-.045*Math.min(d,4)})`;c.pi.style.setProperty('--d',Math.min(d*.28,.7));c.pi.style.visibility=d>3.2?'hidden':'visible';if(cov[k]>.5)top=k});if(top>=0&&R[top].bottom>120)best=on[top]}
+    else{const raw=cl(-W.getBoundingClientRect().top/step,0,NW),n=Math.min(Math.floor(raw),NW-1),f=raw-n,e=ss(f);pos=still?Math.round(raw):n+e;const q=cl(pos);
+      hero.style.opacity=cl(1-q*1.9);hero.style.transform=`translateY(${-36*q}px)`;list.style.transform=`translateY(${lerp(y0,y1,q)}px) scale(${lerp(s0,1,q)})`;
+      cards.forEach((c,k)=>{const d=k-pos,show=d>-1&&d<3.3;c.e.style.visibility=show?'visible':'hidden';if(!show)return;c.e.style.zIndex=50-k;c.e.style.transform=`rotate(${d<0?d*74:d*12.5}deg)`;c.e.style.opacity=d<0?cl((1+d)*5):cl((3.3-d)*2);c.pi.style.setProperty('--d',d>0?Math.min(d*.2,.5):0)});
+      best=cards[Math.round(pos)]}
     play(best)}
   const tick=()=>{requestAnimationFrame(tick);if(!near)return;if(dlg.open||rd.open||bk.open){if(live&&live.v&&!live.v.paused)live.v.pause();return}if(live&&live.v&&live.v.paused&&live.v.readyState>2)live.v.play().catch(()=>{});if(scrollY===last)return;last=scrollY;draw()};
-  new IntersectionObserver(x=>{near=x[x.length-1].isIntersecting;last=-1;if(!near)play(null)},{rootMargin:'10% 0px'}).observe(W);draw();tick();
+  fit();new IntersectionObserver(x=>{near=x[x.length-1].isIntersecting;last=-1;if(!near)play(null)},{rootMargin:'10% 0px'}).observe(W);draw();tick();if(document.fonts)document.fonts.ready.then(()=>{fit();last=-1});
   // the people
   const P=$('words'),row=document.createElement('div');P.classList.add('ph');row.className='wr';row.innerHTML=WORDS.map((a,i)=>a[2]?`<button class="wc" data-i="${i}"><img src="${img(a[0])}" loading="lazy" alt="${a[1]}" style="object-position:${(FOC[a[0]]||[.5])[0]*100}% ${((FOC[a[0]]||[0,.35])[1])*70}%"><span class="pl"><b>${a[1]}</b><i>${a[2]}</i><small>“${a[3]}”</small><u>Read it all</u></span></button>`:'').join('');
   P.querySelector('.room').append(row);$('read').remove();row.onclick=e=>{const b=e.target.closest('.wc');if(!b)return;const q=b.firstElementChild.getBoundingClientRect();read(+b.dataset.i,{x:q.left,y:q.top,w:q.width,h:q.height})}}

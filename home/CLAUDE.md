@@ -20,8 +20,8 @@ The page at rickrobbins.com. Plain HTML, CSS and JS plus Three.js r128 from cdnj
 
 ## Phones (2027-01-01)
 The 3D museum is for larger screens only. Rick found it glitchy and awkward on his phone, so phones (`window.PHONE`: 700px wide or less, or a phone on its side) never load Three.js. `phone()` in `/index.html` builds their version from the same `WORK` and `WORDS` lists, so a new piece shows up in both.
-- Default is the hallway (`.hall`): one piece after another, each tips up into place. rickrobbins.com/?phone=stack shows the card stack (`.stack`) instead. Rick is comparing the two: when he picks, make it the default and delete the other.
-- The first 6 pieces show, then "See all". One video plays at a time. Testimonials are a sideways swipe.
+- Default is the swatch fan (`.deck`, Rick's idea): cards share one rivet below the screen. Scrolling swings the top card off to the left and turns the next one in from the right. Rick's portrait is the top card. Sideways flicks turn one card too. rickrobbins.com/?phone=stack shows the card stack (`.stack`) instead. When Rick picks one, delete the other. An earlier plain list ("hallway") was rejected.
+- One video plays at a time. Testimonials are a sideways swipe.
 - Positions come straight from the scroll, and the address bar changing the window height is ignored, so scrolling up is the exact reverse of down. Keep it that way.
 - Tablets still get the museum, with one wall video at a time (`PH`). If the browser drops the WebGL context the wall redraws, or becomes a plain grid after 5 seconds.
 
