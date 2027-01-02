@@ -31,7 +31,7 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 .room canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .hero{position:absolute;inset:clamp(100px,15vh,170px) 24px auto;text-align:center;display:grid;justify-items:center;gap:20px;pointer-events:none}
 .hero h1,.hero h2{font-size:clamp(42px,min(6.6vw,11vh),100px);max-width:15ch}
-@media(min-aspect-ratio:85/100){#work .hero{top:clamp(92px,13.5vh,150px)}#work .hero h1{max-width:27ch;text-wrap:balance}}
+@media(min-aspect-ratio:85/100){#work .hero{top:clamp(92px,13.5vh,150px)}#work .hero h1{max-width:27ch;text-wrap:balance}#work .hero p{max-width:none}}
 /* two promises, two temperatures: heat for the brand, open air for the founder. The colour sweeps in, then drifts */
 .hot,.air{--ink2:linear-gradient(#1d1d1f,#1d1d1f);background-image:var(--ink2),var(--g);background-size:0% 100%,260% 100%;background-position:100% 0,0% 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hot{--g:linear-gradient(100deg,#6a2cf5,#d6178f 22%,#f5243f 40%,#f4560f 54%,#f5243f 68%,#d6178f 82%,#6a2cf5)}
@@ -53,7 +53,7 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 <header id="top" class="glass"><a href="#work">Rick Robbins</a><nav><a href="#work" id="toWork">Work</a><a href="#portal">Applications</a><a href="#words">Testimonials</a><a href="#about" id="toAbout">About</a></nav><a class="btn" href="https://rickrobbins.com/book/" data-book>Work with Rick</a></header>
 <main>
 <section id="work" class="walk" aria-label="Gallery of work"><div class="room">
-  <div class="hero"><h1>I build <span class="hot">cult brands</span> and the systems that <span class="air">set founders free</span>.</h1></div>
+  <div class="hero"><h1>I build <span class="hot">cult brands</span> and the systems that <span class="air">set founders free</span>.</h1><p>Hi, I’m Rick. I am a graphic artist, visual storyteller, AI builder, and automation expert.</p></div>
   <div class="cap"><div class="glass name"><h3></h3><p></p></div><div class="pill glass"><button class="r prev" aria-label="Previous piece">←</button><button class="btn go">View full site</button><button class="r next" aria-label="Next piece">→</button></div></div>
   <div class="flat"></div></div></section>
 
@@ -172,8 +172,6 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 "eger-1": "/v5/media/eger-1.jpg",
 "eger-full": "/v5/media/eger-full.jpg",
 "filthy-1": "/v5/media/filthy-1.jpg",
-"jenn-1": "/v5/media/jenn-1.jpg",
-"jenn-full": "/v5/media/jenn-full.jpg",
 "kale": "/v5/media/kale.jpg",
 "kern": "/v5/media/kern.jpg",
 "neil": "/v5/media/neil.jpg",
@@ -195,7 +193,6 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 const VID={
 "film": "/v5/media/film.mp4",
 "film-p": "/v5/media/film.jpg",
-"tile": "/v5/media/tile.mp4",
 "vince": "/v5/media/vince.mp4",
 "shems": "/v5/media/shems.mp4",
 "yura": "/v5/media/yura.mp4",
@@ -203,6 +200,7 @@ const VID={
 "eger": "/v5/media/eger.mp4",
 "filthy": "/v5/media/filthy.mp4",
 "viktor": "/v5/media/viktor.mp4",
+"platform": "/v5/media/platform.mp4",
 "map-hi": "/case-studies/sacred-sons/media/map.mp4",
 "admin-hi": "/case-studies/sacred-sons/media/admin-events.mp4",
 "checkout-hi": "/case-studies/sacred-sons/media/checkout.mp4",
@@ -221,19 +219,18 @@ const VID={
 // A sixth value is a video id: that tile plays on the wall. In the viewer it plays as the page's header, with the rest of the page below it (HEAD says where it ends).
 // A fifth value is the image id of the old site: that tile redesigns itself when a visitor arrives. Rick's portrait hangs between the last and the first piece at the entrance only, so those two flank him in the hero. The wall is a closed ring, so it loops forever.
 const WORK=[
-['portal','Custom Business Platform','Community, courses, payments','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','tile'],
 ['vince-co','Vince Chafin','Speaker and facilitator','Brand and website for a transformational speaker with 25 years of work behind him. It opens on the moment the work is about: two men, mid embrace.','','vince'],
 ['shems','Shems Heartwell','Relationship coach','Full website for couples guide Shems Heartwell. It opens under a breaking wave, with light coming through the water.','','shems'],
 ['viktor','Viktor','Creative direction, concept work','Concept campaign directed by Rick for Viktor, the AI employee he builds with: billboards, brand films, and ads reworked and set in motion.','','viktor'],
 ['yura','Mama Yura','Healing arts center, Peru','Website for an off-grid healing arts center in the Peruvian Amazon. Built to feel like arriving: hands, leaves, and smoke before a word of explanation.','','yura'],
-['apex','Apex Athlete Group','Athlete representation','Brand site for a boutique athlete representation and development firm. One cinematic opening, three partners, nothing else in the way.','','apex'],
+['portal','Custom Business Platform','Community, courses, payments','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','platform'],
 ['wwa','Walking With Anthony','Spinal cord injury nonprofit','Website for a nonprofit funding the therapy that insurance will not. The donation form sits in the first screen, where the decision happens.'],
-['cellevate','Cellevate','Contrast therapy','Landing page for a hot and cold contrast therapy studio, moving a visitor from pain to one $29 session.'],
 ['eger','Edith Eger Foundation','Legacy project','A home for the life and continuing work of Dr. Edith Eger, set in a garden rose and given room to breathe.','','eger'],
+['cellevate','Cellevate','Contrast therapy','Landing page for a hot and cold contrast therapy studio, moving a visitor from pain to one $29 session.'],
+['filthy','Filthy Friday','Brand, event, and systems','Rick co-founded it, built the brand, website, and social presence, and ran the marketing remotely. Automation carried 100,000 customer journeys from ticket to check-in.','','filthy'],
+['apex','Apex Athlete Group','Athlete representation','Brand site for a boutique athlete representation and development firm. One cinematic opening, three partners, nothing else in the way.','','apex'],
 ['thriving','Thriving in Relationship','Course sales page','Sales page for a course by Shems Heartwell, wrapped in a painted wave that closes into a heart.'],
-['jenn','Jenn Robbins','Actor and teaching artist','Portfolio for an actor, writer, and creative producer. House lights down, spotlight on.'],
-['bridal','Bridal FIT','Coaching program','Program site for a bridal movement and mindset method, dressed like the day it prepares you for.'],
-['filthy','Filthy Friday','Brand, event, and systems','Rick co-founded it, built the brand, website, and social presence, and ran the marketing remotely. Automation carried 100,000 customer journeys from ticket to check-in.','','filthy']];
+['bridal','Bridal FIT','Coaching program','Program site for a bridal movement and mindset method, dressed like the day it prepares you for.']];
 // Case studies open as a story instead of a page: a line, a few numbers, then shots [file in media/case, caption, 1 tall or 2 full width, still?]
 const CASE={
 filthy:{line:'A party on a Caribbean island, grown from $0 to over $1M a year.',nums:[['$1M+','a year'],['100,000','guests'],['600+','guests a week'],['20+','person remote team']],
