@@ -12,6 +12,7 @@ Single page at rickrobbins.com/v5/. Plain HTML, CSS and JS plus Three.js r128 fr
 - The first `WORK` row (`me`) is Rick's photo. It sits front and centre in the hero and opens his bio. The frame is tall at the entrance and relaxes to the normal shape on scroll (`FRAME`, `shape`).
 - The words wall keeps one zoomed-out distance and turns slowly by itself (it pauses on hover, drag and while a card is open). Clicking a person opens their photo and full quote. Phones show name and role on the wall, quote on tap.
 - The words wall shows each speaker's portrait with the quote as a museum label. `FOC` holds each face position and crop.
+- Every booking button carries `data-book` and opens the same GoHighLevel calendar as `/book` in a popup. Without script it just links to `/book`.
 - `noindex` is on while this is a preview. Remove that line if this becomes the homepage.
 
 ## Adding a piece of work
