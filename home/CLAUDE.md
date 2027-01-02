@@ -23,9 +23,9 @@ The About window (`#rd`) shows the bio plus Rick's work history from the `JOBS` 
 
 ## Phones (reworked 2027-01-02)
 Order: tagline, his photo with "About me", the museum, the platform section, testimonials (sideways swipe).
-- The museum on phones is the same 3D wall (`gallery()` with `PN`), framed as one wide section about 80% of the screen tall. Never tie a full lap to the page scroll and never fill the whole tall screen with it: Rick found both awkward. No swiping needed.
-- The wall moves a little as the page scrolls past (same motion down and up, `SCROLLED`), settles on the nearest piece when scrolling stops, and tours by itself every 4 seconds. Arrows and tapping a side piece also move it. Motion is one damped spring (`tickP`).
-- Each piece has a plaque on the wall under it instead of the side label. Reflections on the floor are a must.
+- The museum on phones is the same 3D wall (`gallery()` with `PN`), framed as one short section, a little taller than it is wide. Never tie a full lap to the page scroll and never fill the whole tall screen with it: Rick found both awkward.
+- One piece slides in as the section arrives (`slide`, a pure function of scroll). After that only the thumb moves the wall: it follows a sideways swipe one to one (`pxs`), keeps its speed on release, and settles on a piece. No auto tour (Rick, 2027-01-02). Arrows and tapping a side piece also work. Up and down always belongs to the page (`touch-action:pan-y`).
+- The name tag hangs above the piece, so the floor reflects only the image. Reflections on the floor are a must.
 - Window height is read once: the address bar changing it mid-scroll is what made the first version jump.
 - One wall video plays at a time. If the browser drops the WebGL context the wall redraws, or becomes a plain grid after 5 seconds.
 - Tried and dropped: full-screen museum with a scroll-driven lap, plain vertical list ("hallway"), sticky card stack, swatch deck on a binder ring. The deck is in git history (commit 7d62a42).

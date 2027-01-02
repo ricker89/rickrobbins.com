@@ -177,8 +177,8 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 .me,.wc{-webkit-tap-highlight-color:transparent}
 .pl{display:block}.pl b{display:block;font-weight:600;letter-spacing:-.02em;line-height:1.2}.pl i{display:block;font-style:normal;color:var(--soft)}.pl em{font-style:normal;font-weight:500;color:#fff;background:var(--ink);border-radius:99px;white-space:nowrap}
 /* the museum as one wide room you scroll straight past */
-#work.ph{background:#fff}#work.ph .room{position:relative;height:clamp(430px,80vh,570px);height:clamp(430px,80svh,570px);padding:0;overflow:hidden;background:linear-gradient(#fff,#f5f5f7)}#work.ph .hero{padding:0}#work.ph .room::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:72px;background:linear-gradient(#fff,rgba(255,255,255,0));pointer-events:none}#work.ph canvas{touch-action:auto}
-#work.ph .cap{display:grid;inset:auto 0 22px;opacity:1}#work.ph .name{display:none}#work.ph .pill{display:flex}#work.ph .pill button{display:flex;min-height:48px}#work.ph .pill .r{width:48px;border-radius:50%;justify-content:center}#work.ph .pill .go{border-radius:99px;justify-content:center;min-width:172px;padding:0 20px;font-size:16px;font-weight:500}
+#work.ph{background:#fff}#work.ph .room{position:relative;height:min(116vw,100vh);height:min(116vw,100svh);padding:0;overflow:hidden;background:linear-gradient(#fff,#f5f5f7)}#work.ph .hero{padding:0}#work.ph .room::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:30px;background:linear-gradient(#fff,rgba(255,255,255,0));pointer-events:none}#work.ph .room,#work.ph .room *{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#work.ph .cap{display:grid;inset:auto 0 18px;opacity:1}#work.ph .name{display:none}#work.ph .pill{display:flex}#work.ph .pill button{display:flex;min-height:48px}#work.ph .pill .r{width:48px;border-radius:50%;justify-content:center}#work.ph .pill .go{border-radius:99px;justify-content:center;min-width:172px;padding:0 20px;font-size:16px;font-weight:500}
 .top{padding:clamp(96px,16.5vh,122px) 20px 30px}.ph .top .me{width:min(78vw,320px);margin:34px auto 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 20px 44px -14px rgba(30,32,44,.4)}.me img{width:100%;aspect-ratio:1/.98;object-fit:cover;object-position:45% 24%}.me .pl{display:flex;align-items:center;justify-content:space-between;padding:13px 13px 13px 20px}.me .pl b{font-size:20px;white-space:nowrap}.me .pl em{font-size:15px;line-height:1;padding:14px 18px}
 @media(max-width:359px){#work.ph .hero h1{font-size:33px}header>a{white-space:nowrap;font-size:15px}header .btn{padding:0 15px}.me .pl b{font-size:17px}.me .pl{padding-left:16px}}
 /* the people: swipe sideways */
@@ -379,7 +379,7 @@ const bend=(g,rb)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){con
 const wallT=tex(canvas(8,512,c=>{const g=c.createLinearGradient(0,0,0,512);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#fafafb');g.addColorStop(1,'#ececf0');c.fillStyle=g;c.fillRect(0,0,8,512)}));
 let W,H,CY,tall=null,world=null,mir=null,hits=[],pos=0,mx=0,my=0,tx=0,ty=0,w=0,h=0,dirty=true,seen=false,cur=-1,wave=null,films=[],tiles=[],need=[],meT=null,duo=[],wide=-1,rest=0,hv=-1,wt=0,wAt=0,last=0,sp=0,st=0,wl=0,pxs=600,LC=0,grab=null,moved=false;
 function build(){if(world){scene.remove(world,mir)}for(const f of films)f.v.remove();films=[];hits=[];tiles=[];world=new T.Group();
-  const SL=words&&tall?N*2:N;STEP=Math.PI*2/SL;W=words?3.2:4.8;H=words?4:3;CY=words&&tall?3.5:(PN?1.22:.62)+H/2;LC=words&&tall?2.9:CY;need=[];meT=null;
+  const SL=words&&tall?N*2:N;STEP=Math.PI*2/SL;W=words?3.2:4.8;H=words?4:3;CY=words&&tall?3.5:(PN?.36:.62)+H/2;LC=words&&tall?2.9:CY;need=[];meT=null;
   const wall=new T.Mesh(new T.CylinderGeometry(R,R,16,96,1,true),B({map:wallT,side:T.BackSide}));wall.position.y=8;world.add(wall);
   const PX=words?800:1200,PY=Math.round(PX*H/W),rad=PX*.03;
   const mask=tex(canvas(PX,PY,c=>{c.fillStyle='#000';c.fillRect(0,0,PX,PY);c.fillStyle='#fff';rr(c,1,1,PX-2,PY-2,rad);c.fill()}));
@@ -395,7 +395,7 @@ function build(){if(world){scene.remove(world,mir)}for(const f of films)f.v.remo
       films.push({v,i,at:-1,t:null,src:vid(a[5]),go(){const t=this.t=new T.Texture(v);t.generateMipmaps=false;t.minFilter=T.LinearFilter;set(t)}})}
     if(old){wave={i,u:fm.uniforms};[[a[4],'a'],[a[0],'b']].forEach(([id,k])=>pic(id+'-1').then(im=>{if(im){const t=new T.Texture(im);t.anisotropy=aniso;t.needsUpdate=true;fm.uniforms[k].value=t;dirty=true}}))}
     else if(words)(a[0]?pic(a[0]):Promise.resolve(null)).then(im=>{if(im)set(tex(portrait(a,im,PX,PY)))});else need[i]=()=>pic(a[0]+'-1').then(im=>{if(im){const t=new T.Texture(im);t.needsUpdate=true;set(t)}});
-    if(PN){const pq=new T.Mesh(bend(new T.PlaneGeometry(3.5,.8,20,1),R),B({map:tex(canvas(1050,240,c=>{c.fillStyle='#fff';rr(c,3,3,1044,234,40);c.fill();c.strokeStyle='#d9d9de';c.lineWidth=3;c.stroke();c.textAlign='center';c.fillStyle='#1d1d1f';c.font=`600 84px ${FONT}`;c.fillText(a[1],525,108,980);c.fillStyle='#6e6e73';c.font=`400 62px ${FONT}`;c.fillText(a[2],525,190,980)})),transparent:true}));pq.position.set(0,-H/2-.64,.09);pq.renderOrder=3;g.add(pq)}
+    if(PN){const pq=new T.Mesh(bend(new T.PlaneGeometry(3.5,.8,20,1),R),B({map:tex(canvas(1050,240,c=>{c.fillStyle='#fff';rr(c,3,3,1044,234,40);c.fill();c.strokeStyle='#d9d9de';c.lineWidth=3;c.stroke();c.textAlign='center';c.fillStyle='#1d1d1f';c.font=`600 84px ${FONT}`;c.fillText(a[1],525,108,980);c.fillStyle='#6e6e73';c.font=`400 62px ${FONT}`;c.fillText(a[2],525,190,980)})),transparent:true}));pq.position.set(0,H/2+.64,.09);pq.renderOrder=3;g.add(pq)}
     else if(!words){const lb=new T.Mesh(lg,B({map:tex(canvas(552,240,c=>{c.fillStyle='rgba(255,255,255,.96)';rr(c,2,2,548,236,34);c.fill();c.strokeStyle='#dcdce1';c.lineWidth=2;c.stroke();c.fillStyle='#1d1d1f';c.font=`600 40px ${FONT}`;c.fillText(a[1],36,104,480);c.fillStyle='#6e6e73';c.font=`400 29px ${FONT}`;c.fillText(a[2],36,156,480)})),transparent:true}));lb.position.set(W/2+.95,-.8,.66);lb.rotation.y=-.28;lb.renderOrder=3;g.add(lb)}
         if(words){const tw=tall?3.2:3.6,c=label(a,tall),th=tw*c.height/c.width,t=new T.Group(),ta=n*STEP+(tall?0:1.78/R);t.position.set(Math.sin(ta)*R,CY-H/2+(tall?-.18-th/2:th/2),-Math.cos(ta)*R);t.rotation.y=-ta;
       const ts=new T.Mesh(bend(new T.PlaneGeometry(tw*1.52,th*1.6,24,1),R),shM);ts.position.set(0,-.1,.03);ts.renderOrder=2;t.add(ts);
@@ -425,16 +425,20 @@ function lift(){let ch=false;if(!words)tiles.forEach((g,i)=>{const t=i===hv?1.04
 function wash(now){if(!wave||still)return false;const d=ring0(wl-wave.i),u=wave.u;if(d>.8){if(u.p.value){u.p.value=0;cap0()}wt=0;wAt=0;return false}
   if(d<.06&&!wt)wt=now+900;if(!wt)return false;const k=cl((now-wt)/3000),p=k<=0?0:k>=1?1:.5-.5*Math.cos(Math.PI*Math.pow(k,.9));const ch=p!==u.p.value;u.p.value=p;u.t.value=(now-wt)/1000;const st=p>.5?1:0;if(st!==wAt){wAt=st;cap0()}return ch||now<wt}
 function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=isFilm(a)?'Watch the film':CASE[a[0]]?'See the case study':'View full site'}
-/* phones: one short section. The wall moves with the page as you scroll past, down or up, settles on a piece when you stop, and tours on its own while you look */
-let A0=0,vel=0,sy=-1,still0=0,stay=0,slide=0;const SCROLLED=()=>{const b=room.getBoundingClientRect();return cl((VH*.5-b.top-b.height*.5)/VH,-1,1)*2.4};let VH=innerHeight,VW=innerWidth;
-if(PN)addEventListener('resize',()=>{if(innerWidth!==VW){VW=innerWidth;VH=innerHeight}});  // the address bar coming and going changes nothing
-function hop(d){A0=Math.round(A0+slide)+d-slide;stay=performance.now()+8000}
-function placeP(){const hz=v*cam.aspect,d=Math.min(W/(2*hz*.8),R*1.9),a=wl*STEP,seeH=2*d*v,mid=CY+H/2+.5-seeH/2;  // the top of the frame sits just under the top edge, the floor fills the rest
+/* phones: one short section. A piece slides in as the section arrives; from there the wall is moved by the thumb alone */
+let A0=0,vel=0,slide=-1,VH=innerHeight,VW=innerWidth,pg=null;
+if(PN){addEventListener('resize',()=>{if(innerWidth!==VW){VW=innerWidth;VH=innerHeight}});  // the address bar coming and going changes nothing
+  room.addEventListener('pointerdown',e=>{if(e.button)return;moved=false;pg={x:e.clientX,y:e.clientY,on:false,s:0,k:0,vx:0,px:e.clientX,t:e.timeStamp}});
+  addEventListener('pointermove',e=>{const g=pg;if(!g)return;if(!g.on){const dx=e.clientX-g.x;if(Math.abs(dx)<6||Math.abs(dx)<Math.abs(e.clientY-g.y))return;g.on=moved=true;g.k=Math.round(A0);g.s=sp-slide;g.x=g.px=e.clientX;g.t=e.timeStamp;vel=0;return}
+    const dt=Math.max(1,e.timeStamp-g.t);g.vx=g.vx*.55+(e.clientX-g.px)/dt*.45;g.px=e.clientX;g.t=e.timeStamp;A0=g.s-(e.clientX-g.x)/pxs});
+  const drop=e=>{const g=pg;pg=null;if(!g||!g.on)return;const dx=g.px-g.x,vx=e.timeStamp-g.t<80?-g.vx*1000/pxs:0;let k=Math.round(A0+cl(vx,-14,14)*.16);if(k===g.k&&Math.abs(dx)>24&&dx*vx<=0)k+=dx<0?1:-1;A0=cl(k,g.k-4,g.k+4);vel=cl(vx,-9,9)};
+  addEventListener('pointerup',drop);addEventListener('pointercancel',drop);room.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
+function hop(d){A0=Math.round(A0)+d}
+function placeP(){const hz=v*cam.aspect,d=Math.min(Math.max(W/(2*hz*.8),6.7/(2*v)),R*1.9),a=wl*STEP,mid=CY+H/2+1.42-d*v;pxs=STEP*R*h/(2*d*v);  // name tag, piece, floor, then a short reflection
   cam.position.set(Math.sin(a)*(R-d),2.5,-Math.cos(a)*(R-d));at.set(Math.sin(a)*R,mid,-Math.cos(a)*R);cam.lookAt(at);duo.forEach((p,i)=>{p[0].visible=p[1].visible=ring0(wl-i)<2});need.forEach((f,i)=>{if(f&&ring0(wl-i)<3){need[i]=null;f()}});const n=mod(Math.round(wl));if(n!==cur){cur=n;cap0()}}
-function tickP(nw,dt){const s=SCROLLED();if(sy<0){sy=1;slide=s;A0=-Math.round(s)+(Math.round(s)-s);sp=A0+slide;still0=nw;stay=nw+4200}
-  if(Math.abs(s-slide)>.0004){slide=s;still0=nw;stay=Math.max(stay,nw+3200)}else if(nw-still0>220&&!still){const g=A0+slide,o=Math.round(g)-g;if(Math.abs(o)>.0005)A0+=o;if(nw>stay&&Math.abs(s)<1){A0+=1;stay=nw+4200}}
-  const want=still?Math.round(A0+slide):A0+slide,x=want-sp;if(still)sp=want;else{const k=slide!==s||nw-still0<220?8.5:5,n=Math.max(1,Math.ceil(dt/.012)),e=dt/n;for(let i=0;i<n;i++){vel+=(k*k*(want-sp)-2*k*vel)*e;sp+=vel*e}if(Math.abs(want-sp)<.0004&&Math.abs(vel)<.002){sp=want;vel=0}}
-  const mv=sp!==want||vel,vd=play();if(!dirty&&!mv&&!vd)return;dirty=false;wl=sp;placeP();gl.render(scene,cam)}
+function tickP(nw,dt){slide=still?0:ss(cl((VH*.95-room.getBoundingClientRect().top)/(VH*.5)))-1;const want=A0+slide;
+  if(still||pg&&pg.on){if(sp!==want)dirty=true;sp=want;vel=0}else if(sp!==want||vel){const n=Math.max(1,Math.ceil(dt/.008)),e=dt/n,k=9;for(let i=0;i<n;i++){vel+=(k*k*(want-sp)-2*k*vel)*e;sp+=vel*e}if(Math.abs(want-sp)<.0004&&Math.abs(vel)<.003){sp=want;vel=0}dirty=true}
+  const vd=play();if(!dirty&&!vd)return;dirty=false;wl=sp;placeP();gl.render(scene,cam)}
 function place(){const hz=v*cam.aspect,D=words?Math.min(R*2-1,tall?W/(2*hz*.54):Math.max(16.8,7.4/(2*hz*.9))):Math.max(12.4,W/(2*hz*.8));  // one steady distance: nothing zooms until a piece is opened
   const go=pos,her=words?0:ss(1-cl((go-.14)/.86)),far=Math.max(D+1,Math.min(tall?18.6:17,R*2-1.2));wl=base(pos)+sp;const a=wl*STEP,d=lerp(D,far,her),back=a,la=a;pxs=STEP*R*h/(2*d*v);
   if(meT){const al=1-ss(cl(go/.26));meT.U.al.value=al;meT.sm.opacity=al;meT.g.visible=meT.m.visible=al>.01;open0(pan(go))}need.forEach((f,i)=>{if(f&&ring0(wl-i)<5){need[i]=null;f()}});
@@ -464,7 +468,7 @@ room.addEventListener('pointerleave',()=>{hv=-1});
 prev.onclick=()=>PN?hop(-1):step(-1);next.onclick=()=>PN?hop(1):step(1);if(!words)q('.go').onclick=()=>open(cur);
 addEventListener('keydown',e=>{const t=el.getBoundingClientRect();if(dlg.open||rd.open||bk.open||t.top>innerHeight/2||t.bottom<innerHeight/2)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 const io=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;dirty=true;if(!seen)for(const f of films)f.v.pause()});io.observe(room);
-const ro=new ResizeObserver(size);ro.observe(room);size();pos=PN?0:target();tick();
+const ro=new ResizeObserver(size);ro.observe(room);size();pos=PN?0:target();if(PN)sp=slide;tick();
 return{rect,toPiece,redraw:build}}
 
 /* the two featured rooms: a film fills the screen, then pulls back into a command center. Tap a side screen to put it on the main one. */
