@@ -7,9 +7,17 @@ Single page at rickrobbins.com/v5/. Plain HTML, CSS and JS plus Three.js r128 fr
 - A fifth value in a `WORK` row is an old site's image id. That tile washes from old to new when a visitor arrives. Switched off for now: the Shems before/after is saved in commit af0e862 for a future section.
 - A sixth value is a video id. That tile plays its header on the wall. In the viewer the header plays on top and the page screenshot continues below it (`HEAD` holds where each one joins). `portal` opens the film instead.
 - The camera keeps one steady distance. Nothing zooms until a piece is opened.
-- The room grows to fit the number of entries (12 now). Past about 14 the walk gets long.
 - `#portal` is the featured Custom Business Platform section. Don't name the client anywhere in the page copy (Rick, 2027-01-01). Its main film is `media/film.mp4` (poster `media/film.jpg`): to swap in a new cut, replace those two files. The side screens' large versions load from `/case-studies/sacred-sons/media/`, so don't move those files.
 - The wall is a closed ring. Scrolling walks one lap, then the page continues. Drag, swipe, sideways wheel, arrow keys and the arrow buttons turn it either way without end.
-- The first `WORK` row (`me`) is Rick's photo. It sits front and centre in the hero and opens his bio.
+- The first `WORK` row (`me`) is Rick's photo. It sits front and centre in the hero and opens his bio. The frame is tall at the entrance and relaxes to the normal shape on scroll (`FRAME`, `shape`).
+- The words wall keeps one zoomed-out distance and turns slowly by itself (it pauses on hover, drag and while a card is open). Clicking a person opens their photo and full quote. Phones show name and role on the wall, quote on tap.
 - The words wall shows each speaker's portrait with the quote as a museum label. `FOC` holds each face position and crop.
 - `noindex` is on while this is a preview. Remove that line if this becomes the homepage.
+
+## Adding a piece of work
+1. Pick a short id, like `new-client`.
+2. Put `new-client-1.jpg` (tile, 1200x750) and `new-client-full.jpg` (full-length screenshot, 1200 wide) in `media/`.
+3. Add a row to `WORK` in `index.html`, where it should hang: `['new-client','Client Name','What they do','One or two sentences.'],`
+4. For a playing header, add `new-client.mp4` (880x550, muted, a 6 to 10 second loop) to `media/` and end the row with `,'','new-client'],`. Add a `HEAD` entry so the video joins the page below it in the viewer.
+
+Files are found by name, so there is no list to update. The room, the scroll length and image loading adjust by themselves. Tested with 24 pieces.
