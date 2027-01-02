@@ -18,7 +18,7 @@ button,.btn{font:500 16px/1 var(--f);letter-spacing:-.012em;color:var(--ink);cur
 :focus-visible{outline:3px solid #6e6e73;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.room>.hero,.room>.cap,.room>.hint{z-index:1}
+.room>.hero,.room>.cap{z-index:1}
 </style></head><body>
 
 <style>
@@ -39,19 +39,17 @@ header nav{display:flex;gap:clamp(16px,3vw,34px)}header nav a{padding:10px 0;fon
 .name{padding:12px 24px 13px;border-radius:22px}
 .pill{display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px}.pill span{min-width:96px;font-size:15px;color:#424245;font-variant-numeric:tabular-nums}
 .pill .r{width:44px;padding:0;font-size:18px}.pill .r:hover{background:#fff9}.pill .r[disabled]{opacity:.25;cursor:default;background:none}
-.hint{position:absolute;inset:auto 0 26px;text-align:center;font-size:15px;color:var(--soft);pointer-events:none}
 .flat{display:none}
-@media(max-height:640px){.hint{display:none}}
-.nogl .room{position:static;height:auto;padding:130px 5vw 70px}.nogl .hero{position:static}.nogl .cap,.nogl .hint{display:none}
+.nogl .room{position:static;height:auto;padding:130px 5vw 70px}.nogl .hero{position:static}.nogl .cap{display:none}
 .nogl .flat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px;margin-top:56px}
 .flat button{display:block;padding:0;border-radius:14px;overflow:hidden;text-align:left}.flat button span{display:block;padding:12px 0}.flat blockquote{margin:0;padding:28px;background:#fff;border-radius:20px}.flat footer{margin:18px 0 0;padding:0;border:0;color:var(--soft)}
 </style>
-<header id="top" class="glass"><a href="#work">Rick Robbins</a><nav><a href="#work" id="toWork">Websites</a><a href="#portal">Applications</a><a href="#words">Testimonials</a><a href="#about" id="toAbout">About</a></nav><a class="btn" href="https://rickrobbins.com/book/" data-book>Work with Rick</a></header>
+<header id="top" class="glass"><a href="#work">Rick Robbins</a><nav><a href="#work" id="toWork">Work</a><a href="#portal">Applications</a><a href="#words">Testimonials</a><a href="#about" id="toAbout">About</a></nav><a class="btn" href="https://rickrobbins.com/book/" data-book>Work with Rick</a></header>
 <main>
 <section id="work" class="walk" aria-label="Gallery of work"><div class="room">
   <div class="hero"><h1>Unlock the highest expression of your brand.</h1><p>I build websites, platforms, and marketing systems for coaches, educators, and mission-driven brands.</p></div>
   <div class="cap"><div class="glass name"><h3></h3><p></p></div><div class="pill glass"><button class="r prev" aria-label="Previous piece">←</button><button class="btn go">View full site</button><button class="r next" aria-label="Next piece">→</button></div></div>
-  <p class="hint">Scroll or drag to walk. Tap any piece to open it.</p><div class="flat"></div></div></section>
+  <div class="flat"></div></div></section>
 
 <style>
 #portal{position:relative;height:430vh;background:#060606}
@@ -117,6 +115,11 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 #ba{display:none;padding:3px;border-radius:99px;background:rgba(0,0,0,.06)}#ba button{min-height:38px;padding:0 14px;font-size:15px;color:var(--soft)}#ba button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}.has #ba{display:flex}
 #out{width:44px;padding:0;background:rgba(0,0,0,.06)}#out:hover{background:rgba(0,0,0,.12)}
 #sc{height:100%;padding-top:60px;overflow-y:auto;overscroll-behavior:contain;outline:0;-webkit-overflow-scrolling:touch}#sc img{width:100%}#im div{overflow:hidden}#im img{display:block}
+#im video.top{aspect-ratio:16/10}.told #ix{display:none}
+.tell{padding:clamp(36px,5.4vw,72px) clamp(22px,5vw,64px) clamp(20px,3vw,36px);color:#f5f5f7}.tell h3{margin:0;max-width:19ch;font-size:clamp(30px,4.2vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}.tell p{max-width:58ch;margin-top:20px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#a1a1a6;text-wrap:pretty}
+.tell dl{display:flex;flex-wrap:wrap;gap:18px clamp(28px,5vw,64px);margin:clamp(26px,3.4vw,42px) 0 0}.tell dt{font-size:clamp(25px,2.7vw,36px);font-weight:600;letter-spacing:-.04em;line-height:1.15}.tell dd{margin:2px 0 0;font-size:15px;color:#a1a1a6}
+#im .shots{grid-template-columns:repeat(4,minmax(0,1fr))}#im .shots li{grid-column:span 2;padding-bottom:8px}#im .shots .tall{grid-column:span 1}#im .shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}#im .shots .tall video{aspect-ratio:9/16}
+@media(max-width:620px){#im .shots li{grid-column:span 4}#im .shots .tall{grid-column:span 2}}
 #pl{padding:clamp(64px,8vw,120px) 24px clamp(80px,9vw,130px);text-align:center}#pl p{max-width:40ch;margin:0 auto 32px;font-size:clamp(19px,1.9vw,24px);line-height:1.4;letter-spacing:-.02em;text-wrap:pretty}#pl button{background:var(--pale)}#cs{display:none}.reel #cs{display:inline-flex}.reel #bar{background:#fff}.reel #up{display:none}.reel #sc{background:#0b0a0a}.reel #pl{background:#fff}#im video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 0;background:#0b0a0a}#im ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);list-style:none;margin:0;padding:clamp(12px,2.4vw,26px)}#im li{color:#a1a1a6;font-size:14px;text-align:center}#im li video{border-radius:10px;margin-bottom:8px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}#pl button:hover{background:#e8e8ed}
 </style>
 <style>
@@ -150,6 +153,7 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 "cellevate-full": "/v5/media/cellevate-full.jpg",
 "eger-1": "/v5/media/eger-1.jpg",
 "eger-full": "/v5/media/eger-full.jpg",
+"filthy-1": "/v5/media/filthy-1.jpg",
 "jenn-1": "/v5/media/jenn-1.jpg",
 "jenn-full": "/v5/media/jenn-full.jpg",
 "kale": "/v5/media/kale.jpg",
@@ -161,6 +165,7 @@ main>section>footer{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:1100px;ma
 "shems-full": "/v5/media/shems-full.jpg",
 "thriving-1": "/v5/media/thriving-1.jpg",
 "thriving-full": "/v5/media/thriving-full.jpg",
+"viktor-1": "/v5/media/viktor-1.jpg",
 "vince-co-1": "/v5/media/vince-co-1.jpg",
 "vince-co-full": "/v5/media/vince-co-full.jpg",
 "vince": "/v5/media/vince.jpg",
@@ -178,6 +183,8 @@ const VID={
 "yura": "/v5/media/yura.mp4",
 "apex": "/v5/media/apex.mp4",
 "eger": "/v5/media/eger.mp4",
+"filthy": "/v5/media/filthy.mp4",
+"viktor": "/v5/media/viktor.mp4",
 "map-hi": "/case-studies/sacred-sons/media/map.mp4",
 "admin-hi": "/case-studies/sacred-sons/media/admin-events.mp4",
 "checkout-hi": "/case-studies/sacred-sons/media/checkout.mp4",
@@ -199,7 +206,9 @@ const WORK=[
 ['me','Rick Robbins','The person behind the work',''],
 ['vince-co','Vince Chafin','Speaker and facilitator','Brand and website for a transformational speaker with 25 years of work behind him. It opens on the moment the work is about: two men, mid embrace.','','vince'],
 ['portal','Custom Business Platform','Community, courses, payments','One platform that runs a global men’s organization: events, courses, payments, and community, with an AI agent on top so anyone on the team can operate it.','','tile'],
+['filthy','Filthy Friday','Brand, event, and systems','Rick co-founded it, built the brand, website, and social presence, and ran the marketing remotely. Automation carried 100,000 customer journeys from ticket to check-in.','','filthy'],
 ['shems','Shems Heartwell','Relationship coach','Full website for couples guide Shems Heartwell. It opens under a breaking wave, with light coming through the water.','','shems'],
+['viktor','Viktor','Creative direction, concept work','Concept campaign directed by Rick for Viktor, the AI employee he builds with: billboards, brand films, and ads reworked and set in motion.','','viktor'],
 ['yura','Mama Yura','Healing arts center, Peru','Website for an off-grid healing arts center in the Peruvian Amazon. Built to feel like arriving: hands, leaves, and smoke before a word of explanation.','','yura'],
 ['apex','Apex Athlete Group','Athlete representation','Brand site for a boutique athlete representation and development firm. One cinematic opening, three partners, nothing else in the way.','','apex'],
 ['wwa','Walking With Anthony','Spinal cord injury nonprofit','Website for a nonprofit funding the therapy that insurance will not. The donation form sits in the first screen, where the decision happens.'],
@@ -209,6 +218,12 @@ const WORK=[
 ['jenn','Jenn Robbins','Actor and teaching artist','Portfolio for an actor, writer, and creative producer. House lights down, spotlight on.'],
 ['bridal','Bridal FIT','Coaching program','Program site for a bridal movement and mindset method, dressed like the day it prepares you for.']];
 const ME=0;
+// Case studies open as a story instead of a page: a line, a few numbers, then shots [file in media/case, caption, tall?, still?]
+const CASE={
+filthy:{line:'A party on a Caribbean island, grown from $0 to over $1M a year.',nums:[['$1M+','a year'],['100,000','guests'],['600+','guests a week'],['20+','person remote team']],
+ shots:[['filthy-crowd','Another Friday in Bocas del Toro'],['filthy-brand','The brand, from scratch',0,1],['filthy-site','Ticketing, onboarding, and fulfillment'],['filthy-night','On the night',0,1]]},
+viktor:{line:'Less software ad, more movie poster.',nums:[['3','outdoor concepts'],['2','brand films'],['4','ads set in motion']],
+ shots:[['viktor-times','Times Square: Sweet dreams.'],['viktor-freeway','Freeway: More of this.'],['viktor-signal','The signal'],['viktor-igloo','Brick by brick'],['viktor-ad1','Your backlog vs. Viktor',1],['viktor-ad2','Why bet on one model?',1],['viktor-ad3','Works on every floor',1],['viktor-ad4','Cancel the AI seats',1]]}};
 // Second wall: image id, name, role, full text. The last one is the portrait.
 const WORDS=[
 ['alex','Alex Morrison','Expert Fundraising','It’s such a gift for us to have you in on this process. The way that you frame things has cracked open for us how to make everything better, and how to make people’s experience better. It’s been a real joy collaborating with you and having your perspective and excellence in production in this process. It’s really been awesome for us. Thank you.'],
@@ -233,7 +248,9 @@ const reel=()=>{$('im').innerHTML=`<video src="${VID.film}" poster="${VID['film-
 dlg.addEventListener('close',()=>{$('im').innerHTML=''});
 // playing headers in the viewer: how much of the video to show, and where the full-page image picks up below it (shares of the page width)
 const HEAD={vince:[.625,.625],shems:[.625,.546],yura:[.625,.686],apex:[.625,.625]};
-const isFilm=a=>a[0]==='portal',show=(a,old)=>{win.classList.toggle('reel',isFilm(a));if(isFilm(a)){reel();sc.scrollTop=0;return}const hd=!old&&!still&&HEAD[a[5]];$('im').innerHTML=(hd?`<video style="aspect-ratio:1/${hd[0]}" src="${vid(a[5])}" poster="${img(a[0]+'-1')}" autoplay muted loop playsinline aria-hidden="true"></video>`:'')+`<div><img${hd?` style="margin-top:${-hd[1]*100}%"`:''} src="${img((old?a[4]:a[0])+'-full')}" alt="Full-length screenshot of the ${old?'old ':''}${a[1]} website"></div>`;sc.scrollTop=0;$('bf').setAttribute('aria-pressed',!!old);$('af').setAttribute('aria-pressed',!old)};
+const story=a=>{const c=CASE[a[0]];$('im').innerHTML=`<video class="top" src="${vid(a[5])}" poster="${img(a[0]+'-1')}" autoplay muted loop playsinline aria-hidden="true"></video><div class="tell"><h3>${c.line}</h3><p>${a[3]}</p><dl>${c.nums.map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></div><ul class="shots">${c.shots.map(([f,t,tall,stay])=>`<li${tall?' class="tall"':''}>${stay?`<img src="${IMG['case/'+f]||img('case/'+f)}" alt="" loading="lazy">`:`<video data-src="${vid('case/'+f)}" poster="${img('case/'+f)}" muted loop playsinline preload="none"></video>`}${t}</li>`).join('')}</ul>`;
+  const eye=new IntersectionObserver(x=>{for(const e of x){const v=e.target;if(e.isIntersecting&&!still){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}},{root:sc,rootMargin:'15% 0px'});$('im').querySelectorAll('video[data-src]').forEach(v=>eye.observe(v))};
+const isFilm=a=>a[0]==='portal',show=(a,old)=>{const cs=!!CASE[a[0]];win.classList.toggle('reel',isFilm(a)||cs);win.classList.toggle('told',cs);if(cs){story(a);sc.scrollTop=0;return}if(isFilm(a)){reel();sc.scrollTop=0;return}const hd=!old&&!still&&HEAD[a[5]];$('im').innerHTML=(hd?`<video style="aspect-ratio:1/${hd[0]}" src="${vid(a[5])}" poster="${img(a[0]+'-1')}" autoplay muted loop playsinline aria-hidden="true"></video>`:'')+`<div><img${hd?` style="margin-top:${-hd[1]*100}%"`:''} src="${img((old?a[4]:a[0])+'-full')}" alt="Full-length screenshot of the ${old?'old ':''}${a[1]} website"></div>`;sc.scrollTop=0;$('bf').setAttribute('aria-pressed',!!old);$('af').setAttribute('aria-pressed',!old)};
 $('bf').onclick=()=>show(WORK[+dlg.dataset.i],true);$('af').onclick=()=>show(WORK[+dlg.dataset.i],false);
 function open(i){if(i===ME){read(WORDS.length-1,rectOf(i));return}const a=WORK[i],r=rectOf(i);win.classList.toggle('has',!!a[4]);dlg.dataset.i=i;closing=false;
   dlg.showModal();show(a,false);$('it').textContent=a[1];$('ix').textContent=a[3];$('pg').style.transform='';sc.focus({preventScroll:true});if(still)return;
@@ -292,7 +309,7 @@ vec3 c=mix(o,w,smoothstep(-.012,.012,d));vec3 sea=mix(vec3(.04,.36,.42),vec3(.45
 float f=smoothstep(.03,0.,abs(d-.008))+.55*smoothstep(.02,0.,abs(d-.06-n(vec2(u.y*6.,1.))*.03))+.3*smoothstep(.014,0.,abs(d-.12-n(vec2(u.y*9.,3.))*.04));c=mix(c,vec3(1.),clamp(f,0.,1.)*step(.001,p)*step(p,.999));
 gl_FragColor=vec4(c,texture2D(m,u).g);}`};
 function gallery(el,ITEMS,words){
-const room=el.querySelector('.room'),q=s=>room.querySelector(s),N=ITEMS.length,hero=q('.hero'),hint=q('.hint'),cap=q('.cap'),prev=q('.prev'),next=q('.next');
+const room=el.querySelector('.room'),q=s=>room.querySelector(s),N=ITEMS.length,hero=q('.hero'),cap=q('.cap'),prev=q('.prev'),next=q('.next');
 let gl=null;try{gl=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
 if(!gl){document.body.classList.add('nogl');el.style.height='auto';
   q('.flat').innerHTML=words?ITEMS.map(a=>`<blockquote>${a[3]}<footer>${a[1]}</footer></blockquote>`).join(''):ITEMS.map((a,i)=>i===ME?'':`<button data-i="${i}"><img src="${img(a[0]+'-1')}" alt=""><span>${a[1]}</span></button>`).join('');
@@ -344,14 +361,14 @@ function play(){if(still)return false;let ch=false;for(const f of films){const v
 function lift(){let ch=false;if(!words)tiles.forEach((g,i)=>{const t=i===hv?1.045:1,k=g.scale.x;if(k===t)return;g.scale.setScalar(Math.abs(t-k)<.0006?t:k+(t-k)*.14);ch=true});return ch}
 function wash(now){if(!wave||still)return false;const d=ring0(wl-wave.i),u=wave.u;if(d>.8){if(u.p.value){u.p.value=0;cap0()}wt=0;wAt=0;return false}
   if(d<.06&&!wt)wt=now+900;if(!wt)return false;const k=cl((now-wt)/3000),p=k<=0?0:k>=1?1:.5-.5*Math.cos(Math.PI*Math.pow(k,.9));const ch=p!==u.p.value;u.p.value=p;u.t.value=(now-wt)/1000;const st=p>.5?1:0;if(st!==wAt){wAt=st;cap0()}return ch||now<wt}
-function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=cur===ME?'Meet Rick':isFilm(a)?'Watch the film':'View full site'}
+function cap0(){if(words||cur<0)return;const a=ITEMS[cur],w=wave&&cur===wave.i;cap.classList.toggle('show',!!w);q('h3').textContent=a[1];q('.cap p').textContent=w?(still||wAt?'After. Redesigned by Rick.':'Before'):a[2];q('.go').textContent=cur===ME?'Meet Rick':isFilm(a)?'Watch the film':CASE[a[0]]?'See the case study':'View full site'}
 function place(){const hz=v*cam.aspect,D=words?Math.min(R*2-1,tall?W/(2*hz*.54):Math.max(16.8,7.4/(2*hz*.9))):Math.max(12.4,W/(2*hz*.8));  // one steady distance: nothing zooms until a piece is opened
   const go=pos,her=words?0:ss(1-cl(go)),far=Math.max(D+1,Math.min(tall?21:19,R*2-1.2));wl=base(pos)+sp;const a=wl*STEP,d=lerp(D,far,her),back=a,la=a;pxs=STEP*R*h/(2*d*v);
   if(meT)shape(her);need.forEach((f,i)=>{if(f&&ring0(wl-i)<5){need[i]=null;f()}});
   cam.position.set(Math.sin(back)*(R-d)+tx*.35*Math.cos(a),lerp(LC+.1,2.3,her)-ty*.2,-Math.cos(back)*(R-d)+tx*.35*Math.sin(a));
   at.set(Math.sin(la)*R,lerp(LC+2*D*v*(words?tall?.09:.14:tall?-.07:-.05),LC+2*far*v*.3,her),-Math.cos(la)*R);cam.lookAt(at);
   const ho=words?1:cl(1-pos*2.6),r=Math.round(wl),n=mod(r),co=words?1:pos<.55?0:cl((.5-Math.abs(wl-r))*9);
-  hero.style.opacity=ho;if(hint)hint.style.opacity=ho;cap.style.opacity=co;cap.style.visibility=co<.05?'hidden':'visible';
+  hero.style.opacity=ho;cap.style.opacity=co;cap.style.visibility=co<.05?'hidden':'visible';
   if(n!==cur){cur=n;cap0();}}
 function tick(){requestAnimationFrame(tick);const nw=performance.now(),dt=Math.min(.06,(nw-last)/1000);last=nw;if(!seen||(dlg.open||rd.open||bk.open)&&!dirty)return;const idle=words&&!still&&!grab&&hv<0&&nw>rest;if(idle){const k=dt*.16;st+=k;sp+=k}const t=target(),dp=t-pos;pos=still||Math.abs(dp)<.0005?t:pos+dp*(1-Math.exp(-5*dt));const ds=st-sp;sp=still||Math.abs(ds)<.0005?st:sp+ds*(1-Math.exp(-(grab&&grab.on?22:6)*dt));tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
   const a1=wash(nw),a3=play(),a4=lift(),wv=a1||a3||a4;if(!dirty&&!wv&&!idle&&Math.abs(dp)<.0005&&Math.abs(ds)<.0005&&Math.abs(mx-tx)+Math.abs(my-ty)<.002)return;dirty=false;place();gl.render(scene,cam)}

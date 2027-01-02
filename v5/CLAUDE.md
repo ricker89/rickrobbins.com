@@ -15,6 +15,8 @@ Single page at rickrobbins.com/v5/. Plain HTML, CSS and JS plus Three.js r128 fr
 - Every booking button carries `data-book` and opens the same GoHighLevel calendar as `/book` in a popup. Without script it just links to `/book`.
 - `noindex` is on while this is a preview. Remove that line if this becomes the homepage.
 
+- `filthy` and `viktor` open as case studies, not pages: the text, numbers and shots are in `CASE`, the shots in `media/case/`. Add an id to `CASE` to give any piece this treatment. The Viktor work is concept work, so keep it labelled that way.
+
 ## Adding a piece of work
 1. Pick a short id, like `new-client`.
 2. Put `new-client-1.jpg` (tile, 1200x750) and `new-client-full.jpg` (full-length screenshot, 1200 wide) in `media/`.
