@@ -25,7 +25,8 @@ The About window (`#rd`) shows the bio plus Rick's work history from the `JOBS` 
 `.feat` is ordinary page flow, not a pinned scroll. A dark panel wipes open as it arrives (`--e`) straight into the command center: one main screen, four side screens that swap onto it, then "What it fixed" as centered cards (warm gradient, 1px black stroke). The screens animate into the lockup: the main one slides up first, then the side ones slide in around it (`.in`), and it replays each time the section comes back into view. Rick removed the full-screen film intro on 2027-01-02, don't bring it back. The hidden `#filthy` room uses the same markup.
 
 ## Phones (reworked 2027-01-02)
-Order: tagline, his photo alone (no name, no button), the museum, the platform section, testimonials (sideways swipe), the closing line, his "About me" card, the booking button.
+Order: tagline, his photo card with his name and "About me", the museum, Custom Software, testimonials (sideways swipe), the closing line, the booking button. The hero fills the whole first screen so the first project title never peeks in.
+- Custom Software on phones: no wipe, Rick didn't like the background growing. The headline animates instead (`.calm`, `.lit`). "What it fixed" is a small sideways slider.
 - The museum on phones is the same 3D wall (`gallery()` with `PN`), framed as one short section, a little taller than it is wide. Never tie a full lap to the page scroll and never fill the whole tall screen with it: Rick found both awkward.
 - Scrolling the page turns the wall gently the whole time it is in view, one way down and the other way up (`turned`). When the page stops, the wall rolls on to the next whole piece.
 - Sideways belongs to the thumb: the wall follows a swipe one to one (`pxs`), keeps its speed on release, and settles on a piece. No auto tour. Arrows and tapping a side piece also work. Up and down always belongs to the page (`touch-action:pan-y`).
