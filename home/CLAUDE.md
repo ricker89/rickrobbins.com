@@ -18,10 +18,12 @@ The page at rickrobbins.com. Plain HTML, CSS and JS plus Three.js r128 from cdnj
 
 - `filthy` and `viktor` open as case studies, not pages: the text, numbers and shots are in `CASE`, the shots in `media/case/`. Add an id to `CASE` to give any piece this treatment. The Viktor work is concept work, so keep it labelled that way.
 
-## Phones
-- Touch devices (`PH`) play one wall video at a time and drop the others, and build the testimonials wall only when it is near, so Safari doesn't run out of memory.
-- Scroll length uses the room's height, not `innerHeight`, because the address bar changes `innerHeight` mid-scroll.
-- If the phone drops the WebGL context the wall redraws when it comes back, or becomes a plain grid of pictures after 5 seconds.
+## Phones (2027-01-01)
+The 3D museum is for larger screens only. Rick found it glitchy and awkward on his phone, so phones (`window.PHONE`: 700px wide or less, or a phone on its side) never load Three.js. `phone()` in `/index.html` builds their version from the same `WORK` and `WORDS` lists, so a new piece shows up in both.
+- Default is the hallway (`.hall`): one piece after another, each tips up into place. rickrobbins.com/?phone=stack shows the card stack (`.stack`) instead. Rick is comparing the two: when he picks, make it the default and delete the other.
+- The first 6 pieces show, then "See all". One video plays at a time. Testimonials are a sideways swipe.
+- Positions come straight from the scroll, and the address bar changing the window height is ignored, so scrolling up is the exact reverse of down. Keep it that way.
+- Tablets still get the museum, with one wall video at a time (`PH`). If the browser drops the WebGL context the wall redraws, or becomes a plain grid after 5 seconds.
 
 ## Hidden for now (Rick, 2027-01-01)
 - The Filthy Friday room (`#filthy`) and the "Your voice is the interface" section (`#voice`) are commented out in `/index.html`, marked `HIDDEN`. Filthy Friday is still a card on the wall. A new film is coming for its room.
