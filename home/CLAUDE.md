@@ -18,6 +18,10 @@ The page at rickrobbins.com. Plain HTML, CSS and JS plus Three.js r128 from cdnj
 
 - `filthy` and `viktor` open as case studies, not pages: the text, numbers and shots are in `CASE`, the shots in `media/case/`. Add an id to `CASE` to give any piece this treatment. The Viktor work is concept work, so keep it labelled that way.
 
+## Hidden for now (Rick, 2027-01-01)
+- The Filthy Friday room (`#filthy`) and the "Your voice is the interface" section (`#voice`) are commented out in `/index.html`, marked `HIDDEN`. Filthy Friday is still a card on the wall. A new film is coming for its room.
+- The Viktor card is a commented row in `WORK`. Its case study text stays in `CASE`.
+
 ## Adding a piece of work
 1. Pick a short id, like `new-client`.
 2. Put `new-client-1.jpg` (tile, 1200x750) and `new-client-full.jpg` (full-length screenshot, 1200 wide) in `media/`.
