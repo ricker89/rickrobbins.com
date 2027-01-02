@@ -18,6 +18,11 @@ The page at rickrobbins.com. Plain HTML, CSS and JS plus Three.js r128 from cdnj
 
 - `filthy` and `viktor` open as case studies, not pages: the text, numbers and shots are in `CASE`, the shots in `media/case/`. Add an id to `CASE` to give any piece this treatment. The Viktor work is concept work, so keep it labelled that way.
 
+## Phones
+- Touch devices (`PH`) play one wall video at a time and drop the others, and build the testimonials wall only when it is near, so Safari doesn't run out of memory.
+- Scroll length uses the room's height, not `innerHeight`, because the address bar changes `innerHeight` mid-scroll.
+- If the phone drops the WebGL context the wall redraws when it comes back, or becomes a plain grid of pictures after 5 seconds.
+
 ## Hidden for now (Rick, 2027-01-01)
 - The Filthy Friday room (`#filthy`) and the "Your voice is the interface" section (`#voice`) are commented out in `/index.html`, marked `HIDDEN`. Filthy Friday is still a card on the wall. A new film is coming for its room.
 - The Viktor card is a commented row in `WORK`. Its case study text stays in `CASE`.

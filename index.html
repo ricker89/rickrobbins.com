@@ -331,12 +331,14 @@ vec2 r=vec2(sin(u.y*26.+t*4.)*.012-.05*k,sin(u.x*22.-t*3.)*.014)*k;vec3 o=textur
 vec3 c=mix(o,w,smoothstep(-.012,.012,d));vec3 sea=mix(vec3(.04,.36,.42),vec3(.45,.86,.84),smoothstep(.0,.2,d));c=mix(c,sea,k*smoothstep(-.01,.03,d)*.62);
 float f=smoothstep(.03,0.,abs(d-.008))+.55*smoothstep(.02,0.,abs(d-.06-n(vec2(u.y*6.,1.))*.03))+.3*smoothstep(.014,0.,abs(d-.12-n(vec2(u.y*9.,3.))*.04));c=mix(c,vec3(1.),clamp(f,0.,1.)*step(.001,p)*step(p,.999));
 gl_FragColor=vec4(c,texture2D(m,u).g);}`};
+const PH=matchMedia('(pointer:coarse)').matches;  // phones and tablets carry less at once
 function gallery(el,ITEMS,words){
 const room=el.querySelector('.room'),q=s=>room.querySelector(s),N=ITEMS.length,hero=q('.hero'),cap=q('.cap'),prev=q('.prev'),next=q('.next');
 let gl=null;try{gl=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){}
-if(!gl){document.body.classList.add('nogl');el.style.height='auto';
+const flat=()=>{document.body.classList.add('nogl');el.style.height='auto';
   q('.flat').innerHTML=words?ITEMS.map(a=>`<blockquote>${a[3]}<footer>${a[1]}</footer></blockquote>`).join(''):ITEMS.map((a,i)=>`<button data-i="${i}"><img src="${img(a[0]+'-1')}" alt=""><span>${a[1]}</span></button>`).join('');
-  if(!words)q('.flat').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};return null}
+  if(!words)q('.flat').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)};};if(!gl){flat();return null}
+let gone=0;gl.domElement.addEventListener('webglcontextlost',()=>{gone=setTimeout(()=>{gl.domElement.remove();flat()},5000)});gl.domElement.addEventListener('webglcontextrestored',()=>{clearTimeout(gone);dirty=true});for(const e of['visibilitychange','pageshow'])(e==='pageshow'?window:document).addEventListener(e,()=>{dirty=true});
 let STEP=Math.PI*2/N;const R=(words?9:7.4)*N/(Math.PI*2),mod=x=>((x%N)+N)%N,ring0=x=>Math.min(mod(x),N-mod(x)),scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,80),v=Math.tan(19*Math.PI/180),LAY=7;
 room.prepend(gl.domElement);const aniso=gl.capabilities.getMaxAnisotropy();
 const tex=c=>{const t=new T.CanvasTexture(c);t.anisotropy=aniso;return t},B=o=>new T.MeshBasicMaterial(o);
@@ -376,14 +378,14 @@ function open0(k){if(k===wide)return;wide=k;duo.forEach((p,i)=>{const u=((i+.5+N
 /* polished floor: the room again, upside down, under a milky sheet */
 const floor=new T.Mesh(new T.CircleGeometry(R,96),B({color:0xf6f6f8,transparent:true,opacity:.74}));floor.rotation.x=-Math.PI/2;floor.renderOrder=5;scene.add(floor);
 const ring=new T.Mesh(new T.RingGeometry(R-.06,R,128),B({color:0xb8b9c0,transparent:true,opacity:.5,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;ring.renderOrder=6;scene.add(ring);
-const unit=()=>innerHeight*(words?.55:cl(9/N,.42,.7));  // more pieces, less scrolling per piece
+const unit=()=>(h||innerHeight)*(words?.55:cl(9/N,.42,.7));  // more pieces, less scrolling per piece
 function size(){w=room.clientWidth;h=room.clientHeight;gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();el.style.height=unit()*(words?3:N+.15)+h+'px';const t=cam.aspect<.85;if(t!==tall){tall=t;build()}dirty=true}
 const top=()=>el.getBoundingClientRect().top+scrollY,target=()=>cl((scrollY-top())/unit(),0,words?3:N);   // 0 = entrance, 1..N = pieces
 const at=new T.Vector3(),pan=t=>1-ss(cl(tall?t/.72:(t-.2)/.8)),base=t=>words?t:t<1?-.5*pan(t):t-1,calm=still?'auto':'smooth';
 const step=d=>{rest=performance.now()+6000;const P=base(target());st=Math.round(P+st)+d-P};
 function toPiece(i){const b=el.getBoundingClientRect(),t=target();let P=base(t);if(t<1||b.top>1||b.bottom<innerHeight-1){scrollTo({top:top()+unit(),behavior:calm});P=0}const k=Math.round(P+st);let d=mod(i-k);if(d>N/2)d-=N;st=k+d-P}
-function play(){if(still)return false;let ch=false;for(const f of films){const v=f.v,on=ring0(wl-f.i)<(tall?1.3:2.2);if(!on){if(!v.paused)v.pause();continue}
-    if(!v.src)v.src=f.src;if(v.paused)v.play().catch(()=>{});if(v.readyState<2||!v.videoWidth)continue;if(!f.t)f.go();if(v.currentTime===f.at)continue;f.at=v.currentTime;f.t.needsUpdate=true;ch=true}return ch}
+function play(){if(still)return false;let ch=false;for(const f of films){const v=f.v,d=ring0(wl-f.i),on=d<(PH?.6:tall?1.3:2.2);if(!on){if(!v.paused)v.pause();if(PH&&d>1.6&&v.src){v.removeAttribute('src');v.load();f.at=-1}continue}
+    if(!v.src)v.src=f.src;if(v.paused&&performance.now()>(f.again||0)){f.again=performance.now()+700;v.play().catch(()=>{})}if(v.readyState<2||!v.videoWidth)continue;if(!f.t)f.go();if(v.currentTime===f.at)continue;f.at=v.currentTime;f.t.needsUpdate=true;ch=true}return ch}
 // the piece under the pointer leans out of the wall a little
 function lift(){let ch=false;if(!words)tiles.forEach((g,i)=>{const t=i===hv?1.045:1,k=g.scale.x;if(k===t)return;g.scale.setScalar(Math.abs(t-k)<.0006?t:k+(t-k)*.14);ch=true});return ch}
 function wash(now){if(!wave||still)return false;const d=ring0(wl-wave.i),u=wave.u;if(d>.8){if(u.p.value){u.p.value=0;cap0()}wt=0;wAt=0;return false}
@@ -450,7 +452,8 @@ const go=()=>{requestAnimationFrame(go);if(!near)return;const b=sec.getBoundingC
 const no=new IntersectionObserver(x=>{near=x[x.length-1].isIntersecting;if(!near){sec.dataset.on='';document.body.classList.toggle('cine',!!document.querySelector('.feat[data-on="1"]'));for(const f of all)f.querySelector('video').pause()}},{rootMargin:'40% 0px'});no.observe(sec);
 const fo=new ResizeObserver(fit);fo.observe(st);fit();draw(0);go()}
 
-const A=gallery($('work'),WORK,false),C=gallery($('words'),WORDS,true);if(A)rectOf=A.rect;
+const A=gallery($('work'),WORK,false);if(A)rectOf=A.rect;
+if(A&&PH){const W=$('words');W.style.height=W.querySelector('.room').clientHeight*2.65+'px';new IntersectionObserver((x,o)=>{if(x.some(e=>e.isIntersecting)){o.disconnect();gallery(W,WORDS,true)}},{rootMargin:'120% 0px'}).observe(W)}else gallery($('words'),WORDS,true);
 $('toWork').onclick=e=>{if(A){e.preventDefault();A.toPiece(0)}};
 // the closing line turns through the same words the old hero did
 {const ws=['personal brand','online community','digital product','online course','nonprofit','crazy idea','side hustle'],y=$('yours');let i=0,on=false;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(y);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!on)return;y.textContent=ws[i=(i+1)%ws.length];y.classList.remove('in');void y.offsetWidth;y.classList.add('in')},2400)}
