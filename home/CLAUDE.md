@@ -21,14 +21,14 @@ The page at rickrobbins.com. Plain HTML, CSS and JS plus Three.js r128 from cdnj
 ## About me
 The About window (`#rd`) shows the bio plus Rick's work history from the `JOBS` list, taken from /viktor-and-rick. Sacred Sons ends in 2026 there because he has left. Update `JOBS` when a role changes.
 
-## Phones (2027-01-01)
-The 3D museum is for larger screens only. Rick found it glitchy and awkward on his phone, so phones (`window.PHONE`: 700px wide or less, or a phone on its side) never load Three.js. `phone()` in `/index.html` builds their version from the same `WORK` and `WORDS` lists, so a new piece shows up in both.
-- Order: tagline, his photo with "About me", then the portfolio as a swatch deck (`.deck`, Rick's idea). Every card has a hole punched at the bottom left (`--hx`, `--hy`) and turns on one shared binder ring; the ring is two SVG halves, one behind the cards and one in front. The button sits bottom right.
-- The deck is an ordinary one-screen section. Never tie it to the page scroll: Rick found scrolling through every card cumbersome. Swipe, tap a peeking card, or use the arrows. It loops.
-- Tried and dropped on 2027-01-01: a plain vertical list ("hallway"), a sticky card stack, and the deck pinned to the scroll.
-- One video plays at a time. Testimonials are a sideways swipe.
-- Positions come straight from the scroll, and the address bar changing the window height is ignored, so scrolling up is the exact reverse of down. Keep it that way.
-- Tablets still get the museum, with one wall video at a time (`PH`). If the browser drops the WebGL context the wall redraws, or becomes a plain grid after 5 seconds.
+## Phones (reworked 2027-01-02)
+Order: tagline, his photo with "About me", the museum, the platform section, testimonials (sideways swipe).
+- The museum on phones is the same 3D wall (`gallery()` with `PN`), framed as one wide section about 80% of the screen tall. Never tie a full lap to the page scroll and never fill the whole tall screen with it: Rick found both awkward. No swiping needed.
+- The wall moves a little as the page scrolls past (same motion down and up, `SCROLLED`), settles on the nearest piece when scrolling stops, and tours by itself every 4 seconds. Arrows and tapping a side piece also move it. Motion is one damped spring (`tickP`).
+- Each piece has a plaque on the wall under it instead of the side label. Reflections on the floor are a must.
+- Window height is read once: the address bar changing it mid-scroll is what made the first version jump.
+- One wall video plays at a time. If the browser drops the WebGL context the wall redraws, or becomes a plain grid after 5 seconds.
+- Tried and dropped: full-screen museum with a scroll-driven lap, plain vertical list ("hallway"), sticky card stack, swatch deck on a binder ring. The deck is in git history (commit 7d62a42).
 
 ## Hidden for now (Rick, 2027-01-01)
 - The Filthy Friday room (`#filthy`) and the "Your voice is the interface" section (`#voice`) are commented out in `/index.html`, marked `HIDDEN`. Filthy Friday is still a card on the wall. A new film is coming for its room.
